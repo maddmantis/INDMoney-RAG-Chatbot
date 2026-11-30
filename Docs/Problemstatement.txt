@@ -1,0 +1,59 @@
+Mutual Fund FAQs (Facts-Only Q&A)
+We are building an FAQ assistant called INDMoney MF Bot that answers facts about mutual fund schemes—e.g., expense ratio, exit load, minimum SIP, lock-in (ELSS), riskometer, benchmark, and how to download statements—using only official public pages. Every answer must include one source link. No advice.
+
+Who this helps
+Retail users comparing schemes; support/content teams answering repetitive MF questions.
+What you must build
+Scrape the following pages and store. (do not scrape internal links):PPFAS MUTUAL FUND (AMC)
+
+Parag Parikh Flexi Cap Fund – Scheme page: https://amc.ppfas.com/schemes/parag-parikh-flexi-cap-fund/
+Parag Parikh Flexi Cap Fund – KIM: https://amc.ppfas.com/downloads/parag-parikh-flexi-cap-fund/KIM_PPFCF.pdf?31082026
+Parag Parikh Large Cap Fund – Scheme page: https://amc.ppfas.com/schemes/parag-parikh-large-cap-fund/
+Parag Parikh Large Cap Fund – FAQ: https://amc.ppfas.com/schemes/parag-parikh-large-cap-fund/faqs/
+Parag Parikh Large Cap Fund – KIM: https://amc.ppfas.com/pplcf/pdf/KIM_Parag_Parikh_Large_Cap_Fund.pdf?09012026_1
+Parag Parikh ELSS Tax Saver Fund – Scheme page: https://amc.ppfas.com/schemes/parag-parikh-elss-tax-saver-fund/
+Parag Parikh ELSS Tax Saver Fund – FAQ: https://amc.ppfas.com/schemes/parag-parikh-elss-tax-saver-fund/faqs/
+Parag Parikh ELSS Tax Saver Fund – KIM: https://amc.ppfas.com/downloads/parag-parikh-tax-saver-fund/kim-parag-parikh-tax-saver-fund.pdf?31082026
+Parag Parikh Conservative Hybrid Fund – Scheme page: https://amc.ppfas.com/schemes/parag-parikh-conservative-hybrid-fund/
+Parag Parikh Conservative Hybrid Fund – KIM: https://amc.ppfas.com/downloads/parag-parikh-conservative-hybrid-fund/kim-parag-parikh-conservative-hybrid-fund.pdf
+Parag Parikh Conservative Hybrid Fund – FAQ: https://amc.ppfas.com/ppchf/pdf/CHF-FAQs.pdf
+PPFAS Monthly Factsheet (October 2026, all schemes): https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026
+PPFAS Investor Desk (statements): https://amc.ppfas.com/investor-desk
+
+AMFI
+
+AMFI Investor Corner: https://www.amfiindia.com/investor
+AMFI – Expense Ratio: https://www.amfiindia.com/investor/knowledge-center-info?zoneName=expenseRatio
+AMFI – Categorization of Mutual Fund Schemes: https://www.amfiindia.com/investor/knowledge-center-info?zoneName=CategorizationOfMutualFundSchemes
+AMFI – Download CAS: https://www.amfiindia.com/online-center/download-cas
+AMFI – What is a Consolidated Account Statement (CAS): https://www.amfiindia.com/investor/become-mf-distributor?zoneName=consolidatedAcct
+
+SEBI
+
+SEBI – Investor Charter for Mutual Funds: https://investor.sebi.gov.in/pdf/investor-charter/mf_amc_amfi.pdf
+SEBI – Risk-o-meter Circular (Oct 2020): https://www.sebi.gov.in/sebi_data/attachdocs/oct-2020/1602580413614.pdf
+FAQ assistant (working prototype):
+Answers factual queries only (e.g., “Expense ratio of ?”, “ELSS lock-in?”, “Minimum SIP?”, “Exit load?”, “Riskometer/benchmark?”, “How to download capital-gains statement?”).
+Shows one clear citation link in every answer.
+Refuses opinionated/portfolio questions (e.g., “Should I buy/sell?”) with a polite, facts-only message and a relevant educational link.
+Tiny UI: welcome line + 3 example questions and a note: “Facts-only. No investment advice.”
+Key constraints
+Public sources only. No screenshots of the app back-end; no third-party blogs as sources.
+No PII. Do not accept/store PAN, Aadhaar, account numbers, OTPs, emails, or phone numbers.
+No performance claims. Don’t compute/compare returns; link to the official factsheet if asked.
+Clarity & transparency. Keep answers ≤3 sentences; add “Last updated from sources: ”.
+What to submit (deliverables)
+Working prototype link (app/notebook) or a ≤3-min demo video if hosting isn’t possible.
+Source list (CSV/MD) of the 20 URLs you used.
+README with setup steps, scope (AMC + schemes), and known limits.
+Sample Q&A file (5–10 queries with the assistant’s answers + links).
+Disclaimer snippet used in your UI (facts-only, no advice).
+
+This is a RAG demo.
+
+Each stage should be differentiated and when the architecture is created, we would need to follow all the sequential stages of RAG (data ingestion + data retrieval)
+
+Loading -> Chunking -> Embedding -> Storing in vector database
+Embedding model: sentence-transformers/all-MiniLM-L6-v2
+Chunking Strategy: Recursive/Semantic - decide the chunking strategy based on the data.
+Vector DB: ChromaDB

@@ -1,0 +1,231 @@
+{
+  "source": {
+    "source_id": "sebi_investor_charter",
+    "url": "https://investor.sebi.gov.in/pdf/investor-charter/mf_amc_amfi.pdf",
+    "title": "Investor Charter for Mutual Funds",
+    "format": "pdf",
+    "source_type": "sebi",
+    "scheme_name": "general",
+    "publisher": "SEBI"
+  },
+  "fetched_at": "2026-11-30",
+  "sections": [
+    {
+      "heading": "CIRCULAR",
+      "text": "SEBI/HO/IMD-II/IMD-II_DOF10/P/CIR/2021/00677 December 10, 2021\nTo,",
+      "page": 1,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Association of Mutual Funds in India (AMFI)",
+      "text": "Dear Sir/Madam,\nSubject: Publishing Investor Charter and disclosure of Investor Complaints by\nMutual funds on their websites and AMFI website\n1) SEBI vide Circular No. Cir/IMD/DF/2/2010 dated May 13, 2010 has advised AMCs to disclose details of investor complaints on annual basis in a prescribed format within 2 months of the close of the financial year.\n2) In partial modification to the aforesaid circular, it has been decided that all the\nMutual Funds shall disclose the details of investor complaints on their respective websites as well as on AMFI website on a monthly basis, as per the format enclosed at Annexure - ‘A’ to this circular. The information shall be made available within 7th of succeeding month.\n3) Further, in order to facilitate awareness of investors about various activities which an investor deals with, SEBI has prepared an Investor Charter for Mutual Funds, inter-alia, detailing the services provided to Investors, Rights of Investors, various activities of Mutual Funds with timelines, DOs and DON’Ts for Investors and\nGrievance Redressal Mechanism which is placed at Annexure ‘B’.",
+      "page": 1,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Association of Mutual Funds in India (AMFI)",
+      "text": "4) In this regard, Mutual Funds are advised to bring the Investor Charter for Mutual\nFunds to the notice of their unit holders (existing as well as new unit holders) through disclosing the Investor Charter on their websites, making them available at prominent places in the office, etc.\n5) Further, Mutual Funds are advised to display link/option to lodge complaint with them directly on their websites and mobile apps. Additionally, link to SCORES website/ link to download mobile app (SEBI SCORES) shall also be provided on their website.\n6) These disclosure requirements are in addition to those already mandated by SEBI.\nThe provisions of this circular shall come into effect from January 01, 2022.\n7) This circular is issued in exercise of powers conferred under Section 11(1) of the\nSecurities and Exchange Board of India Act, 1992, read with the provision of\nRegulation 77 of SEBI (Mutual Funds) Regulations, 1996 to protect the interests of investors in securities and to promote the development of, and to regulate the securities markets.",
+      "page": 2,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Association of Mutual Funds in India (AMFI)",
+      "text": "Yours faithfully,\nVikash Narnoli\nDeputy General Manager\nInvestment Management Department",
+      "page": 2,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "Annexure A",
+      "text": "Redressal of Complaints received during the period: DD/MM/YYYY to DD/MM/YYYY",
+      "page": 3,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Total Number of Folios:",
+      "text": "Data for every month ending\nPart A: Total complaints report (including complaints received through SCORES)",
+      "page": 3,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Total Number of Folios:",
+      "text": "Complaint code | Type of complaint# | (a) No. of complaints pending at the beginning of the period | (b) No of complaints received during the period | Action on (a) and (b) Resolved Within 30 days | 30- 60 days | 60- 180 days | Beyond 180 days | Average time taken ^ (in days) | Non Actionable * | Pending 0-3 months | 3-6 months | 6-12 months | Beyond 12 months\nI A | Non receipt of amount declared under Income Distribution cum Capital Withdrawal option\nI B | Interest on delayed payment of amount declared under Income",
+      "page": 3,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "Total Number of Folios:",
+      "text": "Complaint code | Type of complaint# Distribution cum Capital Withdrawal option | (a) No. of complaints pending at the beginning of the period | (b) No of complaints received during the period | Action on (a) and (b) Resolved Within 30 days | 30- 60 days | 60- 180 days | Beyond 180 days | Average time taken ^ (in days) | Non Actionable * | Pending 0-3 months | 3-6 months | 6-12 months | Beyond 12 months\nI C | Non receipt of Redemption Proceeds\nI D | Interest on delayed payment of Redemption\nII A | Non receipt of Statement of Account/Unit Certificate\nII B | Discrepancy in Statement of Account\nII C | Data corrections in Investor details\nII D | Non receipt of Annual Report/Abridged Summary\nIII A | Wrong switch between Schemes",
+      "page": 4,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "Total Number of Folios:",
+      "text": "# including against its authorized persons/ distributors/ employees. etc.\n*Non actionable means the complaint that are incomplete / outside the scope of the mutual fund\n^ Average Resolution time is the sum total of time taken to resolve each complaint in days, in the current month divided by total number of complaints resolved in the current month.",
+      "page": 5,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Total Number of Folios:",
+      "text": "Complaint code | Type of complaint# | (a) No. of complaints pending at the beginning of the period | (b) No of complaints received during the period | Action on (a) and (b) Resolved Within 30 days | 30- 60 days | 60- 180 days | Beyond 180 days | Average time taken ^ (in days) | Non Actionable * | Pending 0-3 months | 3-6 months | 6-12 months | Beyond 12 months\nIII B | Unauthorized switch between Schemes\nIII C | Deviation from Scheme attributes\nIII D | Wrong or excess charges/load\nIII E | Non updation of changes viz. address, PAN, bank details, nomination, etc\nIII F | Delay in allotment of Units\nIII G | Unauthorized Redemption\nIV | Others",
+      "page": 5,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "Total Number of Folios:",
+      "text": "Part B: Report on complaints received through SCORES",
+      "page": 6,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Total Number of Folios:",
+      "text": "Complaint code | Type of complaint# | (a) No. of complaints pending at the beginning of the period | (b) No of complaints received during the period | Action on (a) and (b) Resolved Within 30 days | 30- 60 days | 60- 180 days | Beyond 180 days | Average time taken ^ (in days) | Non Actionable * | Pending 0-3 months | 3-6 months | 6-12 months | Beyond 12 months\nI A | Non receipt of amount declared under Income Distribution cum Capital Withdrawal option\nI B | Interest on delayed payment of amount declared under Income Distribution cum Capital Withdrawal option\nI C | Non receipt of Redemption Proceeds\nI D | Interest on delayed payment of Redemption\nII A | Non receipt of Statement of Account/Unit Certificate\nII B | Discrepancy in Statement of Account\nII C | Data corrections in Investor details\nII D | Non receipt of Annual",
+      "page": 6,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "Total Number of Folios:",
+      "text": "Complaint code | Type of complaint# Report/Abridged Summary | (a) No. of complaints pending at the beginning of the period | (b) No of complaints received during the period | Action on (a) and (b) Resolved Within 30 days | 30- 60 days | 60- 180 days | Beyond 180 days | Average time taken ^ (in days) | Non Actionable * | Pending 0-3 months | 3-6 months | 6-12 months | Beyond 12 months\nIII A | Wrong switch between Schemes\nIII B | Unauthorized switch between Schemes\nIII C | Deviation from Scheme attributes\nIII D | Wrong or excess charges/load\nIII E | Non updation of changes viz. address, PAN, bank details, nomination, etc\nIII F | Delay in allotment of Units\nIII G | Unauthorized Redemption\nIV | Others",
+      "page": 7,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "Total Number of Folios:",
+      "text": "Part C: Trend of monthly disposal of complaints (including complaints received through SCORES)\n*Should include complaints of previous months resolved in the current month. If any.\n** Should include total complaints pending as on the last day of the month, if any.",
+      "page": 8,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Total Number of Folios:",
+      "text": "SN | Month | Carried forward from previous month | Received | Resolved* | Pending**\n1 | 2 | 3 | 4 | 5 | 6\n1 | April- YYYY\n2 | May- YYYY\n3 | June- YYYY\n4 | July- YYYY\n5 | ……….\n6 | ………. March- YYYY Grand Total",
+      "page": 8,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "Total Number of Folios:",
+      "text": "Part D: Trend of annual disposal of complaints (including complaints received through SCORES)",
+      "page": 9,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Total Number of Folios:",
+      "text": "SN | Year | Carried forward from previous year | Received during the year | Resolved during the year | Pending at the end of the year\n1 | 2017-18\n2 | 2018-19\n3 | 2019-20\n4 | 2020-21\n5 | 2021-22 Grand Total",
+      "page": 9,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "VISION",
+      "text": " To develop the Indian Mutual Fund Industry and bring a high degree of professionalism transparency and ethics by enacting regulations to govern the functioning of mutual funds in order to enhance and maintain standards to protect and promote the interests of unit holders of mutual funds.",
+      "page": 10,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "MISSION",
+      "text": " To support the development of a vibrant, transparent, ethical and globally competitive asset management industry.\n To enact and enforce rules and regulations that promote the maintenance of high professional and ethical standards in all areas of operation of the mutual fund industry.\n To work closely with the mutual fund industry in order to recommend and promote good business practices and a code of conduct to be followed by all asset management companies engaged in the activities of investment management in the best interests of unitholders / investors.\n To recommend standardized operational processes to be followed by the Mutual Fund industry for the convenience and benefit of the investors..\n To undertake nationwide investor awareness programmes, so as to inform and educate existing and prospective investors about mutual funds as an asset class and to educate the public about the concept and working of mutual funds.\n To protect the interest of investors/unit holders.",
+      "page": 10,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "DESCRIPTION OF ACTIVITIES / BUSINESS OF THE ENTITY",
+      "text": " To offer investment opportunities to the investors through various schemes.\n To pool money by issuing units to the investors at the applicable Net Asset Value (NAV).\n Deploy the monies pooled from investors in various securities and manage the portfolio in accordance with objectives as disclosed in offer document and in compliance with all applicable regulations.\n Disclose various information including NAV on daily basis, Risk-o-meter of schemes, portfolio of the schemes, performance of the schemes, annual report or abridged annual report etc.\n Pay redemption proceeds, dividends etc. to the investors.\n Process investor’s financial and non – financial transactions / service requests.",
+      "page": 11,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "SERVICES PROVIDED FOR INVESTORS",
+      "text": "Non-Financial Transaction Sr. no. 1 2 3 Financial Transactions (Commercial Transactions) Sr. no. | Providing Consolidated Account Statement (CAS) for each calendar month Providing Consolidated Account Statement (CAS) for the half year | Description of Service / Activity Request for Dematerialisation of units Description of Service / Activity | by 15th of succeeding month By 21st of succeeding month | Time taken for providing service 2 Days * Time taken for providing service*\n1 | Pay-out of redemption proceeds | 10 Days\n2 | Pay-out of dividend from the record date | 15 Calendar days\n3 | Pay-out of proceeds on maturity of a close- ended scheme | 10 Days\n4 | Issue of statement of accounts specifying the number of units allotted or issue units in the dematerialized form | 5 days from the date of closure of the initial subscription list or from the date of receipt of the application\n5 | Complaints/Requests Sr. no. | Refund of subscription Money in case of New Fund Offer Description of Service / Activity | 5 days from the date of closure of the initial subscription list Time taken for providing service*\n1 | Disclosure / Reports Sr. no. | Submission of ATR to SEBI in respect of complaint received from investor through SCORES | Description of Service / Activity | 30 days | Time taken for providing service\n1 | Intimation regarding change in TER of schemes | 3 days in advance of TER effective date\n2 | Intimation regarding change in Fundamental Attributes of schemes (Exit Window) | 30 days prior to the effective date of Fundamental Attribute change\n3 | Intimation regarding Merger of schemes | 30 days prior to the effective date of Merger\n4 | Intimation regarding Conversion of Close Ended Scheme to Open Ended Scheme | 30 days prior to the effective date of conversion",
+      "page": 12,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "Notes:",
+      "text": "1. * All the above mentioned time taken for providing service (Financial & Non-Financial) will be subject to receipt of complete documentation/information from the investor.\n2. Day refers to working day unless otherwise specified.\n3. The Asset Management Companies which fail to meet the stipulated timelines maybe liable for suitable action as deemed fir in terms of SEBI Act, 1992 or regulations framed thereunder.",
+      "page": 13,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Notes:",
+      "text": "Sr. no. | Description of Service / Activity | Time taken for providing service\n5 | Disclosure of Daily NAV other than FOF Schemes | Daily by 11 pm\n6 | Disclosure of Daily NAV of FOF Schemes | T+1 by 10 am\n7 | Disclosure of Fortnightly Portfolio of Schemes (Debt Schemes) | within 5 calendar days.\n8 | Disclosure of Monthly Portfolio of Schemes | within 10 calendar days\n9 | Disclosure of half Yearly Portfolio of Schemes | within 10 calendar days\n10 | Disclosure of Risk-o-meter | by 10th of calendar day\n11 | Disclosure of TER of scheme | Every day\n12 | Disclosure of Annual report of Schemes / abridged scheme wise Annual Report | Every year before July 31\n13 | Disclosure of Annual report of AMC | Within 4 months from the end of the financial year\n14 | Disclosure of half Yearly Unaudited Financials | within 1 month\n15 | Disclosure of notice in respect of Dividend declaration | 5 calendar days prior to declaration of dividend\n16 | Disclosure of Complaints redressal report | 2 months of the close of the financial year\n17 | Disclosure of Asset Under Management | 7 days from the end of the month\n18 | Disclosure of transactions in debt and money market securities | 15 days from each transaction day\n19 | Disclosure of half yearly updated scheme information document | 1 month from the end of the half-year\n20 | Disclosure of half yearly updated Key Information Memorandum | 1 month from the end of the half-year\n21 | Disclosure of statement of additional information | 3 months from end of financial year\n22 | Disclosure of Executive Remuneration | 1 month from the end of financial year.",
+      "page": 13,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "GRIEVANCE REDRESSAL MECHANISM FOR INVESTORS",
+      "text": "1. In case of any grievance / complaint, an investor should approach the concerned Mutual\nFund / Investor Service Centre of the Mutual Fund. If the complaint remains unresolved, the investor may write to the designated Investor Relations Officer of the mutual fund.\nThe name of the Investor Relations Officer / contact person is generally mentioned in the Scheme Information Document (SID) of the mutual fund scheme, and also on the website of the concerned mutual fund, whom one may approach / write to in case of any query, complaints or grievance.\n2. If the investor’s complaint is not redressed satisfactorily, one may lodge a complaint with SEBI on SEBI’s portal, named , 'SCORES', which is a centralized web based complaints redress system. SEBI takes up the complaints registered via SCORES (https://scores.gov.in/scores/Welcome.html) with the concerned mutual fund / intermediary for timely redressal. SCORES facilitates tracking the status of the complaint.\n3. Investors may send their physical complaints to: Office of Investor Assistance and\nEducation, Securities and Exchange Board of India, SEBI Bhavan. Plot No. C4-A, ‘G’\nBlock, Bandra-Kurla Complex, Bandra (E), Mumbai - 400 051",
+      "page": 14,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "DO’s and DON’Ts FOR INVESTORS",
+      "text": "Do’s\n1. Check registration status of the Mutual Fund on SEBI website before transacting with them.\n2. Read all Scheme related documents and understand the scheme features and the risks involved and suitability of the scheme to the investor’s risk profile.\n3. Provide and keep updated KYC details including address, tax status, residency, and other key information such as PAN & bank account details.\n4. Provide own email address and mobile number and to promptly notify changes to this information, if any.\n5. Check Account Statement & Common Account Statements for discrepancy, if any and promptly bring any such discrepancies to the notice of the Asset Management",
+      "page": 14,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Company",
+      "text": "6. Read communications / notices / addendums / press releases, etc. sent / or published by the mutual fund via newspapers, email, etc.\n7. Consider availing nomination facility in respect of investments made in Mutual Funds.\n8. Choose the plan for investments i.e. Direct Plan or Regular Plan.\n9. Invest through registered and regulated entities\n10. Keep confidential critical information such as user ID, password, etc.\n11. Invest by issuing payments in the name of the Mutual fund / scheme only and not in the name of any other entity.",
+      "page": 15,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Don’ts",
+      "text": "1. Do not invest based on speculation, rumor or informal advice.\n2. Do not fall for the promise of indicative or exorbitant or assured returns.\n3. Do not issue blank cheques or blank signed transaction instructions.\n4. Do not use third-party bank accounts for fund flows for subscription or redemption of units.",
+      "page": 15,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "RIGHTS OF INVESTORS",
+      "text": "1. Right to receive information and details about the scheme including about its investment philosophy, risk profile, portfolio holdings, fees, charges and expenses and such other information as may be required under SEBI regulations to enable investors to make an informed decision about investing in a scheme, prior to making any such investment.\n2. Right to timely receipt of account statement evidencing a transaction as specified in the SEBI Mutual Funds Regulations, or to receive such statements on request.\n3. Right to receive Consolidated Account Statement (CAS) at a periodic frequency as specified by SEBI.\n4. Right to timely disclosure of daily Net Asset Values (NAV), Portfolio and Performance of each scheme including scheme’s AUM, investment objective, expense ratios on mutual fund website.\n5. Right to receive Annual report / abridged annual report of the scheme(s) invested in,",
+      "page": 15,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "RIGHTS OF INVESTORS",
+      "text": "6. Right to timely receipt of redemption proceeds / dividend payments / refunds, as applicable.\n7. Right to be notified about any change in the fundamental attributes (features) of a mutual fund scheme in which the investor has investments and to be provided a right to exit the scheme without cost, if so desired, as a result of the fundamental attribute change.\n8. Right to be informed about such disclosures which may have a material bearing on their investments in mutual fund schemes.\n9. Right to privacy of information in accordance with the applicable laws of the land.\n10. Right to security of, and access to, information provided to Asset Management\nCompanies and their service providers in relation to investments in mutual funds.\nRight to have such information corrected and receive confirmation of such correction.\n11. Right to information about how complaints are handled and can be escalated in the event investors are not satisfied with the resolution provided.\n12. Right to timely redressal of grievances and complaints within the timelines specified by regulations and the right to escalate complaint not resolved satisfactorily to the\nInvestor Grievance Officer of the respective Asset Management Company.\n13. Right to escalate unresolved complaints to SEBI via the SCORES portal.",
+      "page": 16,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "RESPONSIBILITIES OF INVESTORS",
+      "text": "1. To check registration status of the Mutual Fund on SEBI website before transacting with them.\n2. To read all Scheme related documents and understand the scheme features and the risks involved and suitability of the scheme to the investor’s risk profile.\n3. To provide and keep updated KYC details including address, tax status, residency, and other key information such as PAN & bank account details.\n4. To provide own email address and mobile number and to promptly notify changes to this information, if any.\n5. To check Account Statement & Consolidated Account Statements for discrepancy, if any and promptly bring any such discrepancies to the notice of the Asset Management",
+      "page": 16,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Company",
+      "text": "6. To read communications / notices / addendums / press releases, etc. sent / or published by the mutual fund via newspapers, email, etc.\n7. To consider availing facility to nominate in respect of investments made in Mutual\nFunds.\n8. To choose the plan for investments i.e. Direct Plan or Regular Plan.\n9. To invest through registered and regulated entities and not to invest based on speculation, rumor or informal advice.\n10. To keep confidential critical information such as user ID, password, etc.\n11. To invest by issuing payments in the name of the Mutual fund / scheme only and not in the name of any other entity.\n12. To protect oneself by not falling for the promise of indicative or exorbitant or assured returns.\n13. To protect oneself by not issuing blank cheques or blank signed transaction instructions.\n14. To avoid using third-party bank accounts for fund flows for subscription or redemption of units.\n*******",
+      "page": 17,
+      "kind": "prose",
+      "scheme_name": null
+    }
+  ]
+}

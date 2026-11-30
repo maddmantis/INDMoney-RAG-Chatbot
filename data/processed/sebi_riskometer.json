@@ -1,0 +1,441 @@
+{
+  "source": {
+    "source_id": "sebi_riskometer",
+    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2020/1602580413614.pdf",
+    "title": "Risk-o-meter Circular (Oct 2020)",
+    "format": "pdf",
+    "source_type": "sebi",
+    "scheme_name": "general",
+    "publisher": "SEBI"
+  },
+  "fetched_at": "2026-11-30",
+  "sections": [
+    {
+      "heading": "CIRCULAR",
+      "text": "SEBI/HO/IMD/DF3/CIR/P/2020/197 October 05, 2020",
+      "page": 1,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Association of Mutual Funds in India (AMFI)",
+      "text": "Sir/ Madam,\nSubject: Product Labeling in Mutual Fund schemes – Risk-o-meter\n1. Please refer to SEBI circular no. CIR/IMD/DF/5/2013 dated March 18, 2013 and CIR/IMD/DF/4/2015 dated April 30, 2015 captioned as ‘Product Labeling in Mutual Funds’.\n2. SEBI, based on the recommendation of Mutual Fund Advisory Committee (MFAC), has reviewed the guidelines for product labeling in mutual funds and the following has been decided:\na. Risk Level of a scheme will be depicted by “Risk-o-meter”, as shown below:",
+      "page": 1,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Association of Mutual Funds in India (AMFI)",
+      "text": "b. For example, the risk depicted in the above risk-o-meter is",
+      "page": 2,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Moderately High",
+      "text": "c. Risk-o-meter shall have following six levels of risk for mutual fund schemes:\ni. Low Risk ii. Low to Moderate Risk iii. Moderate Risk iv. Moderately High Risk v. High Risk and vi. Very High Risk d. The detailed guidelines for evaluation of risk levels of a scheme along with few examples are provided at Annexure A. Pursuant to calculation of risk value of the scheme portfolio based on the methodology specified in Annexure A, risk level of a scheme as mentioned at Table 11 of Annexure A shall be depicted by risk-ometer shown above at para 2(a).\ne. Based on the scheme characteristics, Mutual Funds shall assign risk level for schemes at the time of launch of scheme/New Fund Offer.\nf. Any change in risk-o-meter shall be communicated by way of Notice cum Addendum and by way of an e-mail or SMS to unitholders of that particular scheme.\ng. Risk-o-meter shall be evaluated on a monthly basis and Mutual\nFunds/AMCs shall disclose the Risk-o-meter along with portfolio disclosure for all their schemes on their respective website and on\nAMFI website within 10 days from the close of each month.",
+      "page": 2,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Moderately High",
+      "text": "h. Mutual Funds shall disclose the risk level of schemes as on March\n31 of every year, along with number of times the risk level has changed over the year, on their website and AMFI website.\ni. Mutual Funds shall publish the following table of scheme wise changes in Risk-o-meter in scheme wise Annual Reports and\nAbridged summary:\n3. Product label shall be disclosed on:\n5. This circular shall be in force with effect from January 1, 2021, to all the existing schemes and all schemes to be launched on or thereafter.\nHowever, mutual funds may choose to adopt the provisions of this circular before the effective date.",
+      "page": 3,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Moderately High",
+      "text": "Scheme name | Risk-o-meter level at start of the financial year | Risk-o-meter level at end of the financial year | Number of changes in Risk- o-meter during the financial year a. Front page of initial offering application form, Scheme Information Documents (SID) and Key Information Memorandum (KIM). b. Common application form – along with the information about the scheme. c. The product label with respect to (a) & (b) above shall be placed in proximity to the caption of the scheme and shall be prominently visible. d. Scheme advertisements – placed in manner so as to be prominently visible to investors.",
+      "page": 3,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "Moderately High",
+      "text": "4. Change in risk-o-meter will not be considered as a Fundamental Attribute\nChange of the scheme in terms of regulation 18(15A) of SEBI (Mutual\nFund) Regulations, 1996.",
+      "page": 3,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "Moderately High",
+      "text": "6. This circular is issued in exercise of the powers conferred under Section 11 (1) of the Securities and Exchange Board of India Act 1992, read with the provision of Regulation 77 of SEBI (Mutual Funds) Regulation, 1996 to protect the interests of investors in securities and to promote the development of, and to regulate the securities market.\nYours faithfully,",
+      "page": 4,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Deputy General Manager",
+      "text": "Tel no.: 022-26449266\nEmail: deenar@sebi.gov.in",
+      "page": 4,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Annexure A",
+      "text": "Risk level of a scheme shall be evaluated using the following methodology:\n1. The underlying securities of a scheme shall be assigned a value for each of the parameters based on which the risk-o-meter value will be calculated.\n2. For the purpose of evaluation of risk level, AUM of the security forming part of the scheme portfolio shall be as on last day of the given month.\n3. The evaluation of risk parameters are as detailed below:\ni. Debt securities a) Credit Risk\n Debt securities of schemes shall be valued for credit risk as follows:\n Based on the weighted average value of each instrument (weights based on the AUM), credit risk value of the portfolio shall be assigned.\n The price of debt instrument to be considered for calculating AUM shall include the accrued interest i.e. dirty price.\n For the above purpose, credit rating of the instrument as on last day of the month shall be considered.",
+      "page": 5,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Annexure A",
+      "text": "TABLE 1\nCredit rating of the Instrument | CREDIT RISK VALUE\nG-Sec/AAA/SDL/ TREPS | 1\nAA+ | 2\nAA | 3\nAA- | 4\nA+ | 5\nA | 6\nA- | 7\nBBB+ | 8\nBBB | 9\nBBB- | 10\nUnrated | 11\nBelow investment grade | 12",
+      "page": 5,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "Annexure A",
+      "text": "b) Interest Rate Risk\n Interest rate risk shall be valued using Macaulay Duration of the",
+      "page": 6,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Portfolio:",
+      "text": " For the above purpose, Macaulay Duration of an instrument as on last day of the month shall be considered.\nc) Liquidity Risk\n For measuring liquidity risk of the schemes, listing status, credit rating, structure of debt instruments is considered.\n Liquidity risk of the debt securities shall be valued as follows:",
+      "page": 6,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Portfolio:",
+      "text": "TABLE 2\nMacaulay Duration of the portfolio (years) | INTEREST RATE RISK VALUE\n≤ 0.5 | 1\n> 0.5 to ≤ 1 | 2\n> 1 to ≤ 2 | 3\n> 2 to ≤ 3 | 4\n> 3 to ≤ 4 | 5\n> 4 | 6",
+      "page": 6,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "Portfolio:",
+      "text": "TABLE 3\nInstrument | LIQUIDITY RISK VALUE\nTREPS/G-Sec/AAA rated PSU/SDLs | 1\nListed AAA rated debt securities without bespoke structures/ structured obligations, credit enhancements or embedded options* | 2\nListed AA+ rated debt securities without bespoke structures/ structured obligations, credit enhancements or embedded options* | 3\nListed AA rated debt securities without bespoke structures/ structured obligations, credit enhancements or embedded options* | 4\nListed AA- rated debt securities without bespoke structures/ structured obligations, credit enhancements or embedded options* | 5\nListed A+ rated debt securities without bespoke structures/ structured obligations, credit enhancements or embedded options* | 6\nListed A rated debt securities without bespoke structures/ structured obligations, 7credit enhancements or embedded options* | 7\nListed A- rated debt securities without bespoke structures/ structured obligations, credit enhancements or | 8",
+      "page": 6,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "Portfolio:",
+      "text": "TABLE 3\nInstrument | LIQUIDITY RISK VALUE\nembedded options*\nListed BBB+ rated debt securities without bespoke structures/ structured obligations, credit enhancements or embedded options* | 9\nListed BBB rated debt securities without bespoke structures/ structured obligations, credit enhancements or embedded options* | 10\nListed BBB- rated debt securities without bespoke structures/ structured obligations, credit enhancements or embedded options* | 11\nAAA rated debt securities with any one of the following features*-  unlisted  bespoke structure  structured obligation  credit enhancement  embedded options | 3\nAA + rated debt securities with any one of the following features*-  unlisted  bespoke structure  structured obligation  credit enhancement  embedded options | 4\nAA rated debt securities with any one of the following features*-  unlisted  bespoke structure  structured obligation  credit enhancement  embedded options | 5\nAA- rated debt securities with any one of the following features*-  unlisted  bespoke structure  structured obligation  credit enhancement  embedded options | 6\nA+ rated debt securities with any one of the following features*-  unlisted  bespoke structure  structured obligation  credit enhancement  embedded options | 7\nA rated debt securities with any one of the following | 8",
+      "page": 7,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "Portfolio:",
+      "text": "TABLE 3\nInstrument | LIQUIDITY RISK VALUE\nfeatures*-  unlisted  bespoke structure  structured obligation  credit enhancement  embedded options\nA- rated debt securities with any one of the following features*-  unlisted  bespoke structure  structured obligation  credit enhancement  embedded options | 9\nBBB+ rated debt securities within investment grade with any one of the following features*-  unlisted  bespoke structure  structured obligation  credit enhancement  embedded options | 10\nBBB rated debt securities within investment grade with any one of the following features*-  unlisted  bespoke structure  structured obligation  credit enhancement  embedded options | 11\nBBB- rated debt securities within investment grade with any one of the following features*-  unlisted  bespoke structure  structured obligation  credit enhancement  embedded options | 12\nAAA rated debt securities with more than one of the following features*-  unlisted  bespoke structure  structured obligation  credit enhancement  embedded options | 4\nAA + rated debt securities with more than one of the following features*-  unlisted  bespoke structure  structured obligation | 5",
+      "page": 8,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "Portfolio:",
+      "text": "TABLE 3\nInstrument | LIQUIDITY RISK VALUE\n credit enhancement  embedded options\nAA rated debt securities with more than one of the following features*-  unlisted  bespoke structure  structured obligation  credit enhancement  embedded options | 6\nAA- rated debt securities with more than one of the following features*-  unlisted  bespoke structure  structured obligation  credit enhancement  embedded options | 7\nA+ rated debt securities with more than one of the following features*-  unlisted  bespoke structure  structured obligation  credit enhancement  embedded options | 8\nA rated debt securities with more than one of the following features*-  unlisted  bespoke structure  structured obligation  credit enhancement  embedded options | 9\nA- rated debt securities with more than one of the following features*-  unlisted  bespoke structure  structured obligation  credit enhancement  embedded options | 10\nBBB+ rated debt securities with more than one of the following features*-  unlisted  bespoke structure  structured obligation  credit enhancement  embedded options | 11\nBBB rated debt securities with more than one of the following features*- | 12",
+      "page": 9,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "Portfolio:",
+      "text": " Liquidity Risk Value of a portfolio shall be assigned based on the weighted average of such values (weights based on the AUM) of each instrument.\n For the above purpose, instruments held by the scheme as on last day of the month shall be considered.\nd) Risk value for the debt portfolio shall be simple average of credit risk value, interest rate risk value and liquidity risk value. However, if the liquidity risk value is higher than the average of credit risk value, liquidity risk value and interest rate risk value then the value of liquidity risk shall be considered as risk value of the debt portfolio.\ne) For investment by mutual funds in instruments having short term ratings, the liquidity risk value and the credit risk value shall be based on the lowest long term rating of the instrument of the same issuer as shown above (in order to follow conservative approach) across credit rating agencies. However, if there is no long term rating of the same issuer, then based on credit rating mapping most conservative long term rating shall be taken for a given short term",
+      "page": 10,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Portfolio:",
+      "text": "TABLE 3\nInstrument | LIQUIDITY RISK VALUE\n unlisted  bespoke structure  structured obligation  credit enhancement  embedded options\nBBB- rated debt securities with more than one of the following features*-  unlisted  bespoke structure  structured obligation  credit enhancement  embedded options | 13\nBelow investment grade and unrated debt securities | 14\n*Or any other structure / feature which increase the liquidity risk of the instrument.",
+      "page": 10,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "Portfolio:",
+      "text": "rating.\nii. Equity a) Market Capitalisation\n Following values shall be assigned to the security for market capitalisation parameter:\n The market capitalisation data as published by AMFI on sixmonthly basis shall be considered.\n Based on the weighted average of the above Market\nCapitalisation values of each security (weights being AUM of the security), Market Capitalisation Value of a portfolio shall be assigned.\nb) Volatility\n Following values shall be assigned to the security based on its volatility:\n Based on the weighted average of above volatility values of each security (weights being AUM of the security), Volatility Value of a portfolio shall be assigned.\nIf an instrument is traded on multiple stock exchanges, then the most conservative volatility value across stock exchanges for a given month shall be considered.",
+      "page": 11,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Portfolio:",
+      "text": "TABLE 4\nMarket Cap of the underlying security | MARKET CAPITALISATION VALUE\nLarge cap | 5\nMid cap | 7\nSmall cap | 9",
+      "page": 11,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "Portfolio:",
+      "text": "TABLE 5\nDaily Volatility of the Security price (based on the past two years price of the security) | VOLATILITY VALUE 5\n> 1% | 6",
+      "page": 11,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "Portfolio:",
+      "text": "c) Impact Cost (Liquidity Measure)\n Impact cost shall be considered as a measure for liquidity. Based on the average impact cost of the security for previous three months including the month under consideration following values shall be assigned:\n Based on the weighted average of impact cost values of each security (weights being AUM of the security), impact cost value of a portfolio shall be assigned.\n If an instrument is traded on multiple stock exchanges, then the impact cost shall be based on average value of impact costs across stock exchanges for a given month.\nd) For investment in IPOs or recently listed securities, the following process shall be adopted for arriving at weighted average value for",
+      "page": 12,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Risk-o-meter:",
+      "text": " Market Capitalisation value: Market capitalisation of a security as on the last trading day of the month shall be compared with that of the market capitalisation of the threshold for large cap, mid cap and small cap as published by AMFI and then market capitalisation parameter of risk shall be valued based on the\nTable 4 mentioned above.\n Volatility value: For the first three months of trading of a security, the value for volatility shall be assigned as 6. From the subsequent months, volatility shall be calculated based on the available security prices as mentioned at Table 5 above.\n Impact cost value: For the first three months of trading of a security, the impact cost value shall be assigned as 5. From the",
+      "page": 12,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Risk-o-meter:",
+      "text": "TABLE 6\nAverage Impact Cost of the Security for the month | IMPACT COST VALUE 5\n>1 % to ≤ 2% | 7\n> 2% | 9",
+      "page": 12,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "Risk-o-meter:",
+      "text": "subsequent month, impact cost value shall be as mentioned in\nTable 6 above.\ne) Risk value for equity portfolio shall be simple average of market capitalisation value, volatility value and impact cost value.\niii. Equity Derivatives\n For hedging positions, the underlying security held and its corresponding derivative instrument shall not be included for arriving at risk value. For instance, if XYZ security in cash market is being hedged by its futures instrument, then the XYZ cash market security and short futures position in XYZ security both shall not be considered for arriving at risk value.\n If the quantity of derivative positions taken for hedging purposes are in excess of the underlying position against which the hedging position has been taken, the excess position shall be included while calculating the risk value.\niv. Index Futures and Stock Futures\n For index and stock futures, following values are to be assigned:\n Based on the weighted average of above values of each security (weights being AUM of the security), the risk value shall be assigned to the portfolio.\nv. Index Options and Stock Options\n For index and stock options, following values are to be assigned:",
+      "page": 13,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Risk-o-meter:",
+      "text": "TABLE 7\nValue for Index / Stock futures | INDEX / STOCK FUTURES VOLATILITY VALUE\n≤ NIFTY near month futures annualized volatility | 5\n> NIFTY near month futures annualized volatility | 6",
+      "page": 13,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "Risk-o-meter:",
+      "text": " Based on the weighted average of above values of each security (weights being AUM of the security), the risk value shall be assigned to the portfolio.\nvi. Other derivative instruments\n If the derivative instrument is used for hedging, then the hedging instrument shall not be included for calculating the risk value only if the quantity of derivative instrument is less than or equal to the quantity of underlying/instrument being hedged. If the derivative instrument position is in excess of the underlying then the excess position shall be considered while calculating the risk value.\n If Interest rate swaps (IRS) are being used for hedging purpose, then IRS shall not be considered for arriving at the risk value.\n For investment in other derivative instruments, such instruments shall be valued as under:\n Volatility calculated above is based on daily close prices of past three months of the instrument.\n Based on the weighted average of above values of each security (weights being AUM of the security), the risk value shall be assigned to the portfolio.\nvii. REITs & InvITs\n Investment by schemes in REITs and InvITs shall be valued as 7 from risk perspective.",
+      "page": 14,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Risk-o-meter:",
+      "text": "TABLE 8\nValue for Index / Stock options | INDEX / STOCK OPTIONS’ IMPLIED VOLATILITY VALUE\n≤ India VIX | 5\n> India VIX | 6",
+      "page": 14,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "Risk-o-meter:",
+      "text": "TABLE 9\nDaily Volatility of the instrument | VOLATILITY VALUE 5\n>1% | 6",
+      "page": 14,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "Risk-o-meter:",
+      "text": " Based on the weighted average of each security (weights being\nAUM of the security), the risk value shall be assigned to the portfolio.\nviii. Gold and Gold related instruments:\n Investment in Gold and gold related instruments by schemes shall be valued as 4 from risk perspective.\n Based on the weighted average of each security (weights being\nAUM of the security), the risk value shall be assigned to the portfolio.\nix. Foreign Securities\n Investment by schemes in foreign securities shall be valued as 7 from risk perspective.\n Based on the weighted average of each security (weights being\nAUM of the security), the risk value shall be assigned to the portfolio.\nx. Mutual Fund Schemes:\n For schemes holding units of other mutual fund schemes, the following values shall be assigned basis the risk-o-meter of underlying schemes:\n The risk value for investment in overseas mutual fund units or\nETFs shall be 7.",
+      "page": 15,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Risk-o-meter:",
+      "text": "TABLE 10\nRisk as per risk-o-meter | Value\nLow | 1\nLow to Moderate | 2\nModerate | 3\nModerately High | 4\nHigh | 5\nVery High | 6",
+      "page": 15,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "Risk-o-meter:",
+      "text": " Based on the weighted average of each mutual fund scheme held (weights being AUM of the scheme), the risk value shall be assigned to the portfolio.\nxi. Cash and Net Current Assets:\n Cash and Net Current Assets, shall be valued as 1 from risk perspective.\n4. Risk-o-meter value\n Based on the above calculations, the risk value arrived upon shall be mapped to the risk level mentioned in the table below and the same may be depicted in the risk-o-meter:\n5. Illustrations:\nIn order to illustrate the above process, following are a few illustrations:\nA. Debt scheme\n Consider a bond scheme category having 10 debt securities with following attributes:\no At the portfolio level, the average Macaulay Duration is\n1.41",
+      "page": 16,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Risk-o-meter:",
+      "text": "TABLE 11\nRisk Value | RISK LEVEL AS PER RISK-O-METER Low\n>1 to ≤ 2 | Low to Moderate\n>2 to ≤ 3 | Moderate\n>3 to ≤ 4 | Moderately High\n>4 to ≤ 5 | High\n>5 | Very High",
+      "page": 16,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "Risk-o-meter:",
+      "text": "TABLE 12\nSecurities held by the scheme | Weight as % of AUM | Credit rating | Structure\nA | 10% | AAA - PSU | No additional feature/structure\nB | 10% | AA- | Unlisted and has structured obligation",
+      "page": 16,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "DEBT- Security A to J",
+      "text": " Based on the above portfolio, following shall be parameter based valuing of securities held by the scheme:\n*Total is calculated as weighted average with weights based on AUM of the instrument in the scheme as under:",
+      "page": 17,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "DEBT- Security A to J",
+      "text": "TABLE 12\nSecurities held by the scheme | Weight as % of AUM | Credit rating | Structure\nC | 10% | A | No additional feature/structure\nD | 10% | BBB+ | No additional feature/structure\nE | 10% | AA | Has credit enhancement\nF | 10% | AA+ | Is bespoke and unlisted\nG | 10% | A | No additional feature/structure\nH | 10% | AA | No additional feature/structure\nI | 10% | AAA | No additional feature/structure\nJ | 10% | TREPS | -",
+      "page": 17,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "DEBT- Security A to J",
+      "text": "TABLE 13\nSecurities held by the scheme | Weight as % of AUM | Credit Risk value | Interest Rate Risk Value | Liquidity risk value\nA | 10% | 1 | 1\nB | 10% | 4 | 7\nC | 10% | 6 | 7\nD | 10% | 8 | 9\nE | 10% | 3 | 5\nF | 10% | 2 | 5\nG | 10% | 6 | 7\nH | 10% | 3 | 4\nI | 10% | 1 | 2\nJ | 10% | 1 | 1\nTOTAL* | 3.5 | 3 | 4.8",
+      "page": 17,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "DEBT- Security A to J",
+      "text": "TABLE 14\nParameter | Average | Value\nCredit risk | 3.5\nIR Risk | 1 x 3 | 3\nLR value | 4.8",
+      "page": 17,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "PORTFOLIO RISK-O-METER VALUE:",
+      "text": " Simple average of the above three parameters comes out to 3.8 ([3.5+3+4.8]/3)\n Since the liquidity risk value of 4.8 is higher than the average value of above three parameters i.e. 3.8, the risk value assigned to the scheme will be 4.8. Hence, the risk level as per Risk-ometer is High.\n Therefore, risk-o-meter for the abovementioned debt scheme would be High, and shall be as depicted below:\nB. Equity scheme\n Consider an Equity scheme having 10 equity securities with following attributes:",
+      "page": 18,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "PORTFOLIO RISK-O-METER VALUE:",
+      "text": "TABLE 14\nParameter | Average | Value\nSimple Average | 3.8",
+      "page": 18,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "PORTFOLIO RISK-O-METER VALUE:",
+      "text": "TABLE 15\nSecurities held by the scheme | Weight as % of AUM | Market Cap | Volatility | Impact cost\nA | 10% | Large Cap | 0.01% | 0.2%\nB | 10% | Large Cap | 1.5% | 0.3%",
+      "page": 18,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "PORTFOLIO RISK-O-METER VALUE:",
+      "text": " Based on the above portfolio, following shall be the scoring of the securities held by the scheme across parameters:\n* Assuming the market cap of the security at the time of listing is falling under Mid cap as per the market cap data published by AMFI, a value of 7 is considered. Volatility value and\nImpact cost value are considered as 6 and 5 respectively.\n The TOTAL mentioned above is calculated as under:",
+      "page": 19,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "PORTFOLIO RISK-O-METER VALUE:",
+      "text": "TABLE 15\nSecurities held by the scheme | Weight as % of AUM | Market Cap | Volatility | Impact cost\nC | 10% | Mid cap | 2.5% | 1.5%\nD | 10% | Mid cap | 1.5% | 1.2%\nE | 10% | Mid cap | 2% | 1.9%\nF | 10% | Mid cap | 1.5% | 1.2%\nG | 10% | Large Cap | 0.005% | 0.7%\nH | 10% | IPO | - | -\nI | 10% | Small Cap | 1.7% | 2.5%\nJ | 10% | Cash | - | -",
+      "page": 19,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "PORTFOLIO RISK-O-METER VALUE:",
+      "text": "TABLE 16\nSecurities held by the scheme | Weight as % of AUM | Market Cap Value | Volatility Value | Impact cost Value\nA | 10% | 5 | 5 | 5\nB | 10% | 5 | 6 | 5\nC | 10% | 7 | 6 | 7\nD | 10% | 7 | 6 | 7\nE | 10% | 7 | 6 | 7\nF | 10% | 7 | 6 | 7\nG | 10% | 5 | 5 | 5\nH* | 10% | 7 | 6 | 5\nI | 10% | 9 | 6 | 9\nTOTAL | 90% | 6.6 | 5.8 | 6.3",
+      "page": 19,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "PORTFOLIO RISK-O-METER VALUE:",
+      "text": "TABLE 17\nParameter | Average | Value",
+      "page": 19,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "PORTFOLIO RISK-O-METER VALUE:",
+      "text": " Simple average of the above three parameters comes out to 6.2\n[(6.6+5.8+6.3)/3]",
+      "page": 20,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "CASH – Component J",
+      "text": " Further, cash component is valued as 1.",
+      "page": 20,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "PORTFOLIO RISK-O-METER VALUE:",
+      "text": " Hence, the average for the total portfolio is 6.2 + 0.1 x 1 = 6.3\n Since the value of risk is higher than 5, it shall fall into range of\nVery High Risk.\n Therefore, risk-o-meter for the abovementioned equity scheme would be Very High, and shall be as depicted below:\nC. Multi asset scheme:\n Consider a Multi Asset category scheme having 10 securities with following attributes:",
+      "page": 20,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "PORTFOLIO RISK-O-METER VALUE:",
+      "text": "TABLE 17\nParameter | Average | Value\nMarket Cap | 6.6\nVolatility Value | 5.8\nImpact cost value | 6.3\nSimple Average | 6.2",
+      "page": 20,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "PORTFOLIO RISK-O-METER VALUE:",
+      "text": " As interest rate swap instrument was used for hedging, it is not included while calculating the risk value.\n Macaulay Duration of debt scheme portfolio (D, E & F) is 2.5 years\n Based on the above portfolio, following shall be the valuing of the securities held by the scheme across parameters:",
+      "page": 21,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "PORTFOLIO RISK-O-METER VALUE:",
+      "text": "TABLE 18\nType of security | Securities held by the scheme | Weight as % of AUM | Market Cap | Volatility | Impact cost\nEquity | A | 20% | Large Cap | 0.01% | 0.2%\nEquity | B | 10% | Large Cap | 1.5% | 0.3%\nEquity | C | 10% | Mid cap | 2.5% | 1.5%\nType of security | Securities held by the scheme | Credit rating | Macaula y Duration | Structure\nDebt | D | 10% | A | 2.6 | No additional feature/stru cture\nDebt | E | 10% | AA | 2.1 | No additional feature/stru cture\nDebt | F | 10% | AAA | 2.8 | No additional feature/stru cture\nTREPS | G | 10% | - | - | -\nGold ETF | H | 10% | - | - | -\nREITS | I | 10% | - | - | -\nInterest rate swap (IRS) | J | -20%",
+      "page": 21,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "PORTFOLIO RISK-O-METER VALUE:",
+      "text": "TABLE 19\nSecurities held by the scheme | Weight as % of AUM | Market Cap Value | Volatility Value | Impact cost Value\nA | 20% | 5 | 5 | 5\nB | 10% | 5 | 6 | 5\nC | 10% | 7 | 6 | 7\nSecurities held by the scheme | Credit Risk value | Interest rate risk value | Liquidity risk value\nD | 10% | 6 | 7\nE | 10% | 3 | 4\nF | 10% | 1 | 2\nG | 10% | 1 | 1",
+      "page": 21,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "DEBT- Security D, E, F and G",
+      "text": " For debt component, Simple average of the three parameters comes out to 1.37.\n Since the liquidity risk value of 1.4 is higher than the average value of above three parameters i.e. 1.37, the risk value assigned to the scheme will be 1.4.",
+      "page": 22,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "DEBT- Security D, E, F and G",
+      "text": "TABLE 20\nSecurities held by the scheme | Weight as % of AUM | Market Cap Value | Volatility Value | Impact cost Value\nA | 20% | 5 | 5 | 5\nB | 10% | 5 | 6 | 5\nC | 10% | 7 | 6 | 7",
+      "page": 22,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "DEBT- Security D, E, F and G",
+      "text": "TABLE 21\nParameter | Average | Value\nMarket Cap | 2.2\nVolatility Value | 2.2\nImpact cost value | 2.2\nSimple Average | 2.2",
+      "page": 22,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "DEBT- Security D, E, F and G",
+      "text": "TABLE 22\nSecurities held by the scheme | Credit Risk value | Interest rate risk value | Liquidity risk value\nD | 10% | 6 | 7\nE | 10% | 3 | 4\nF | 10% | 1 | 2\nG | 10% | 1 | 1",
+      "page": 22,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "DEBT- Security D, E, F and G",
+      "text": "TABLE 23\nParameter | Average | Value\nCredit risk | 1.1\nIR Risk | 0.4 x 4 | 1.6\nLR value | 1.4\nSimple Average | 1.37",
+      "page": 22,
+      "kind": "table",
+      "scheme_name": null
+    },
+    {
+      "heading": "PORTFOLIO RISK-O-METER VALUE:",
+      "text": " The final weighted average risk value for the portfolio is as under:\n2.2 + 1.4 + 0.4 + 0.7 = 4.7\n Since the value of risk is higher than 4, it shall fall into range of\nHigh Risk.\n Therefore, risk-o-meter for the abovementioned scheme would be\nHigh, and shall be as depicted below.",
+      "page": 23,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "PORTFOLIO RISK-O-METER VALUE:",
+      "text": "TABLE 24\nSecurities held by the scheme | Risk Value | Value\nH | 10% | 4 | 0.4\nI | 10% | 7 | 0.7",
+      "page": 23,
+      "kind": "table",
+      "scheme_name": null
+    }
+  ]
+}

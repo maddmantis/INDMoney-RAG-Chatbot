@@ -1,0 +1,449 @@
+# Architecture: INDMoney MF Bot
+
+Based on `Docs/PRD.md` (v1.0). This document describes **how** the system is built: components, data flow, module contracts, storage layout, and design decisions.
+
+---
+
+## 1. System Context
+
+```
+                ┌──────────────────────────────────────────────┐
+                │           20 official public sources          │
+                │  PPFAS (13: HTML + PDF) · AMFI (5) · SEBI (2) │
+                └───────────────────────┬──────────────────────┘
+                                        │ HTTP fetch (offline, on demand)
+                                        ▼
+┌──────────┐   question   ┌──────────────────────────────────────┐   prompt + context   ┌───────────┐
+│   User   │ ───────────► │            INDMoney MF Bot           │ ───────────────────► │    LLM    │
+│ (browser)│ ◄─────────── │  Streamlit UI · RAG core · ChromaDB  │ ◄─────────────────── │ (hosted)  │
+└──────────┘ answer+link  └──────────────────────────────────────┘   answer + source_id └───────────┘
+```
+
+- **External dependencies:** the 20 source URLs (fetched only during ingestion) and one LLM API, Groq (OpenAI-compatible), used for answer generation only.
+- **Everything else runs locally:** the embedding model, ChromaDB, guardrails, and the UI.
+- **Data the LLM receives:** only the PII-checked question and the retrieved public chunks. Raw user input that fails the PII check never leaves the app.
+
+## 2. High-Level Architecture
+
+The system has two pipelines that share one vector store.
+
+```
+═══════════════════════════ INGESTION PIPELINE (offline, `python -m app.ingest`) ═══════════════════════════
+
+ sources.yaml ─► [1 Loader] ─► data/raw/ ─► [2 Cleaner] ─► data/processed/ ─► [3 Chunker] ─► data/chunks.jsonl
+                                                                                                │
+                                                                       [4 Embedder] ◄───────────┘
+                                                                            │
+                                                                       [5 Store] ─► chroma_db/ (collection: ppfas_mf_faq)
+
+═══════════════════════════ QUERY PIPELINE (online, `streamlit run app/ui.py`) ══════════════════════════════
+
+ question ─► [A PII Guard] ─► [B Intent Router] ─► [C Retriever] ─► [D Generator] ─► [E Validator] ─► [F Formatter] ─► UI
+                 │ blocked          │ advice / perf /       │ below threshold            │ invalid
+                 ▼                  ▼ out-of-scope          ▼                            ▼
+            PII template      refusal template      "not in sources" template    fallback template
+```
+
+Each numbered or lettered box is a separate Python module with a typed input and output, so it can be run and tested on its own (PRD §9, Maintainability).
+
+## 3. Repository Layout
+
+```
+INDMoney Chat/
+├── CLAUDE.md                 # Claude Code project instructions + global rules
+├── Docs/
+│   ├── Problemstatement.txt
+│   ├── PRD.md
+│   ├── architecture.md
+│   └── implementation.md
+├── config/
+│   ├── sources.yaml          # the 20 URLs + metadata (single source of truth)
+│   └── settings.py           # paths, model names, k, thresholds, chunk sizes
+├── app/
+│   ├── ingest.py             # CLI entry: runs stages 1–5 in order
+│   ├── ingestion/
+│   │   ├── loader.py         # Stage 1: fetch HTML/PDF → data/raw/
+│   │   ├── cleaner.py        # Stage 2: raw → structured text → data/processed/
+│   │   ├── chunker.py        # Stage 3: per-type chunking → chunks.jsonl
+│   │   ├── embedder.py       # Stage 4: MiniLM embeddings (shared with query side)
+│   │   └── store.py          # Stage 5: ChromaDB upsert / query wrapper
+│   ├── query/
+│   │   ├── guardrails.py     # A: PII detection · B: intent routing
+│   │   ├── retriever.py      # C: top-k search + scheme filter + threshold
+│   │   ├── generator.py      # D: prompt build + LLM call
+│   │   ├── validator.py      # E: output checks (length, source_id, advice words)
+│   │   ├── formatter.py      # F: final answer + citation + "Last updated"
+│   │   └── pipeline.py       # orchestrates A → F, returns BotResponse
+│   ├── llm/
+│   │   └── client.py         # Groq client (OpenAI-compatible): JSON mode, 429 backoff
+│   ├── models.py             # Pydantic types: Document, Chunk, BotResponse, …
+│   ├── templates.py          # refusal / PII / fallback / disclaimer text
+│   └── ui.py                 # Streamlit chat UI
+├── data/
+│   ├── raw/                  # original HTML / PDF bytes (git-ignored)
+│   ├── processed/            # cleaned structured JSON per source
+│   └── chunks.jsonl          # all chunks with metadata
+├── chroma_db/                # persistent vector store (committed to git)
+├── eval/
+│   ├── sample_qa.yaml        # 5–10 golden questions (deliverable #4)
+│   └── run_eval.py           # metrics from PRD §11
+├── tests/                    # unit tests: guardrails, validator, pipeline only
+├── sources.md                # deliverable #2 (generated from sources.yaml)
+├── requirements.txt
+├── .env.example              # GROQ_API_KEY=…, LLM_MODEL=…
+└── README.md
+```
+
+## 4. Data Models
+
+All stages exchange these types (`app/models.py`):
+
+```python
+class SourceConfig(BaseModel):          # one entry in config/sources.yaml
+    source_id: str                      # e.g. "ppfcf_kim"
+    url: HttpUrl
+    title: str
+    format: Literal["html", "pdf"]
+    source_type: Literal["scheme_page", "kim", "faq", "factsheet",
+                         "investor_desk", "amfi", "sebi"]
+    scheme_name: str                    # "Parag Parikh Flexi Cap Fund" | "general" | "multi"
+    publisher: Literal["PPFAS", "AMFI", "SEBI"]
+
+class Section(BaseModel):               # output of the cleaner
+    heading: str | None
+    text: str
+    page: int | None
+    kind: Literal["prose", "faq", "table"]
+
+class Document(BaseModel):
+    source: SourceConfig
+    fetched_at: date
+    sections: list[Section]
+
+class Chunk(BaseModel):
+    chunk_id: str                       # f"{source_id}::{n:04d}"
+    text: str                           # text that gets embedded
+    source_id: str
+    url: str
+    title: str
+    source_type: str
+    scheme_name: str
+    publisher: str
+    section: str | None
+    page: int | None
+    fetched_at: str                     # ISO date
+
+class RetrievedChunk(BaseModel):
+    chunk: Chunk
+    score: float                        # cosine similarity, 0–1
+
+class BotResponse(BaseModel):
+    kind: Literal["answer", "refusal_advice", "refusal_performance",
+                  "out_of_scope", "not_found", "pii_blocked", "error"]
+    text: str                           # ≤ 3 sentences
+    source_url: str | None              # exactly one link on every response (pii_blocked → sebi_investor_charter)
+    last_updated: str | None
+```
+
+## 5. Ingestion Pipeline
+
+### 5.1 Source registry: `config/sources.yaml`
+The single source of truth for the 20 URLs. The loader reads **only** this file and never follows links. The `sources.md` deliverable is generated from it.
+
+```yaml
+- source_id: ppfcf_scheme
+  url: https://amc.ppfas.com/schemes/parag-parikh-flexi-cap-fund/
+  title: Parag Parikh Flexi Cap Fund – Scheme page
+  format: html
+  source_type: scheme_page
+  scheme_name: Parag Parikh Flexi Cap Fund
+  publisher: PPFAS
+# … 19 more
+```
+
+### 5.2 Stage 1: Loader (`loader.py`)
+| Aspect | Design |
+|---|---|
+| Input | `list[SourceConfig]` |
+| Output | `data/raw/{source_id}.{html,pdf}` + `data/raw/manifest.json` (url, status, fetched_at) |
+| HTTP | `requests` with a generic browser User-Agent, 30 s timeout, 3 retries with backoff. Plain HTTP only; no headless browser. |
+| Existing files | If `data/raw/{source_id}.{pdf,html}` already exists, it is used as is and not re-fetched (unless `--force`). This also lets you drop in a manually saved copy of a page that won't fetch cleanly (e.g. a JS-rendered page saved from the browser). |
+| Failed fetch | Downloads go to a temp file and replace the existing file only on success (HTTP 200, non-empty, PDFs start with `%PDF`). A failed fetch **never** overwrites or deletes an existing file; the error is recorded in the manifest. |
+| Thin HTML | If an HTML page yields under ~500 characters of visible text, the loader logs a warning and flags it in the manifest (`thin: true`) so it can be replaced by a manually saved copy. |
+| No crawling | Fetches the exact URL only. Links are never followed. |
+
+### 5.3 Stage 2: Cleaner (`cleaner.py`)
+Turns raw bytes into `Document.sections`, keeping structure that chunking will need.
+
+| Format | Approach |
+|---|---|
+| HTML | BeautifulSoup. Remove `nav, header, footer, script, style, form`, cookie banners and menus. Walk `h1–h4` to form sections. Convert `<table>` to row-wise text. Detect FAQ blocks (accordion / `dt`-`dd` / Q-A heading patterns) and set `kind="faq"`. |
+| PDF | `pdfplumber`: text per page, plus `extract_tables()` for tables (`kind="table"`). Remove repeated headers and footers (lines that appear on more than 50% of pages). Fix hyphenation across line breaks. |
+| Factsheet (multi-scheme) | Split by scheme title pages and give each section its own `scheme_name`, so a single PDF produces per-scheme sections. |
+| CHF FAQ PDF | Regex on question markers (`Q.`, numbered questions, or bold lines ending in `?`) to make `kind="faq"` sections. |
+
+Output: `data/processed/{source_id}.json` (a serialized `Document`).
+
+### 5.4 Stage 3: Chunker (`chunker.py`)
+The chunking strategy is chosen by section `kind` (PRD §7.2):
+
+```
+for section in document.sections:
+    match section.kind:
+        "faq"   → 1 chunk = 1 Q&A pair (if > MAX_TOKENS: recursive split, repeating the question in each piece)
+        "table" → 1 chunk per row/row-group, prefixed "<scheme> | <table heading> | <columns>"
+        "prose" → RecursiveCharacterTextSplitter(chunk_size=700, overlap=100,
+                                                 separators=["\n\n", "\n", ". ", " "])
+```
+
+**Contextual header.** Every chunk's embedded text starts with a short header so that short or ambiguous fragments still match the right scheme:
+
+```
+[Parag Parikh ELSS Tax Saver Fund | KIM | Exit Load]
+Nil. Units are subject to a lock-in period of 3 years …
+```
+
+**Token guard:** every chunk must be ≤ 256 tokens (the MiniLM input limit, counted with its own tokenizer). Chunks over the limit are split again.
+
+Output: `data/chunks.jsonl`, one `Chunk` per line.
+
+### 5.5 Stage 4: Embedder (`embedder.py`)
+- `SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")`, loaded once (singleton) and **shared by ingestion and query**, so both sides always use the same model.
+- `encode(texts, batch_size=64, normalize_embeddings=True)` → 384-dimensional float vectors.
+- Runs on CPU. The full corpus (a few thousand chunks at most) embeds in under a minute.
+
+### 5.6 Stage 5: Store (`store.py`)
+- `chromadb.PersistentClient(path="chroma_db/")`, collection `ppfas_mf_faq`, `metadata={"hnsw:space": "cosine"}`.
+- Embeddings are passed in explicitly (no Chroma embedding function), so the model is controlled in one place.
+- **Idempotent upsert:** for each source, `delete(where={"source_id": id})`, then `add(ids, embeddings, documents, metadatas)`.
+- Thin wrapper API: `upsert_chunks(chunks, vectors)`, `query(vector, k, where) -> list[RetrievedChunk]`, `count()`.
+
+### 5.7 Ingestion CLI
+```bash
+python -m app.ingest            # all stages for all sources (reuses existing data/raw files)
+python -m app.ingest --force    # re-fetch everything (a failed fetch keeps the existing file)
+```
+Every run processes stages 2–5 for every source; the corpus is small enough that there is no change detection or partial re-run. At the end it prints a summary: sources fetched, failed, chunk count per source, and total vectors.
+
+## 6. Query Pipeline
+
+### 6.1 Request Flow
+
+```
+User ──► ui.py ──► pipeline.answer(question)
+                     │
+                     ├─A─ guardrails.detect_pii(q)         ──hit──► BotResponse(pii_blocked)
+                     │
+                     ├─B─ guardrails.classify_intent(q)    ──advice / performance / out_of_scope──► template
+                     │        (deterministic rules only; no LLM call)
+                     │
+                     ├─C─ retriever.search(q)              ──max score < τ──► BotResponse(not_found)
+                     │        embed q → scheme filter → Chroma top-k → threshold
+                     │
+                     ├─D─ generator.generate(q, chunks)    → {answer, source_id}
+                     │
+                     ├─E─ validator.check(result, chunks)  ──fail──► retry once ──fail──► not_found
+                     │
+                     └─F─ formatter.render(result)         → BotResponse(answer)
+```
+
+### 6.2 A: PII Guard (`guardrails.detect_pii`)
+Runs **first**, on the raw input, before anything is logged or sent anywhere.
+
+| PII | Pattern (indicative) |
+|---|---|
+| PAN | `\b[A-Z]{5}[0-9]{4}[A-Z]\b` (case-insensitive) |
+| Aadhaar | `\b[2-9][0-9]{3}\s?[0-9]{4}\s?[0-9]{4}\b` |
+| Phone (IN) | `(\+91[\-\s]?)?\b[6-9][0-9]{9}\b` |
+| Email | standard email regex |
+| OTP | `\b(otp\|one[- ]time)\b` near a 4–8 digit number |
+| Account / folio | 9–18 consecutive digits, or keywords "folio", "account no" near digits |
+
+If anything matches, return the PII template. The message is **not** stored in session history or logs.
+
+### 6.3 B: Intent Router (`guardrails.classify_intent`)
+Deterministic rules only, with no LLM call, so routing is cheap, predictable, and testable. Anything no rule matches is `factual`; the validator (§6.6) is the second safety net.
+
+- *Advice:* matches opinion **phrasing**: `should i`, `is it good`, `which (fund|scheme|plan|one)? is (better|best)`, `recommend`, `worth`. Bare action words (`buy`, `sell`, `switch`, `redeem`) are **not** advice triggers, because factual process questions use them ("What is the exit load if I redeem within a year?", "Can I switch from regular to direct plan?", "How do I redeem my units?").
+- *Performance:* `return(s)`, `performance`, `cagr`, `xirr`, `how much will`, `compare … returns`, `nav growth`
+- *Out of scope:* names of other AMCs, stocks, crypto, or no MF vocabulary at all
+
+| Intent | Response | Link |
+|---|---|---|
+| advice | advice refusal template | AMFI Investor Corner (#14) or SEBI Investor Charter (#19) |
+| performance | performance template | Factsheet (#12) |
+| out_of_scope | scope message | AMFI Investor Corner (#14) |
+| factual | continue to the retriever | — |
+
+### 6.4 C: Retriever (`retriever.py`)
+1. **Scheme detection:** an alias map finds the scheme in the question, e.g. `{"flexi cap", "ppfcf", "flexicap"} → Parag Parikh Flexi Cap Fund`; `{"elss", "tax saver"} → ELSS`; and so on.
+2. **Metadata filter:**
+   - Scheme found: `where={"scheme_name": {"$in": [scheme, "multi"]}}` (`multi` covers the factsheet sections tagged to it).
+   - No scheme, concept question: no filter (AMFI/SEBI chunks are `general`).
+3. **Search:** embed the query (same embedder), `k=5`.
+4. **Threshold:** if the top score is below `τ = 0.35` (tuned on the eval set), return `not_found` with the most relevant scheme page or AMFI Investor Corner as the link.
+5. **Statement questions** ("capital gains statement", "CAS", "account statement") get a small score boost (`STATEMENT_BOOST`) for `investor_desk`, `amfi` CAS chunks (#13, #17, #18).
+6. **Expense ratio / TER questions** ("expense ratio", "TER", "total expense ratio") get a score boost (`TER_BOOST`) for `ppfas_factsheet` chunks. Scheme-specific expense ratio figures come **only** from the factsheet (#12); scheme pages don't contain them.
+
+### 6.5 D: Generator (`generator.py` + `llm/client.py`)
+**LLM interface:** `LLMClient.complete(system, user) -> dict`. The provider is **Groq**, called through its OpenAI-compatible API (`openai` SDK with `base_url=https://api.groq.com/openai/v1`). Details:
+- **Key:** `GROQ_API_KEY`, read from `st.secrets` when running under Streamlit, otherwise from `.env` / the environment.
+- **Model:** `LLM_MODEL`, configurable (set in `.env` / secrets; pick a current model from the Groq console). Temperature 0.
+- **JSON mode:** `response_format={"type": "json_object"}`. The prompt must say "JSON" and describe the keys. The response is parsed and validated with Pydantic.
+- **Rate limits:** on HTTP 429 (and transient 5xx), retry with exponential backoff and jitter, honouring the `retry-after` header when present, up to `LLM_MAX_RETRIES`. Then raise, and the pipeline returns the `error` response.
+
+**Prompt structure:**
+```
+SYSTEM:
+You are INDMoney MF Bot, a facts-only assistant for PPFAS mutual fund schemes.
+Rules:
+- Answer ONLY using the CONTEXT. If the answer is not in the CONTEXT, set "found": false.
+- At most 3 sentences. Plain language. Quote figures exactly as written.
+- Never give advice, opinions, recommendations, or compute/compare returns.
+- Return the source_id of the ONE context block your answer is based on.
+- For expense ratio / TER, prefer the factsheet (ppfas_factsheet).
+Respond as JSON: {"found": bool, "answer": str, "source_id": str}
+
+USER:
+CONTEXT:
+[source_id=ppfcf_scheme | Parag Parikh Flexi Cap Fund – Scheme page | Exit Load]
+…chunk text…
+[source_id=ppfcf_kim | … ]
+…
+QUESTION: What is the exit load of Parag Parikh Flexi Cap Fund?
+```
+
+- Context = the top-k chunks, each labeled with `source_id`. Total context stays around 2–3k tokens.
+- Structured JSON output means the citation is **chosen** from known IDs and never written freehand as a URL.
+
+### 6.6 E: Validator (`validator.py`)
+Deterministic checks on the LLM output:
+
+| Check | On failure |
+|---|---|
+| `source_id` is one of the retrieved chunks | retry once, then `not_found` |
+| `found == true` and the answer is not empty | `not_found` |
+| sentence count ≤ 3 | truncate to the first 3 sentences |
+| no advice words (`we recommend`, `you should invest`, `better fund`, …) | replace with the advice refusal |
+| no return/percentage-growth claims unless they are expense-ratio or exit-load figures from the context | replace with the performance template |
+| figures in the answer appear in the cited chunk (string match on numbers) | retry once, then `not_found` |
+
+### 6.7 F: Formatter (`formatter.py`)
+```python
+source = registry[result.source_id]
+BotResponse(
+    kind="answer",
+    text=result.answer,
+    source_url=source.url,
+    last_updated=chunk.fetched_at,          # date of that source's ingestion
+)
+```
+The UI renders this as:
+```
+<answer>
+Source: <link>
+Last updated from sources: 22 Nov 2026
+```
+
+## 7. UI (`app/ui.py`, Streamlit)
+
+```
+┌──────────────────────────────────────────────────────────┐
+│  INDMoney MF Bot                                          │
+│  Hi! Ask me factual questions about PPFAS mutual funds.   │  ← welcome line
+│  ⓘ Facts-only. No investment advice.                      │  ← persistent disclaimer
+│                                                           │
+│  [What is the expense ratio of Parag Parikh Flexi Cap?]   │
+│  [What is the lock-in period for PP ELSS Tax Saver?]      │  ← 3 example chips
+│  [How do I download my capital-gains statement?]          │
+│ ───────────────────────────────────────────────────────── │
+│  🧑 What is the exit load for Flexi Cap?                   │
+│  🤖 …answer (≤3 sentences)…                                │
+│     Source: amc.ppfas.com/schemes/… ↗                     │
+│     Last updated from sources: 22 Nov 2026                │
+│ ───────────────────────────────────────────────────────── │
+│  [ Type your question…                          ] [Send]  │
+└──────────────────────────────────────────────────────────┘
+```
+
+- `st.chat_message` / `st.chat_input`. History is kept in `st.session_state` for display only, and every turn is answered **single-turn** (resolves PRD §14 Q4 for v1).
+- Heavy resources (embedder, Chroma client, LLM client) load once with `@st.cache_resource`.
+- Messages blocked by the PII check are never added to session history.
+
+## 8. Configuration (`config/settings.py`)
+
+| Setting | Default | Notes |
+|---|---|---|
+| `EMBED_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | fixed by the requirements |
+| `CHROMA_PATH` / `COLLECTION` | `chroma_db/` / `ppfas_mf_faq` | |
+| `CHUNK_SIZE` / `CHUNK_OVERLAP` | 700 / 100 characters | prose only |
+| `MAX_CHUNK_TOKENS` | 256 | MiniLM limit |
+| `TOP_K` | 5 | |
+| `SIM_THRESHOLD` | 0.35 | tuned with `eval/` |
+| `STATEMENT_BOOST` | 0.05 | retriever boost for CAS / statement chunks |
+| `TER_BOOST` | 0.05 | retriever boost for `ppfas_factsheet` chunks on expense ratio / TER questions |
+| `LLM_BASE_URL` | `https://api.groq.com/openai/v1` | Groq, OpenAI-compatible |
+| `LLM_MODEL` | env | configurable Groq model id |
+| `LLM_TEMPERATURE` | 0 | deterministic |
+| `LLM_MAX_RETRIES` / `LLM_BACKOFF_BASE` | 5 / 1.0 s | backoff on 429 / 5xx |
+| `EVAL_DELAY_SECONDS` | 2.0 | pause between eval questions (Groq rate limits) |
+| `MAX_SENTENCES` | 3 | |
+
+Secrets (`GROQ_API_KEY`) come only from `.env` locally or `st.secrets` when hosted, and are never committed.
+
+## 9. Logging and Privacy
+- Logs contain: timestamp, intent, retrieved `source_id`s with scores, response kind, and latency.
+- The question text is logged **only after** it passes the PII check, and stays local only.
+- No user identifiers, cookies, or analytics.
+
+## 10. Evaluation (`eval/`)
+`eval/sample_qa.yaml` holds the golden set: question, expected intent, expected `source_id`, and key facts. `run_eval.py` calls `pipeline.answer()` for each item, sleeping `EVAL_DELAY_SECONDS` between questions to stay within Groq rate limits, and reports the PRD §11 metrics:
+
+| Metric | How it is measured |
+|---|---|
+| Retrieval hit rate | expected `source_id` ∈ retrieved top-k |
+| Citation correctness | `source_url` == expected source URL |
+| Factual accuracy | key facts (numbers/phrases) present in the answer |
+| Format compliance | ≤ 3 sentences, exactly 1 link, "Last updated" present |
+| Refusal accuracy | the advice/performance/PII questions get the expected `kind` |
+
+The same set is exported as the **Sample Q&A deliverable** (question → answer → link).
+
+## 11. Deployment
+
+| Option | Notes |
+|---|---|
+| **Streamlit Community Cloud / HF Spaces (primary)** | `chroma_db/` is committed to git, so the host serves the prebuilt index. There is **no auto-ingest on startup**; if the collection is missing or empty, the UI shows an error. Put `GROQ_API_KEY` and `LLM_MODEL` in platform secrets. |
+| Local | `pip install -r requirements.txt && python -m app.ingest && streamlit run app/ui.py` (re-run ingest and commit `chroma_db/` whenever sources change) |
+| Fallback | ≤ 3-min demo video if hosting isn't possible |
+
+## 12. Key Design Decisions
+
+| # | Decision | Rationale |
+|---|---|---|
+| D1 | Chunking strategy chosen per section type (FAQ / table / prose) | Matches the mixed corpus. Keeps Q&A pairs and table rows whole (PRD §7.2). |
+| D2 | Contextual header prepended to every chunk | A small model like MiniLM needs the scheme and section name inside the text to match short fragments correctly. |
+| D3 | Embeddings computed outside Chroma | One embedder instance shared by ingestion and query, so the two can't drift apart. |
+| D4 | Guardrails are deterministic rules (no LLM) and run before retrieval | Cheap, predictable, and testable. PII never reaches the LLM. |
+| D5 | LLM returns a `source_id`, the app maps it to a URL | Guarantees exactly one real citation (FR-4) and no made-up links. |
+| D6 | Validator after generation | A second deterministic check against advice, performance claims, and wrong figures. |
+| D7 | Single-turn answering | Simpler, and avoids context bleed and storing history. |
+| D8 | Groq via the OpenAI-compatible API, behind a small `LLMClient` interface | Resolves PRD §14 Q1: fast and cheap hosted inference. JSON mode gives a parseable `source_id`, and the interface keeps tests on a fake client. |
+| D10 | No headless browser; existing raw files are reused | Keeps ingestion simple and reproducible. Pages that won't fetch cleanly are saved manually into `data/raw/`, and a failed fetch never destroys a good copy. |
+| D11 | `chroma_db/` committed, no auto-ingest | The hosted app starts fast and deterministically from the exact index that was evaluated. |
+| D9 | `sources.yaml` as the single registry | Enforces "only these 20 URLs" and generates the source list deliverable. |
+
+## 13. Traceability to the PRD
+
+| PRD requirement | Component |
+|---|---|
+| FR-1, FR-2 | Retriever + Generator |
+| FR-3 | Generator prompt + Validator (sentence cap) |
+| FR-4 | Generator `source_id` + Formatter |
+| FR-5 | Formatter (`fetched_at`) |
+| FR-6 | Retriever threshold + Generator `found=false` |
+| FR-7, FR-8, FR-10 | Intent Router + Validator + templates |
+| FR-9 | PII Guard |
+| FR-11 – FR-14 | `ui.py` |
+| §7.1 – §7.4 | Ingestion stages 1–5 |
+| §11 metrics | `eval/run_eval.py` |

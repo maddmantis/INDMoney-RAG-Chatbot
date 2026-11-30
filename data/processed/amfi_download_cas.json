@@ -1,0 +1,28 @@
+{
+  "source": {
+    "source_id": "amfi_download_cas",
+    "url": "https://www.amfiindia.com/online-center/download-cas",
+    "title": "Download CAS",
+    "format": "html",
+    "source_type": "amfi",
+    "scheme_name": "general",
+    "publisher": "AMFI"
+  },
+  "fetched_at": "2026-11-30",
+  "sections": [
+    {
+      "heading": null,
+      "text": "Home/\nInvestor Corner/\nDownload CAS",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Download CAS",
+      "text": "For the convenience of mutual fund investors, the Registrars, Computer Age Management Services Limited (CAMS) and KFin Technologies Ltd (KFintech) have in a collaborative initiative, come together to provide a facility for mutual fund investors to get a consolidated account statement (CAS) showing their current holdings across all mutual funds electronically via e-CAS through a mail-back service.\nInvestors who have registered their email address with mutual funds can avail this facility and receive a soft copy of the e-CAS showing their current holdings across all mutual funds in their registered email address.\nThe following are the URLs for requesting for the e-CAS from CAMS and KFintech:\nCAMS: https://www.camsonline.com/Investors/Statements/Consolidated-Account-Statement\nKFintech: https://mfs.kfintech.com/investor/General/ConsolidatedAccountStatement\nIn addition to the above, investors can also view and download their mutual fund Portfolio & CAS on the portal of MFCentral (https://www.mfcentral.com), a collaborative online services hub launched jointly by KFintech & CAMS for the convenience of investors to transact across all their folios across all mutual funds. The investor may choose to generate a 'Summary CAS' or 'Detailed' CAS, and can choose the desired period, such as Current Financial Year, Previous Financial Year, or Specific Period (not more than 365 days) and generate the Detailed CAS as per requirement.\nFor availing various online services enabled on the MF Central portal, an investor needs to first register on the aforesaid platform by signing-up and creating a log-in and password and then choose the desired online service.\nHide Menu\nRelated Tools\nPortfolio Disclosure\nCheck-out Unclaimed Dividend Amount\nCheck-out Unclaimed Redemption Amount\nInvest Online in Mutual Fund\nDownload Monthly MF Fact Sheets",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    }
+  ]
+}

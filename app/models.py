@@ -1,0 +1,80 @@
+"""Pydantic v2 data models exchanged between pipeline stages (architecture §4)."""
+
+from __future__ import annotations
+
+from datetime import date
+from typing import Literal
+
+from pydantic import BaseModel, HttpUrl
+
+
+class SourceConfig(BaseModel):
+    """One entry in config/sources.yaml."""
+
+    source_id: str  # e.g. "ppfcf_kim"
+    url: HttpUrl
+    title: str
+    format: Literal["html", "pdf"]
+    source_type: Literal[
+        "scheme_page", "kim", "faq", "factsheet", "investor_desk", "amfi", "sebi"
+    ]
+    scheme_name: str  # "Parag Parikh Flexi Cap Fund" | "general" | "multi"
+    publisher: Literal["PPFAS", "AMFI", "SEBI"]
+
+
+class Section(BaseModel):
+    """Output of the cleaner: one structured section of a document."""
+
+    heading: str | None
+    text: str
+    page: int | None
+    kind: Literal["prose", "faq", "table"]
+    scheme_name: str | None = None  # per-section scheme (factsheet); overrides the document's "multi"
+
+
+class Document(BaseModel):
+    source: SourceConfig
+    fetched_at: date
+    sections: list[Section]
+
+
+class Chunk(BaseModel):
+    chunk_id: str  # f"{source_id}::{n:04d}"
+    text: str  # text that gets embedded
+    source_id: str
+    url: str
+    title: str
+    source_type: str
+    scheme_name: str
+    publisher: str
+    section: str | None
+    page: int | None
+    fetched_at: str  # ISO date
+
+
+class RetrievedChunk(BaseModel):
+    chunk: Chunk
+    score: float  # cosine similarity, 0-1
+
+
+class BotResponse(BaseModel):
+    kind: Literal[
+        "answer",
+        "refusal_advice",
+        "refusal_performance",
+        "out_of_scope",
+        "not_found",
+        "pii_blocked",
+        "error",
+    ]
+    text: str  # ≤ 3 sentences
+    source_url: str | None  # exactly one link on every response (pii_blocked → sebi_investor_charter)
+    last_updated: str | None
+
+
+class GenerationResult(BaseModel):
+    """Internal: structured output of the generator (LLM JSON mode)."""
+
+    found: bool
+    answer: str
+    source_id: str | None

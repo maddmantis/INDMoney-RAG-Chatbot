@@ -1,0 +1,140 @@
+{
+  "source": {
+    "source_id": "amfi_what_is_cas",
+    "url": "https://www.amfiindia.com/investor/become-mf-distributor?zoneName=consolidatedAcct",
+    "title": "What is a CAS",
+    "format": "html",
+    "source_type": "amfi",
+    "scheme_name": "general",
+    "publisher": "AMFI"
+  },
+  "fetched_at": "2026-11-30",
+  "sections": [
+    {
+      "heading": null,
+      "text": "Home/\nInvestor Corner/\nConsolidated Account Statement (CAS)",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "What is a Consolidated Account Statement ?",
+      "text": "Consolidated Account Statement (CAS) is a single/combined account statement which shows the details of financial transactions made by an investor during a month across all Mutual Funds and also other securities held in dematerialised (Demat) mode.\nCAS is issued for those folios / accounts wherein a financial transaction has been made during a month and wherein unit holders are identical, identified by Income Tax Permanent Account (PAN).\nCAS is generated on a monthly basis in respect of the PANs common to the RTAs and the Depositories.",
+      "page": null,
+      "kind": "faq",
+      "scheme_name": null
+    },
+    {
+      "heading": "Who issues the CAS ?",
+      "text": "In respect of the PANs that are common across the RTAs AND the Depositories, the CAS is generated and dispatched to the investors by the Depositories (NSDL or CDSL), providing the details of financial transactions in both mutual fund folios and depository accounts.\nIn respect of mutual fund folios, where there is no common PAN between the RTAs and the Depositories, the CAS is sent by Mutual Funds containing only the mutual fund transactions.",
+      "page": null,
+      "kind": "faq",
+      "scheme_name": null
+    },
+    {
+      "heading": "When does one receive the Consolidated Account Statement?",
+      "text": "CAS for financial transactions done during each month is sent by 10th of the following month.",
+      "page": null,
+      "kind": "faq",
+      "scheme_name": null
+    },
+    {
+      "heading": "Which transactions are included in MF CAS?",
+      "text": "Only financial transactions such as purchase of Units, redemption including maturity payments, switches, systematic transactions like SIP, SWP, STP etc., dividend payments or reinvestment of dividend, merger of schemes, allotment of bonus units etc. are shown in the CAS.\nNon-financial transactions such as change of address, bank details, nomination registration etc. are not included.",
+      "page": null,
+      "kind": "faq",
+      "scheme_name": null
+    },
+    {
+      "heading": "Will all of my portfolios be included in a single CAS?",
+      "text": "A monthly CAS will only include those portfolios in which financial transactions have taken place during the given month, (provided valid PAN numbers are provided in respect of all investors in the folio).\nFor example, if one has three portfolios, but have transacted in only two of them in the month, the CAS for the month will show only the two active portfolios and not the third one.",
+      "page": null,
+      "kind": "faq",
+      "scheme_name": null
+    },
+    {
+      "heading": "What happens if there are no financial transactions in any month in a particular portfolio?",
+      "text": "No CAS will be issued for that month.",
+      "page": null,
+      "kind": "faq",
+      "scheme_name": null
+    },
+    {
+      "heading": "What if there are no financial transactions in my folio for a long period?",
+      "text": "In respect of dormant folios, i.e., folios wherein there were no financial transactions during a half-year period ending September or March, the CAS is sent once in six months in October / April detailing the holding at the end of the previous month.",
+      "page": null,
+      "kind": "faq",
+      "scheme_name": null
+    },
+    {
+      "heading": "I hold units in the dematerialised mode. Will I get a CAS?",
+      "text": "Yes. The Depositories - NSDL or CDSL – as the case may be - shall issue the CAS, containing transaction/holding details of both mutual fund folios and depository accounts to the demat account holders.",
+      "page": null,
+      "kind": "faq",
+      "scheme_name": null
+    },
+    {
+      "heading": "Will minor's portfolios be considered for consolidation?",
+      "text": "No, a minor's portfolios will not be considered for consolidation since different portfolios of the same minor may have different guardians in different mutual funds and it will be inappropriate to consolidate on the basis of the PAN of the guardian.",
+      "page": null,
+      "kind": "faq",
+      "scheme_name": null
+    },
+    {
+      "heading": "What other information is included in the CAS, apart from financial transactions,?",
+      "text": "Apart from details of financial transactions, the opening and closing balances, the CAS also includes the registered email address, nomination registration status, mode of holding, KYC status, ISIN and Unique Client Code (UCC) for each portfolio and scheme. Mobile phone number if provided by the investor, is shown by masking the middle digits to maintain data confidentiality and privacy. However, other sensitive information such as bank account details, PAN are not be included in the CAS.",
+      "page": null,
+      "kind": "faq",
+      "scheme_name": null
+    },
+    {
+      "heading": "To which address will the CAS be sent to if I have provided different addresses in the portfolios?",
+      "text": "The CAS is generally sent to the address of the investor provided in the KYC form. However, if the KYC has not been updated in any of the portfolios considered for consolidation, then the CAS will be sent to the address available in the portfolio with the last transaction of the month by the investor.\nNote: It is advisable to update your PAN and KYC details in all portfolios in the mutual fund industry, for which you may approach the respective mutual funds or their Registrars.",
+      "page": null,
+      "kind": "faq",
+      "scheme_name": null
+    },
+    {
+      "heading": "What is the procedure to seek a duplicate CAS ?",
+      "text": "A duplicate CAS will not be available in physical statement form for the past months. If you have a registered e-mail ID, you may use the mail back services provided by Registrars of various mutual funds to get a duplicate e-CAS",
+      "page": null,
+      "kind": "faq",
+      "scheme_name": null
+    },
+    {
+      "heading": "Do you also get an individual statement from the AMC?",
+      "text": "In respect of mutual fund investors who have registered their e-mail, the respective Mutual Funds send a PDF of account statement within 5 working days after each financial transaction.\nHowever, if investors who have NOT registered their e-mail ID will get only the monthly CAS.",
+      "page": null,
+      "kind": "faq",
+      "scheme_name": null
+    },
+    {
+      "heading": "How can I verify that details mentioned in the application form are captured correctly by each AMC?",
+      "text": "The AMC's will continue to send the first account statement for a new portfolio separately, with all registered details to help you verify the same.",
+      "page": null,
+      "kind": "faq",
+      "scheme_name": null
+    },
+    {
+      "heading": "What should I do if some of my portfolios are not reflected in the monthly CAS?",
+      "text": "If you find that some of your portfolios are not reflected in the CAS, you should check the following and act appropriately:\nWhether the portfolio has had any financial transaction in that month, since the CAS includes only those portfolios with financial transactions.\nIf yes, then check whether the PAN of all the unit holders has been updated in the portfolio.\nIf no, you should get to doing that immediately so that you don't face the same problem in the future.\nIf the PAN is already updated, then you should check with the respective mutual fund or the registrar about the discrepancy.\nIn case of any discrepancy in portfolio related details in the CAS, the investors may approach the respective mutual fund or the registrar",
+      "page": null,
+      "kind": "faq",
+      "scheme_name": null
+    },
+    {
+      "heading": "Anytime e-CAS",
+      "text": "For the convenience of mutual fund investors, the Registrars, Computer Age Management Services Limited (CAMS) and KFin Technologies Ltd (KFintech) have in a collaborative initiative, come together to provide a facility for mutual fund investors to get a consolidated account statement (CAS) showing their current holdings across all mutual funds electronically via e-CAS through a mail-back service.\nInvestors who have registered their email address with mutual funds can avail this facility and receive a soft copy of the e-CAS showing their current holdings across all mutual funds in their registered email address.\nThe following are the URLs for requesting for the e-CAS from CAMS and KFintech:\nCAMS: https://www.camsonline.com/Investors/Statements/Consolidated-Account-Statement\nKFintech: https://mfs.kfintech.com/investor/General/ConsolidatedAccountStatement\nIn addition to the above, investors can also view and download their mutual fund Portfolio & CAS on the portal of MFCentral (https://www.mfcentral.com/), a collaborative online services hub launched jointly by KFintech & CAMS for the convenience of investors to transact across all their folios across all mutual funds. The investor may choose to generate a ‘Summary CAS’ or 'Detailed' CAS, and can choose the desired period, such as Current Financial Year, Previous Financial Year, or Specific Period (not more than 365 days) and generate the Detailed CAS as per requirement.\nFor availing various online services enabled on the MF Central portal, an investor needs to first register on the aforesaid platform by signing-up and creating a log-in and password and then choose the desired online service.\nHide Menu",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Related Topics",
+      "text": "Track your MF Investments using Fund Fact Sheet\nRegister/Change Bank Account details\nInvestor Service FAQs",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "source": {
+    "source_id": "ppchf_faq",
+    "url": "https://amc.ppfas.com/ppchf/pdf/CHF-FAQs.pdf",
+    "title": "Conservative Hybrid Fund: FAQ",
+    "format": "pdf",
+    "source_type": "faq",
+    "scheme_name": "Parag Parikh Conservative Hybrid Fund",
+    "publisher": "PPFAS"
+  },
+  "fetched_at": "2026-11-30",
+  "sections": [
+    {
+      "heading": null,
+      "text": "5 points related to Conservative Hybrid Funds",
+      "page": 1,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "What are Conservative Hybrid Funds (CHFs)",
+      "text": "They are open ended hybrid scheme investing predominantly in debt instruments.\nAccording to SEBI, asset allocation of scheme should be:\nType of Instruments Asset Allocation (% of Net Assets)\nDebt instruments 75% to 90%\nEquities & Equity related instruments 10% to 25%\nSuch Schemes usually may invest 75-90% of their assets in government securities, treasury bills, bonds, debentures and other money market instruments. The rest is allocated to equities & equity related instruments.\nIt is 'conservative' in the sense that most of the corpus is invested in a mix of accrual and duration instruments without taking on excessive credit or interest rate risk.\nIt is 'hybrid' means owing to the inclusion of Two asset classes within one Scheme.",
+      "page": 1,
+      "kind": "faq",
+      "scheme_name": null
+    },
+    {
+      "heading": "How does a CHF help investors?",
+      "text": "1. The debt allocation has the potential to provide investors with a regular income - in the form of rent or dividend.\n2. The non-debt portion has the potential to grow in the Net Asset Value owing to changes in the market-price of the underlying assets over a period of time.",
+      "page": 1,
+      "kind": "faq",
+      "scheme_name": null
+    },
+    {
+      "heading": "What are the costs inherent in a CHF",
+      "text": "As per SEBI Regulations, there is no Entry Load however, there is a Total Expense Ratio and\nStamp duty which is borne by the investor and Exit Load as applicable",
+      "page": 1,
+      "kind": "faq",
+      "scheme_name": null
+    },
+    {
+      "heading": "Suitability",
+      "text": "CHFs could be considered by those investors who are:\n- Desiring diversified asset allocation within one scheme\n- Preferring to outsource the task of managing the complexities involved in debt investing.\n- Not attempting to try to profit from every movement in interest rates through active trading in debt securities.",
+      "page": 2,
+      "kind": "faq",
+      "scheme_name": null
+    },
+    {
+      "heading": "How do CHFs differ from:",
+      "text": "Aggressive Hybrid Funds (AHF) :\nAHF is an open-ended hybrid scheme investing predominantly in equity and equity related instruments. AHFs flip the asset allocation, investing 65-80% in Equity and Equity related instrument and the remaining 20-35% in debt instruments. They are taxed like Equity\nSchemes.\nBalanced Hybrid Funds (BHF):\nBHF is an open-ended balanced scheme investing in equity and debt instruments. They invest between 40 - 60% in Equity and Equity related instrument and the balance in debt securities.\nMutual Funds are permitted to offer either an Aggressive Hybrid fund or Balanced Hybrid\nFund.\nDynamic Asset Allocation or Balanced Advantage Funds:\nThe scheme is an open-ended dynamic asset allocation fund. This funds typically do\nInvestment in equity/ debt that is managed dynamically.\nUnlike a CHF they must invest across various 'durations'.\nMulti-Asset Allocation Funds:\nAs per SEBI’s categorization the scheme is an open ended scheme investing in three different asset classes. These types of schemes are mandated to invest in a minimum of three asset classes (Say for example, Equities, Debt and Gold) with a minimum allocation of\n10% in each asset class.\nMutual Fund investments are subject to market risks, read all scheme related documents carefully.",
+      "page": 2,
+      "kind": "faq",
+      "scheme_name": null
+    }
+  ]
+}

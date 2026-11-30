@@ -1,0 +1,123 @@
+"""Central configuration: paths, model names, thresholds, and tunables.
+
+Every path, model name, and threshold used by the app lives here (architecture §8).
+Values that may be overridden are read from environment variables (loaded from `.env`),
+falling back to the defaults below. Secrets such as GROQ_API_KEY are not read here; the
+LLM client looks them up from `st.secrets` or the environment (architecture §6.5).
+"""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+# ── Paths ────────────────────────────────────────────────────────────────────
+ROOT_DIR: Path = Path(__file__).resolve().parent.parent
+load_dotenv(ROOT_DIR / ".env")
+
+CONFIG_DIR: Path = ROOT_DIR / "config"
+SOURCES_YAML: Path = CONFIG_DIR / "sources.yaml"
+
+DATA_DIR: Path = ROOT_DIR / "data"
+RAW_DIR: Path = DATA_DIR / "raw"
+MANIFEST_PATH: Path = RAW_DIR / "manifest.json"
+PROCESSED_DIR: Path = DATA_DIR / "processed"
+CHUNKS_PATH: Path = DATA_DIR / "chunks.jsonl"
+
+LOG_DIR: Path = ROOT_DIR / "logs"
+EVAL_DIR: Path = ROOT_DIR / "eval"
+
+
+def _env_str(name: str, default: str) -> str:
+    return os.getenv(name, default)
+
+
+def _env_int(name: str, default: int) -> int:
+    value = os.getenv(name)
+    return int(value) if value not in (None, "") else default
+
+
+def _env_float(name: str, default: float) -> float:
+    value = os.getenv(name)
+    return float(value) if value not in (None, "") else default
+
+
+# ── Source registry ──────────────────────────────────────────────────────────
+EXPECTED_SOURCE_COUNT: int = 20
+
+# ── Loader (ingestion stage 1) ───────────────────────────────────────────────
+HTTP_USER_AGENT: str = _env_str(
+    "HTTP_USER_AGENT",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+)
+HTTP_TIMEOUT_SECONDS: float = _env_float("HTTP_TIMEOUT_SECONDS", 30.0)
+HTTP_MAX_RETRIES: int = _env_int("HTTP_MAX_RETRIES", 3)
+HTTP_BACKOFF_FACTOR: float = _env_float("HTTP_BACKOFF_FACTOR", 1.0)
+HTTP_RETRY_STATUSES: tuple[int, ...] = (429, 500, 502, 503, 504)
+THIN_HTML_MIN_CHARS: int = _env_int("THIN_HTML_MIN_CHARS", 500)
+
+# ── Cleaner (ingestion stage 2) ──────────────────────────────────────────────
+MIN_SECTION_CHARS: int = 20  # drop sections shorter than this
+REPEATED_LINE_PAGE_FRACTION: float = 0.5  # header/footer = line on > this share of pages
+REPEATED_LINE_MIN_PAGES: int = 3  # only detect headers/footers in docs this long
+GARBLED_NON_ASCII_FRACTION: float = 0.3  # drop lines whose letters are mostly mojibake
+GARBLED_SHORT_TOKEN_FRACTION: float = 0.6  # drop rotated text split into 1-2 char tokens
+GARBLED_MIN_TOKENS: int = 6
+HEADING_MAX_CHARS: int = 70
+HEADING_MAX_WORDS: int = 8
+HEADING_MIN_CAPITALIZED_FRACTION: float = 0.6  # share of long words in Title Case
+BOLD_QUESTION_MAX_CHARS: int = 200  # <b>…?</b> longer than this is not a FAQ question
+FACTSHEET_SOURCE_ID: str = "ppfas_factsheet"
+CHF_FAQ_SOURCE_ID: str = "ppchf_faq"
+# Factsheet column gutters are searched for within these x ranges (PDF points).
+FACTSHEET_GUTTER_RANGES: tuple[tuple[float, float], ...] = ((195.0, 235.0), (430.0, 540.0))
+FACTSHEET_GUTTER_MAX_STRADDLE_FRACTION: float = 0.03  # words crossing a gutter
+FACTSHEET_GUTTER_MIN_COLUMN_WORDS: int = 15
+FACTSHEET_COLUMN_PROBE_WIDTH: float = 30.0  # words must start this close right of a gutter
+FACTSHEET_TITLE_LINES: int = 3  # a page's scheme title is in its first lines
+IN_SCOPE_SCHEMES: tuple[str, ...] = (
+    "Parag Parikh Flexi Cap Fund",
+    "Parag Parikh Large Cap Fund",
+    "Parag Parikh ELSS Tax Saver Fund",
+    "Parag Parikh Conservative Hybrid Fund",
+)
+OTHER_PPFAS_SCHEMES: tuple[str, ...] = (
+    "Parag Parikh Dynamic Asset Allocation Fund",
+    "Parag Parikh Arbitrage Fund",
+    "Parag Parikh Liquid Fund",
+)
+
+# ── Embeddings + vector store ────────────────────────────────────────────────
+EMBED_MODEL: str = _env_str("EMBED_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
+EMBED_BATCH_SIZE: int = _env_int("EMBED_BATCH_SIZE", 64)
+CHROMA_PATH: Path = Path(_env_str("CHROMA_PATH", str(ROOT_DIR / "chroma_db")))
+COLLECTION: str = _env_str("COLLECTION", "ppfas_mf_faq")
+
+# ── Chunking ─────────────────────────────────────────────────────────────────
+CHUNK_SIZE: int = _env_int("CHUNK_SIZE", 700)  # characters, prose only
+CHUNK_OVERLAP: int = _env_int("CHUNK_OVERLAP", 100)  # characters, prose only
+MAX_CHUNK_TOKENS: int = _env_int("MAX_CHUNK_TOKENS", 256)  # MiniLM input limit, incl. [CLS]/[SEP]
+MIN_CHUNK_BODY_CHARS: int = 30  # drop chunks whose body is shorter
+HEADER_MAX_HEADING_CHARS: int = 80  # section heading length inside the contextual header
+TABLE_LABEL_MAX_CHARS: int = 80  # a row's first cell is repeated on its split pieces if short
+MIN_SPLIT_CHARS: int = 80  # below this, fall back to splitting on words
+
+# ── Retrieval ────────────────────────────────────────────────────────────────
+TOP_K: int = _env_int("TOP_K", 5)
+SIM_THRESHOLD: float = _env_float("SIM_THRESHOLD", 0.35)  # tuned with eval/
+STATEMENT_BOOST: float = _env_float("STATEMENT_BOOST", 0.05)  # CAS / statement chunks
+TER_BOOST: float = _env_float("TER_BOOST", 0.05)  # ppfas_factsheet on expense ratio / TER
+
+# ── LLM (Groq, OpenAI-compatible) ────────────────────────────────────────────
+LLM_BASE_URL: str = _env_str("LLM_BASE_URL", "https://api.groq.com/openai/v1")
+LLM_MODEL: str = _env_str("LLM_MODEL", "")  # configurable Groq model id
+LLM_TEMPERATURE: float = _env_float("LLM_TEMPERATURE", 0.0)
+LLM_MAX_RETRIES: int = _env_int("LLM_MAX_RETRIES", 5)
+LLM_BACKOFF_BASE: float = _env_float("LLM_BACKOFF_BASE", 1.0)  # seconds
+
+# ── Answers + evaluation ─────────────────────────────────────────────────────
+MAX_SENTENCES: int = _env_int("MAX_SENTENCES", 3)
+EVAL_DELAY_SECONDS: float = _env_float("EVAL_DELAY_SECONDS", 2.0)

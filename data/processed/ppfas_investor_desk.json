@@ -1,0 +1,168 @@
+{
+  "source": {
+    "source_id": "ppfas_investor_desk",
+    "url": "https://amc.ppfas.com/investor-desk/",
+    "title": "Investor Desk (statements)",
+    "format": "html",
+    "source_type": "investor_desk",
+    "scheme_name": "general",
+    "publisher": "PPFAS"
+  },
+  "fetched_at": "2026-11-30",
+  "sections": [
+    {
+      "heading": null,
+      "text": "Regulatory Circulars\nLink to Smart ODR Portal\nLink for completing eNomination\nOnline KYC\nModification\nFor queries/complaints please write to us at [email protected] | If you have any Grievance, please visit here.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Our Fund & Schemes",
+      "text": "Our offerings across core equity, hybrid and cash management schemes.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Forms",
+      "text": "Download KYC, transaction, nomination & other forms and service requests.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Transfer Funds Via NEFT/RTGS",
+      "text": "Bank a/c details for NEFT/RTGS, bank-to-bank transfers & cheque payments.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Tools & Calculators",
+      "text": "SIP calculator, future value estimators & other financial planning tools.\nA simple & user-friendly app for seamless investing. Your direct gateway to PPFAS Mutual Fund schemes.\nLogin / Register\nLearn More\nScan to get app",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "NAV via SMS",
+      "text": "Get the latest NAV of our schemes directly on your mobile via SMS text",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Change of Bank Mandates",
+      "text": "Powered by CAMS\nChange, register or delete bank mandates linked to your MF portfolio.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Non-Business Days",
+      "text": "View the list of non-business days for equity, debt, and hybrid schemes",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Redemption Payout Schedules",
+      "text": "Check the payout schedule for redemptions across our schemes.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "MFCentral",
+      "text": "A unified investment management platform for all your MF investments.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "List of Partners",
+      "text": "View our network of distribution partners.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Submit FATCA/CRS",
+      "text": "Submit tax residency self-certification online for FATCA/CRS compliance.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "CAMS Investor Service Centres",
+      "text": "Locate the nearest CAMS Investor Service Centre.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Request Statements",
+      "text": "Powered by CAMS\nInstant access to your mutual fund account and tax statements.\nAccount Statement\nCapital Gain/Loss Statement\nExit Load Statement",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Investor Presentation",
+      "text": "An overview of our core beliefs, investment approach, and fund offerings.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Newsletter",
+      "text": "Our monthly communication to help you stay informed.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Investor Awareness Programmes",
+      "text": "Learn about our initiatives to promote investor awareness and education.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Grievance Policy",
+      "text": "Have a concern? Write to us. Download our grievance redressal policy.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Courier Services",
+      "text": "Request pick-up services for your physical forms and documents.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Details of Unclaimed Dividend or Redemption",
+      "text": "Check for any unclaimed dividend or redemption amounts.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Disclosure of Investor Complaints",
+      "text": "View disclosure of investor complaints as per SEBI norms.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Contact Us",
+      "text": "Contact us or request a call back to get in touch with our team.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    }
+  ]
+}

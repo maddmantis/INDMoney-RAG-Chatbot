@@ -1,0 +1,189 @@
+{
+  "source": {
+    "source_id": "amfi_categorization",
+    "url": "https://www.amfiindia.com/investor/knowledge-center-info?zoneName=CategorizationOfMutualFundSchemes",
+    "title": "Categorization of MF Schemes",
+    "format": "html",
+    "source_type": "amfi",
+    "scheme_name": "general",
+    "publisher": "AMFI"
+  },
+  "fetched_at": "2026-11-30",
+  "sections": [
+    {
+      "heading": null,
+      "text": "Home/\nInvestor Corner/\nCategorization of Mutual Fund Schemes",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Categorization of Mutual Fund Schemes",
+      "text": "As per SEBI guidelines on Categorization and Rationalization of schemes issued in October 2017, mutual fund schemes are classified as –\nEquity Schemes\nDebt Schemes\nHybrid Schemes\nSolution Oriented Schemes – For Retirement and Children\nOther Schemes – Index Funds & ETFs and Fund of Funds\n– Under Equity category, Large, Mid and Small cap stocks have now been defined.\n– Naming convention of the schemes, especially debt schemes, as per the risk level of underlying portfolio (e.g., the erstwhile ‘Credit Opportunity Fund’ is now called “Credit Risk Fund”)\n– Balanced / Hybrid funds are further categorised into conservative hybrid fund, balanced hybrid fund and aggressive hybrid fund.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "EQUITY SCHEMES",
+      "text": "An equity Scheme is a fund that –\n– Primarily invests in equities and equity related instruments.\n– Seeks long term growth but could be volatile in the short term.\n– Suitable for investors with higher risk appetite and longer investment horizon.\nThe objective of an equity fund is generally to seek long-term capital appreciation. Equity funds may focus on certain sectors of the market or may have a specific investment style, such as investing in value or growth stocks.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Sector Specific Funds",
+      "text": "Sectoral funds invest in a particular sector of the economy such as infrastructure, banking, technology or pharmaceuticals etc.\n– Since these funds focus on just one sector of the economy, they limit diversification, and are thus riskier.\n– Timing of investment into such funds are important, because the performance of the sectors tend to be cyclical.\nExamples of Sector Specific Funds - Equity Mutual Funds with an investment objective to invest in\nPharma & Healthcare Sector\nBanking & Finance Sector:\nFMCG (fast moving consumer goods) and related sectors.\nTechnology and related sectors",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Thematic funds",
+      "text": "Thematic funds select stocks of companies in industries that belong to a particular theme - For example, Infrastructure, Service industries, PSUs or MNCs.\nThey are more diversified than Sectoral Funds and hence have lower risk than Sectoral funds.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Value Funds (Strategy and Style Based Funds)",
+      "text": "Equity funds may be categorized based on the valuation parameters adopted in stock selection, such as\n– Growth funds identify momentum stocks that are expected to perform better than the market\n– Value funds identify stocks that are currently undervalued but are expected to perform well over time as the value is unlocked\nEquity funds may hold a concentrated portfolio to benefit from stock selection.\n– These funds will have a higher risk since the effect of a wrong selection can be substantial on the portfolio’s return",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Contra Funds",
+      "text": "Contra funds are equity mutual funds that take a contrarian view on the market.\nUnderperforming stocks and sectors are picked at low price points with a view that they will perform in the long run.\nThe portfolios of contra funds have defensive and beaten down stocks that have given negative returns during bear markets.\nThese funds carry the risk of getting calls wrong as catching a trend before the herd is not possible in every market cycle and these funds typically underperform in a bull market.\nAs per the SEBI guidelines on Scheme categorisation of mutual funds, a fund house can either offer a Contra Fund or a Value Fund, not both.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Equity Linked Savings Scheme (ELSS)",
+      "text": "ELSS invests at least 80% in stocks in accordance with Equity Linked Saving Scheme, 2005, notified by Ministry of Finance.\nHas lock-in period of 3 years (which is shortest amongst all other tax saving options)\nCurrently eligible for deduction under Sec 80C of the Income Tax Act upto ₹1,50,000",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "DEBT SCHEMES",
+      "text": "A debt fund (also known as income fund) is a fund that invests primarily in bonds or other debt securities.\nDebt funds invest in short and long-term securities issued by government, public financial institutions, companies\n– Treasury bills, Government Securities, Debentures, Commercial paper, Certificates of Deposit and others\nDebt funds can be categorized based on the tenor of the securities held in the portfolio and/or on the basis of the issuers of the securities or their fund management strategies, such as\n– Short-term funds, Medium-term funds, Long-term funds\n– Gilt fund, Treasury fund, Corporate bond fund, Infrastructure debt fund\nFloating rate funds, Dynamic Bond funds, Fixed Maturity Plans\nDebt funds have potential for income generation and capital preservation.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Debt Fund Categories as per SEBI guidelines on Categorization and Rationalization of schemes",
+      "text": "Dynamic Bond funds alter the tenor of the securities in the portfolio in line with expectation on interest rates. The tenor is increased if interest rates are expected to go down and vice versa\nFloating rate funds invest in bonds whose interest are reset periodically so that the fund earns coupon income that is in line with current rates in the market, and eliminates interest rate risk to a large extent",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Short-Term Debt Funds",
+      "text": "The primary focus of short-term debt funds is coupon income. Short term debt funds have to also be evaluated for the credit risk they may take to earn higher coupon income. The tenor of the securities will define the return and risk of the fund.\n– Funds holding securities with lower tenors have lower risk and lower return.\nLiquid funds invest in securities with not more than 91 days to maturity.\nUltra Short-Term Debt Funds hold a portfolio with a slightly higher tenor to earn higher coupon income.\nShort-Term Fund combine coupon income earned from a pre-dominantly short-term debt portfolio with some exposure to longer term securities to benefit from appreciation in price.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Fixed Maturity Plans (FMPs)",
+      "text": "-FMPs are closed-ended funds which eliminate interest rate risk and lock-in a yield by investing only in securities whose maturity matches the maturity of the fund.\n– FMPs create an investment portfolio whose maturity profile match that of the FMP tenor.\n– Potential to provide better returns than liquid funds and Ultra Short Term Funds since investments are locked in\n– Low mark to market risk as investments are liquidated at maturity.\n– Investors commit money for a fixed period.\n– Investors cannot prematurely redeem the units from the fund\n– FMPs, being closed-end schemes are mandatorily listed - investors can buy or sell units of FMPs only on the stock exchange after the NFO.\n– Only Units held in dematerialized mode can be traded; therefore investors seeking liquidity in such schemes need to have a demat accoun",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Capital Protection Oriented Funds",
+      "text": "Capital Protection Oriented Funds are close-ended hybrid funds that create a portfolio of debt instruments and equity derivatives\n– The portfolio is structured to provide capital protection and is rated by a credit rating agency on its ability to do so. The rating is reviewed every quarter.\n– The debt component of the portfolio has to be invested in instruments with the highest investment grade rating.\n– A portion of the amount brought in by the investors is invested in debt instruments that is expected to mature to the par value of the capital invested by investors into the fund. The capital is thus protected.\n– The remaining portion of the funds is used to invest in equity derivatives to generate higher returns",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Hybrid funds",
+      "text": "Hybrid funds Invest in a mix of equities and debt securities.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Hybrid funds",
+      "text": "Invest in a mix of equities and debt securities. They seek to find a ‘balance’ between growth and income by investing in both equity and debt.\n– The regular income earned from the debt instruments provide greater stability to the returns from such funds.\n– The proportion of equity and debt that will be held in the portfolio is indicated in the Scheme Information Document\n– Equity oriented hybrid funds (Aggressive Hybrid Funds) are ideal for investors looking for growth in their investment with some stability.\n– Debt-oriented hybrid funds (Conservative Hybrid Fund) are suitable for conservative investors looking for a boost in returns with a small exposure to equity.\n– The risk and return of the fund will depend upon the equity exposure taken by the portfolio - Higher the allocation to equity, greater is the risk",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Multi Asset Funds",
+      "text": "A multi-asset fund offers exposure to a broad number of asset classes, often offering a level of diversification typically associated with institutional investing.\nMulti-asset funds may invest in a number of traditional equity and fixed income strategies, index-tracking funds, financial derivatives as well as commodity like gold.\nThis diversity allows portfolio managers to potentially balance risk with reward and deliver steady, long-term returns for investors, particularly in volatile markets.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Arbitrage Funds",
+      "text": "“Arbitrage” is the simultaneous purchase and sale of an asset to take advantage of the price differential in the two markets and profit from price difference of the asset on different markets or in different forms.\n– Arbitrage fund buys a stock in the cash market and simultaneously sells it in the Futures market at a higher price to generate returns from the difference in the price of the security in the two markets.\n– The fund takes equal but opposite positions in both the markets, thereby locking in the difference.\n– The positions have to be held until expiry of the derivative cycle and both positions need to be closed at the same price to realize the difference.\n– The cash market price converges with the Futures market price at the end of the contract period. Thus it delivers risk-free profit for the investor/trader.\n– Price movements do not affect initial price differential because the profit in one market is set-off by the loss in the other market.\n– Since mutual funds invest own funds, the difference is fully the return.\nHence, Arbitrage funds are considered to be a good choice for cautious investors who want to benefit from a volatile market without taking on too much risk.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Index Funds",
+      "text": "Index funds create a portfolio that mirrors a market index.\n– The securities included in the portfolio and their weights are the same as that in the index\n– The fund manager does not rebalance the portfolio based on their view of the market or sector\n– Index funds are passively managed, which means that the fund manager makes only minor, periodic adjustments to keep the fund in line with its index. Hence, Index fund offers the same return and risk represented by the index it tracks.\n– The fees that an index fund can charge is capped at 1.5%\nInvestors have the comfort of knowing the stocks that will form part of the portfolio, since the composition of the index is known.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Exchange Traded Funds (ETFs)",
+      "text": "An ETF is a marketable security that tracks an index, a commodity, bonds, or a basket of assets like an index fund.\nETFs are listed on stock exchanges.\nUnlike regular mutual funds, an ETF trades like a common stock on a stock exchange. The traded price of an ETF changes throughout the day like any other stock, as it is bought and sold on the stock exchange.\nETF Units are compulsorily held in Demat mode\nETFs are passively managed, which means that the fund manager makes only minor, periodic adjustments to keep the fund in line with its index\nBecause an ETF tracks an index without trying to outperform it, it incurs lower administrative costs than actively managed portfolios.\nRather than investing in an ‘active’ fund managed by a fund manager, when one buy units of an ETF one is harnessing the power of the market itself.\nSuitable for investors seeking returns similar to index and liquidity similar to stocks",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Fund of Funds (FoF)",
+      "text": "Fund of funds are mutual fund schemes that invest in the units of other schemes of the same mutual fund or other mutual funds.\nThe schemes selected for investment will be based on the investment objective of the FoF\nThe FoF have two levels of expenses: that of the scheme whose units the FoF invests in and the expense of the FoF itself. Regulations limit the total expenses that can be charged across both levels as follows:\n– TER in respect of FoF investing liquid schemes, index funds & ETFs has been capped @ 1%\n– TER of FoF investing in equity-oriented schemes has been capped @ 2.25%\n– TER of FoF investing in other schemes than mentioned above has been capped @2%.",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Gold Exchange Traded Funds (FoF)",
+      "text": "Gold ETFs are ETFs with gold as the underlying asset\n– The scheme will issue units against gold held. Each unit will represent a defined weight in gold, typically one gram.\n– The scheme will hold gold in form of physical gold or gold related instruments approved by SEBI.\n– Schemes can invest up to 20% of net assets in Gold Deposit Scheme of banks\nThe price of ETF units moves in line with the price of gold on metal exchange.\nAfter the NFO, units are issued to intermediaries called authorized participants against gold or funds submitted. They can also redeem the units for the underlying gol",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "Benefits of Gold ETFs",
+      "text": "Convenience --> option of holding gold electronically instead of physical gold.\n– Safer option to hold gold since there are no risks of theft or purity.\n– Provides easy liquidity and ease of transaction.\nFor the purpose of capital gains taxation, Gold ETFs are considered as \"Specified Mutual Funds\" (i.e., non-equity oriented mutual funds).\nNo wealth tax is applicable on Gold ETFs .",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "International Funds",
+      "text": "International funds enable investments in markets outside India, by holding in their portfolio one or more of the following:\n– Equity of companies listed abroad.\n– ADRs and GDRs of Indian companies.\n– Debt of companies listed abroad.\n– ETFs of other countries.\n– Units of passive index funds in other countries.\n– Units of actively managed mutual funds in other countries.\nInternational equity funds may also hold some of their portfolios in Indian equity or debt.\n– They can hold some portion of the portfolio in money market instruments to manage liquidity.\nInternational funds gives the investor additional benefits of\n– Diversification, since global markets may have a low correlation with domestic markets.\n– Investment options that may not be available domestically.\n– Access to companies that are global leaders in their field.\nThere are risks associated with investing in such funds, such as –\n– Political events and macro economic factors that are less familiar and therefore difficult to interpret\n– Movements in foreign exchange rate may affect the return on redemption\n– Countries may change their investment policy towards global investors.\nFor the purpose of taxation, these funds are considered as non-equity oriented mutual fund schemes.\nHide Menu",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    },
+    {
+      "heading": "What's Covered?",
+      "text": "EQUITY SCHEMES\nSector Specific Funds\nThematic funds\nValue Funds (Strategy and Style Based Funds)\nContra Funds\nEquity Linked Savings Scheme (ELSS)\nDEBT SCHEMES\nShort-Term Debt Funds\nFixed Maturity Plans (FMPs)\nCapital Protection Oriented Funds\nHybrid funds\nMulti Asset Funds\nArbitrage Funds\nIndex Funds\nExchange Traded Funds (ETFs)\nFund of Funds (FoF)\nGold Exchange Traded Funds (FoF)\nBenefits of Gold ETFs\nInternational Funds",
+      "page": null,
+      "kind": "faq",
+      "scheme_name": null
+    },
+    {
+      "heading": "Related Topics",
+      "text": "Types of MF Schemes\nRisks in MF\nAdvantages of Investing in MF",
+      "page": null,
+      "kind": "prose",
+      "scheme_name": null
+    }
+  ]
+}

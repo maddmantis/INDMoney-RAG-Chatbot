@@ -1,0 +1,166 @@
+# Source registry: the 20 official URLs (PRD §5.2). Single source of truth.
+# The loader fetches only these exact URLs and never follows links.
+# URLs and titles are copied exactly from PRD §5.2 (including query strings).
+
+# ── PPFAS Mutual Fund (13) ──────────────────────────────────────────────────
+- source_id: ppfcf_scheme
+  url: https://amc.ppfas.com/schemes/parag-parikh-flexi-cap-fund/
+  title: "Flexi Cap Fund: Scheme page"
+  format: html
+  source_type: scheme_page
+  scheme_name: Parag Parikh Flexi Cap Fund
+  publisher: PPFAS
+
+- source_id: ppfcf_kim
+  url: https://amc.ppfas.com/downloads/parag-parikh-flexi-cap-fund/KIM_PPFCF.pdf?31082026
+  title: "Flexi Cap Fund: KIM"
+  format: pdf
+  source_type: kim
+  scheme_name: Parag Parikh Flexi Cap Fund
+  publisher: PPFAS
+
+- source_id: pplcf_scheme
+  url: https://amc.ppfas.com/schemes/parag-parikh-large-cap-fund/
+  title: "Large Cap Fund: Scheme page"
+  format: html
+  source_type: scheme_page
+  scheme_name: Parag Parikh Large Cap Fund
+  publisher: PPFAS
+
+- source_id: pplcf_faq
+  url: https://amc.ppfas.com/schemes/parag-parikh-large-cap-fund/faqs/
+  title: "Large Cap Fund: FAQ"
+  format: html
+  source_type: faq
+  scheme_name: Parag Parikh Large Cap Fund
+  publisher: PPFAS
+
+- source_id: pplcf_kim
+  url: https://amc.ppfas.com/pplcf/pdf/KIM_Parag_Parikh_Large_Cap_Fund.pdf?09012026_1
+  title: "Large Cap Fund: KIM"
+  format: pdf
+  source_type: kim
+  scheme_name: Parag Parikh Large Cap Fund
+  publisher: PPFAS
+
+- source_id: ppelss_scheme
+  url: https://amc.ppfas.com/schemes/parag-parikh-elss-tax-saver-fund/
+  title: "ELSS Tax Saver Fund: Scheme page"
+  format: html
+  source_type: scheme_page
+  scheme_name: Parag Parikh ELSS Tax Saver Fund
+  publisher: PPFAS
+
+- source_id: ppelss_faq
+  url: https://amc.ppfas.com/schemes/parag-parikh-elss-tax-saver-fund/faqs/
+  title: "ELSS Tax Saver Fund: FAQ"
+  format: html
+  source_type: faq
+  scheme_name: Parag Parikh ELSS Tax Saver Fund
+  publisher: PPFAS
+
+- source_id: ppelss_kim
+  url: https://amc.ppfas.com/downloads/parag-parikh-tax-saver-fund/kim-parag-parikh-tax-saver-fund.pdf?31082026
+  title: "ELSS Tax Saver Fund: KIM"
+  format: pdf
+  source_type: kim
+  scheme_name: Parag Parikh ELSS Tax Saver Fund
+  publisher: PPFAS
+
+- source_id: ppchf_scheme
+  url: https://amc.ppfas.com/schemes/parag-parikh-conservative-hybrid-fund/
+  title: "Conservative Hybrid Fund: Scheme page"
+  format: html
+  source_type: scheme_page
+  scheme_name: Parag Parikh Conservative Hybrid Fund
+  publisher: PPFAS
+
+- source_id: ppchf_kim
+  url: https://amc.ppfas.com/downloads/parag-parikh-conservative-hybrid-fund/kim-parag-parikh-conservative-hybrid-fund.pdf
+  title: "Conservative Hybrid Fund: KIM"
+  format: pdf
+  source_type: kim
+  scheme_name: Parag Parikh Conservative Hybrid Fund
+  publisher: PPFAS
+
+- source_id: ppchf_faq
+  url: https://amc.ppfas.com/ppchf/pdf/CHF-FAQs.pdf
+  title: "Conservative Hybrid Fund: FAQ"
+  format: pdf
+  source_type: faq
+  scheme_name: Parag Parikh Conservative Hybrid Fund
+  publisher: PPFAS
+
+- source_id: ppfas_factsheet
+  url: https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026
+  title: "Monthly Factsheet (Oct 2026, all schemes)"
+  format: pdf
+  source_type: factsheet
+  scheme_name: multi
+  publisher: PPFAS
+
+- source_id: ppfas_investor_desk
+  url: https://amc.ppfas.com/investor-desk/
+  title: "Investor Desk (statements)"
+  format: html
+  source_type: investor_desk
+  scheme_name: general
+  publisher: PPFAS
+
+# ── AMFI (5) ────────────────────────────────────────────────────────────────
+- source_id: amfi_investor_corner
+  url: https://www.amfiindia.com/investor
+  title: "Investor Corner"
+  format: html
+  source_type: amfi
+  scheme_name: general
+  publisher: AMFI
+
+- source_id: amfi_expense_ratio
+  url: https://www.amfiindia.com/investor/knowledge-center-info?zoneName=expenseRatio
+  title: "Expense Ratio"
+  format: html
+  source_type: amfi
+  scheme_name: general
+  publisher: AMFI
+
+- source_id: amfi_categorization
+  url: https://www.amfiindia.com/investor/knowledge-center-info?zoneName=CategorizationOfMutualFundSchemes
+  title: "Categorization of MF Schemes"
+  format: html
+  source_type: amfi
+  scheme_name: general
+  publisher: AMFI
+
+- source_id: amfi_download_cas
+  url: https://www.amfiindia.com/online-center/download-cas
+  title: "Download CAS"
+  format: html
+  source_type: amfi
+  scheme_name: general
+  publisher: AMFI
+
+- source_id: amfi_what_is_cas
+  url: https://www.amfiindia.com/investor/become-mf-distributor?zoneName=consolidatedAcct
+  title: "What is a CAS"
+  format: html
+  source_type: amfi
+  scheme_name: general
+  publisher: AMFI
+
+# ── SEBI (2) ────────────────────────────────────────────────────────────────
+- source_id: sebi_investor_charter
+  url: https://investor.sebi.gov.in/pdf/investor-charter/mf_amc_amfi.pdf
+  title: "Investor Charter for Mutual Funds"
+  format: pdf
+  source_type: sebi
+  scheme_name: general
+  publisher: SEBI
+
+- source_id: sebi_riskometer
+  url: https://www.sebi.gov.in/sebi_data/attachdocs/oct-2020/1602580413614.pdf
+  title: "Risk-o-meter Circular (Oct 2020)"
+  format: pdf
+  source_type: sebi
+  scheme_name: general
+  publisher: SEBI
