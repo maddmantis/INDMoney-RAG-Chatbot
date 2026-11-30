@@ -78,3 +78,12 @@ class GenerationResult(BaseModel):
     found: bool
     answer: str
     source_id: str | None
+
+
+class RetrievalResult(BaseModel):
+    """Output of the retriever (architecture §6.4)."""
+
+    chunks: list[RetrievedChunk]  # best first, ≤ TOP_K, scores include boosts
+    scheme: str | None  # scheme detected in the question (None = no filter)
+    found: bool  # top score ≥ SIM_THRESHOLD
+    fallback_source_id: str  # link for not_found: the scheme's page, else AMFI Investor Corner

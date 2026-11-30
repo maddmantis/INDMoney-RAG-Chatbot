@@ -70,3 +70,22 @@ TEMPLATE_TEXT: dict[str, str] = {
     "pii_blocked": PII_BLOCKED,
     "error": ERROR,
 }
+
+
+def template_response(
+    kind: str, source_id: str | None = None, last_updated: str | None = None
+) -> "BotResponse":
+    """A templated BotResponse with exactly one link, looked up from the registry.
+
+    `source_id` overrides the template's fixed link (e.g. the retriever's not_found
+    fallback). `last_updated` is filled in by the formatter (Phase 8) when known.
+    """
+    from app.ingestion.registry import get_source
+    from app.models import BotResponse
+
+    if kind not in TEMPLATE_TEXT:
+        raise ValueError(f"unknown template kind: {kind}")
+    src = get_source(source_id or TEMPLATE_SOURCE_IDS[kind])
+    return BotResponse(
+        kind=kind, text=TEMPLATE_TEXT[kind], source_url=str(src.url), last_updated=last_updated
+    )

@@ -107,6 +107,8 @@ MIN_SPLIT_CHARS: int = 80  # below this, fall back to splitting on words
 
 # ── Retrieval ────────────────────────────────────────────────────────────────
 TOP_K: int = _env_int("TOP_K", 5)
+RETRIEVAL_OVERFETCH: int = _env_int("RETRIEVAL_OVERFETCH", 2)  # fetch TOP_K × this, then re-rank
+DEFAULT_FALLBACK_SOURCE_ID: str = "amfi_investor_corner"  # not_found link when no scheme
 SIM_THRESHOLD: float = _env_float("SIM_THRESHOLD", 0.35)  # tuned with eval/
 STATEMENT_BOOST: float = _env_float("STATEMENT_BOOST", 0.05)  # CAS / statement chunks
 TER_BOOST: float = _env_float("TER_BOOST", 0.05)  # ppfas_factsheet on expense ratio / TER
