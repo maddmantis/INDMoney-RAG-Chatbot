@@ -105,12 +105,19 @@ HEADER_MAX_HEADING_CHARS: int = 80  # section heading length inside the contextu
 TABLE_LABEL_MAX_CHARS: int = 80  # a row's first cell is repeated on its split pieces if short
 MIN_SPLIT_CHARS: int = 80  # below this, fall back to splitting on words
 
+# ── Intent classifier (architecture §6.3) ────────────────────────────────────
+INTENT_EXAMPLES_PATH: Path = CONFIG_DIR / "intent_examples.yaml"
+INTENT_TOP_K: int = _env_int("INTENT_TOP_K", 5)  # neighbours in the majority vote
+INTENT_MIN_SIMILARITY: float = _env_float("INTENT_MIN_SIMILARITY", 0.30)  # below → factual; tuned on practice set
+INTENT_PRACTICE_PATH: Path = EVAL_DIR / "intent_practice.yaml"
+INTENT_HOLDOUT_PATH: Path = EVAL_DIR / "intent_holdout.yaml"
+
 # ── Retrieval ────────────────────────────────────────────────────────────────
 TOP_K: int = _env_int("TOP_K", 5)
 RETRIEVAL_OVERFETCH: int = _env_int("RETRIEVAL_OVERFETCH", 2)  # fetch TOP_K × this, then re-rank
 DEFAULT_FALLBACK_SOURCE_ID: str = "amfi_investor_corner"  # not_found link when no scheme
 SIM_THRESHOLD: float = _env_float("SIM_THRESHOLD", 0.35)  # tuned with eval/
-STATEMENT_BOOST: float = _env_float("STATEMENT_BOOST", 0.05)  # CAS / statement chunks
+STATEMENT_BOOST: float = _env_float("STATEMENT_BOOST", 0.08)  # CAS / statement chunks (0.05 left "… statement for ELSS" at a 4th-place tie)
 TER_BOOST: float = _env_float("TER_BOOST", 0.05)  # ppfas_factsheet on expense ratio / TER
 
 # ── LLM (Groq, OpenAI-compatible) ────────────────────────────────────────────

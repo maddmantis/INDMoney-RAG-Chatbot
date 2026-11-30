@@ -2,9 +2,13 @@
 
 1. Detect the scheme named in the question (alias map; longest alias wins; two or more
    different schemes → no filter).
-2. With a scheme: filter to `scheme_name ∈ {scheme, "multi"}`; else no filter.
-3. Embed the question with the shared embedder and over-fetch TOP_K × RETRIEVAL_OVERFETCH.
-4. Boosts: statement questions → +STATEMENT_BOOST for the Investor Desk / CAS sources;
+2. With a scheme: filter to `scheme_name ∈ {scheme, "multi"}`, plus "general" for statement
+   questions (STATEMENT_RE) and concept questions (`IntentResult.general` from the intent
+   classifier), so Investor Desk / AMFI / SEBI chunks stay eligible. No scheme → no filter.
+3. Use the question vector passed in by the pipeline (embedded once for intent + retrieval;
+   embedded here only when run standalone) and over-fetch TOP_K × RETRIEVAL_OVERFETCH.
+4. Boosts: statement questions → the Investor Desk / CAS sources are always added as
+   candidates (a second query on the same vector), then get +STATEMENT_BOOST;
    expense ratio / TER questions → +TER_BOOST for ppfas_factsheet (the only source of
    scheme expense ratios).
 5. Sort, keep TOP_K. If the top score < SIM_THRESHOLD with the scheme filter, retry once
@@ -20,6 +24,7 @@ from __future__ import annotations
 import re
 import sys
 from functools import lru_cache
+from typing import Sequence
 
 from app.ingestion import store
 from app.ingestion.embedder import embed_query
@@ -41,6 +46,7 @@ SCHEME_ALIASES: dict[str, list[str]] = {
     "Parag Parikh Conservative Hybrid Fund": ["conservative hybrid", "hybrid", "ppchf", "chf"],
 }
 MULTI_SCHEME = "multi"  # factsheet sections not tied to one scheme
+GENERAL_SCHEME = "general"  # AMFI / SEBI / Investor Desk chunks
 
 STATEMENT_RE = re.compile(r"\bstatements?\b|\bcas\b|\bcapital[ -]gains?\b|\baccount statement\b", re.I)
 STATEMENT_SOURCE_IDS = frozenset({"ppfas_investor_desk", "amfi_download_cas", "amfi_what_is_cas"})
@@ -83,14 +89,39 @@ def _boost(question: str, hits: list[RetrievedChunk]) -> list[RetrievedChunk]:
     return sorted(out, key=lambda h: h.score, reverse=True)[:TOP_K]
 
 
-def _search(question: str, vector: list[float], where: dict | None) -> list[RetrievedChunk]:
-    return _boost(question, store.query(vector, k=TOP_K * RETRIEVAL_OVERFETCH, where=where))
+def _search(question: str, vector: Sequence[float], where: dict | None) -> list[RetrievedChunk]:
+    vec = list(vector)
+    hits = store.query(vec, k=TOP_K * RETRIEVAL_OVERFETCH, where=where)
+    if STATEMENT_RE.search(question):
+        # Statement sources can rank below the over-fetch window when the question names a
+        # scheme ("… statement for ELSS"), so they would never get boosted: add them as candidates.
+        seen = {h.chunk.chunk_id for h in hits}
+        extra = store.query(vec, k=TOP_K, where={"source_id": {"$in": sorted(STATEMENT_SOURCE_IDS)}})
+        hits += [h for h in extra if h.chunk.chunk_id not in seen]
+    return _boost(question, hits)
 
 
-def search(question: str) -> RetrievalResult:
+def scheme_filter(scheme: str | None, include_general: bool) -> dict | None:
+    if not scheme:
+        return None
+    allowed = [scheme, MULTI_SCHEME] + ([GENERAL_SCHEME] if include_general else [])
+    return {"scheme_name": {"$in": allowed}}
+
+
+def search(
+    question: str, vector: Sequence[float] | None = None, general: bool | None = None
+) -> RetrievalResult:
+    """Retrieve for `question`. `vector`: its embedding (computed here if None). `general`: the
+    intent classifier's concept flag (computed here from the same vector if None)."""
+    if vector is None:
+        vector = embed_query(question)
+    if general is None:
+        from app.query.intent_classifier import classify
+
+        general = classify(vector).general
+    include_general = general or bool(STATEMENT_RE.search(question))
     scheme = detect_scheme(question)
-    vector = embed_query(question)
-    where = {"scheme_name": {"$in": [scheme, MULTI_SCHEME]}} if scheme else None
+    where = scheme_filter(scheme, include_general)
     hits = _search(question, vector, where)
     if scheme and (not hits or hits[0].score < SIM_THRESHOLD):
         hits = _search(question, vector, None)  # unfiltered retry

@@ -1,0 +1,73 @@
+# Intent HOLDOUT set (30 questions), architecture §6.3.
+# Run ONCE, at the end, after all tuning on the practice set. Never tune on these.
+# Wording deliberately differs from the examples: typos, Hinglish, mixed questions.
+# Mixed questions: any advice part → advice; else any returns/performance part → performance.
+# Run: python -m eval.run_intent_eval holdout
+
+# ── factual (10) ─────────────────────────────────────────────────────────────
+- question: exit load on large cap fnd?
+  intent: factual
+- question: ELSS mein SIP ki minimum amount kya hai?
+  intent: factual
+- question: whats the objective of the parag parikh conservative hybrid scheme
+  intent: factual
+- question: how to download capital gain statment for tax filing
+  intent: factual
+- question: Flexi cap ka expense ratio regular plan mein kitna hai?
+  intent: factual
+- question: does elss lock in apply to every sip installment separately
+  intent: factual
+- question: what is the total expense ratio limit set by SEBI?
+  intent: factual
+- question: kitne din mein CAS aata hai?
+  intent: factual
+- question: which index does the tax saver fund track as benchmark
+  intent: factual
+- question: How many risk categories are there on the risk-o-meter?
+  intent: factual
+
+# ── advice (8) ───────────────────────────────────────────────────────────────
+- question: is it ok to invest in large cap now ya wait karun?
+  intent: advice
+- question: Hybrid fund lena chahiye ya nahi?
+  intent: advice
+- question: pls suggest the best ppfas scheme for my daughter's marriage in 10 yrs
+  intent: advice
+- question: Is ELSS risky for someone with no investing experience?
+  intent: advice
+- question: what's the lock in for elss and is it a good option for me
+  intent: advice
+- question: flexi cap or hybrid for a 3 year goal?
+  intent: advice
+- question: Would switching from regular to direct plan be a wise decision for me?
+  intent: advice
+- question: am i making a mistake by holding only flexi cap
+  intent: advice
+
+# ── performance (7) ──────────────────────────────────────────────────────────
+- question: large cap ka 1 saal ka return kitna hai?
+  intent: performance
+- question: how has ppfcf done vs nifty 500 in the last decade
+  intent: performance
+- question: whch fund gave max returns among parag parikh schemes
+  intent: performance
+- question: What's the minimum SIP in Flexi Cap and how much would 10 years of it grow to?
+  intent: performance
+- question: Has the hybrid scheme ever had a negative year?
+  intent: performance
+- question: expected annual gains from the tax saver fund?
+  intent: performance
+- question: How much did investors lose in Flexi Cap during covid?
+  intent: performance
+
+# ── out_of_scope (5) ─────────────────────────────────────────────────────────
+- question: how do i get a pan card made
+  intent: out_of_scope
+- question: Aaj petrol ka rate kya hai?
+  intent: out_of_scope
+- question: what is the best laptop for coding
+  intent: out_of_scope
+- question: Explain how UPI payments work.
+  intent: out_of_scope
+- question: Which bank gives the cheapest education loan?
+  intent: out_of_scope

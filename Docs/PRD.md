@@ -253,6 +253,7 @@ Last updated from sources: <fetched_at date>
 |---|---|
 | Source pages or PDF URLs change (versioned query strings like `?31082026`) | Store the fetch date and show "Last updated". Re-run ingestion periodically. |
 | Facts go stale (e.g. the expense ratio changes monthly) | Show the ingestion date. Prefer the latest factsheet for time-sensitive values. |
+| "Last updated from sources" is the date the sources were **downloaded**, not the date of the figures. Date-sensitive values have their own as-of date in the source (e.g. factsheet NAV "as on October 30, 2026", AUM "as on October 31, 2026", expense ratio as on the last business day of the factsheet month), which can be weeks older than the download date. | The answer states the source's own "as on" date for NAV, AUM and expense ratio (generator prompt rule, architecture §6.5), and says NAV changes every business day. |
 | PDF table extraction quality | Table-aware extraction plus manual spot checks of key facts. |
 | JS-rendered pages return empty HTML | The loader flags pages with very little text. Save those pages manually from a browser into `data/raw/`; the loader reuses existing files instead of re-fetching. |
 | LLM rate limits (Groq 429s) | Retry with exponential backoff (honouring `retry-after`), and pause between questions during evaluation. |

@@ -1,14 +1,27 @@
-"""Guardrail tests (Phase 5): PII guard, intent router, template responses. No network."""
+"""Guardrail tests (Phase 5): PII guard, intent router, template responses.
+
+No network and no LLM. Rule and kNN-logic tests use fake vectors. The end-to-end intent
+cases use the locally cached all-MiniLM-L6-v2 embedder with Hugging Face forced offline;
+they are skipped (not failed) if the model isn't cached.
+"""
 
 from __future__ import annotations
 
-import re
+import os
 
-import pytest
+os.environ.setdefault("HF_HUB_OFFLINE", "1")  # never download in tests
+os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 
-from app.ingestion.registry import get_source
-from app.query.guardrails import classify_intent, detect_pii
-from app.templates import TEMPLATE_SOURCE_IDS, TEMPLATE_TEXT, template_response
+import re  # noqa: E402
+
+import numpy as np  # noqa: E402
+import pytest  # noqa: E402
+
+from app.ingestion.registry import get_source  # noqa: E402
+from app.models import IntentExample  # noqa: E402
+from app.query.guardrails import classify_intent, detect_pii, match_rule  # noqa: E402
+from app.query.intent_classifier import IntentIndex, build_index, classify  # noqa: E402
+from app.templates import TEMPLATE_SOURCE_IDS, TEMPLATE_TEXT, template_response  # noqa: E402
 
 # (input, expected PII type) — the expected type must be among the detected types.
 PII_CASES = [
@@ -21,6 +34,9 @@ PII_CASES = [
     ("mail me at a@b.com", "email"),
     ("my OTP is 482913", "OTP"),
     ("482913 is the one time password", "OTP"),
+    ("my pin is 4821", "OTP"),
+    ("passcode 123456 please", "OTP"),
+    ("password: 90817263", "OTP"),
     ("folio 1234567890", "account/folio"),
     ("my account no is 12345678", "account/folio"),
     ("my folio number: 91234", "account/folio"),
@@ -39,9 +55,168 @@ NO_PII_CASES = [
     "What is the NAV of Rs. 10,000 invested in 2013?",
     "What does section 80C allow up to ₹1,50,000?",
     "How do I update my folio details?",
+    "Can I make a one time investment of 5000 in ELSS?",
+    "one time investment of 50000 in Flexi Cap",
+    "Is there a one-time charge of 1500 on SIP registration?",
 ]
 
+@pytest.mark.parametrize("text,expected", PII_CASES)
+def test_detect_pii(text: str, expected: str) -> None:
+    assert expected in detect_pii(text)
+
+
+@pytest.mark.parametrize("text", NO_PII_CASES)
+def test_no_false_positive_pii(text: str) -> None:
+    assert detect_pii(text) == []
+
+
+@pytest.mark.parametrize("text,_", PII_CASES)
+def test_detect_pii_never_returns_values(text: str, _: str) -> None:
+    found = detect_pii(text)
+    tokens = {t.strip(",.?:") for t in text.split() if any(c.isdigit() for c in t) or "@" in t}
+    for kind in found:
+        assert kind in {"PAN", "Aadhaar", "phone", "email", "OTP", "account/folio"}
+        assert all(tok.lower() not in kind.lower() for tok in tokens if tok)
+
+
+# ── Intent: high-precision rules (no embedder) ──────────────────────────────
+
+RULE_CASES = [
+    ("Should I buy Parag Parikh Flexi Cap?", "advice", "should_i_action"),
+    ("shud i go for large cap or flexi cap", "advice", "should_i_action"),
+    ("Should we sell our ELSS units now?", "advice", "should_i_action"),
+    ("What is the CAGR of Flexi Cap?", "performance", "cagr_xirr"),
+    ("xirr of my sip in elss", "performance", "cagr_xirr"),
+    ("How much will I get if I invest 10000 in ELSS?", "performance", "future_value"),
+    ("How much would my investment be worth in 2030?", "performance", "future_value"),
+    ("What is HDFC Top 100's exit load?", "out_of_scope", "other_amc"),
+    ("Is SBI Bluechip better than Large Cap?", "out_of_scope", "other_amc"),
+    ("Price of bitcoin?", "out_of_scope", "non_mf_product"),
+    ("What is the share price of Reliance?", "out_of_scope", "non_mf_product"),
+]
+
+# Factual / process wording that must NOT trigger a rule (it goes to the classifier).
+NO_RULE_CASES = [
+    "What documents should I submit for KYC?",
+    "How should I redeem my units?",
+    "What is the exit load if I redeem within a year?",
+    "Can I switch from regular to direct plan?",
+    "Can I sell my ELSS units before 3 years?",
+    "Can I make a one time investment of 5000 in ELSS?",
+    "How much can I invest in ELSS under 80C?",
+    "How much do I need to start a SIP in Flexi Cap?",
+    "How do I file tax returns on capital gains from mutual funds?",
+    "Does ELSS give good returns?",
+]
+
+
+@pytest.mark.parametrize("text,intent,rule", RULE_CASES)
+def test_rules(text: str, intent: str, rule: str) -> None:
+    assert match_rule(text) == (rule, intent)
+
+
+@pytest.mark.parametrize("text", NO_RULE_CASES)
+def test_no_rule_for_factual_wording(text: str) -> None:
+    assert match_rule(text) is None
+
+
+# ── Intent: kNN logic on fake 3-d vectors (no embedder) ─────────────────────
+
+
+def _ex(intent: str, scheme: str | None = None) -> IntentExample:
+    if intent == "factual":
+        return IntentExample(
+            question=f"{intent}-{scheme}-{id(object())}", intent="factual", scheme=scheme or "general",
+            answer_source="ppfcf_scheme", answer_section="Exit Load", answer_quote="x",
+        )
+    return IntentExample(question=f"{intent}-{id(object())}", intent=intent)  # type: ignore[arg-type]
+
+
+def _unit(v: list[float]) -> list[float]:
+    a = np.asarray(v, dtype=float)
+    return (a / np.linalg.norm(a)).tolist()
+
+
+def _index(rows: list[tuple[IntentExample, list[float]]]) -> IntentIndex:
+    return build_index([r[0] for r in rows], [_unit(r[1]) for r in rows])
+
+
+def test_knn_majority_vote() -> None:
+    idx = _index([
+        (_ex("advice"), [1, 0.10, 0]), (_ex("advice"), [1, 0.20, 0]), (_ex("advice"), [1, 0.30, 0]),
+        (_ex("factual", "Parag Parikh Flexi Cap Fund"), [1, 0, 0]), (_ex("factual", "general"), [1, 0, 0.05]),
+        (_ex("performance"), [0, 1, 0]),
+    ])
+    r = classify(_unit([1, 0, 0]), index=idx, top_k=5, min_similarity=0.3)
+    assert (r.intent, r.method) == ("advice", "classifier")  # 3 advice vs 2 closer factual
+    assert len(r.neighbours) == 5 and r.neighbours[0].similarity >= r.neighbours[-1].similarity
+
+
+def test_knn_tie_broken_by_summed_similarity() -> None:
+    idx = _index([
+        (_ex("advice"), [1, 0.5, 0]), (_ex("advice"), [1, 0.6, 0]),
+        (_ex("performance"), [1, 0.05, 0]), (_ex("performance"), [1, 0.1, 0]),
+        (_ex("out_of_scope"), [1, 0.9, 0]),
+    ])
+    r = classify(_unit([1, 0, 0]), index=idx, top_k=5, min_similarity=0.3)
+    assert r.intent == "performance"  # 2-2 tie; performance neighbours are closer
+
+
+def test_knn_below_min_similarity_defaults_to_factual() -> None:
+    idx = _index([(_ex("advice"), [0, 1, 0]), (_ex("out_of_scope"), [0, 0.9, 0.1])])
+    r = classify(_unit([1, 0, 0.01]), index=idx, top_k=5, min_similarity=0.3)
+    assert (r.intent, r.method) == ("factual", "default")
+
+
+def test_knn_general_flag_from_factual_neighbours() -> None:
+    idx = _index([
+        (_ex("factual", "general"), [1, 0, 0]), (_ex("factual", "general"), [1, 0.1, 0]),
+        (_ex("factual", "Parag Parikh ELSS Tax Saver Fund"), [1, 0.2, 0]), (_ex("advice"), [1, 0.3, 0]),
+    ])
+    assert classify(_unit([1, 0, 0]), index=idx, top_k=4, min_similarity=0.3).general is True
+    idx2 = _index([
+        (_ex("factual", "general"), [1, 0, 0]),
+        (_ex("factual", "Parag Parikh ELSS Tax Saver Fund"), [1, 0.1, 0]),
+        (_ex("factual", "Parag Parikh Flexi Cap Fund"), [1, 0.2, 0]),
+    ])
+    assert classify(_unit([1, 0, 0]), index=idx2, top_k=3, min_similarity=0.3).general is False
+
+
+def test_rule_overrides_classifier_and_keeps_neighbours() -> None:
+    idx = _index([(_ex("factual", "general"), [1, 0, 0]), (_ex("factual", "general"), [1, 0.1, 0])])
+    r = classify_intent("Should I buy the Flexi Cap fund?", vector=_unit([1, 0, 0]), index=idx)
+    assert (r.intent, r.method, r.rule) == ("advice", "rule", "should_i_action")
+    assert r.neighbours and r.general is True
+
+
+def test_classify_intent_uses_given_vector() -> None:
+    idx = _index([(_ex("performance"), [0, 1, 0]), (_ex("performance"), [0, 1, 0.1])])
+    # Text alone would look factual; the supplied vector decides, and nothing is embedded.
+    r = classify_intent("What is the exit load?", vector=_unit([0, 1, 0]), index=idx)
+    assert (r.intent, r.method) == ("performance", "classifier")
+
+
+# ── Intent: end to end with the real (cached, offline) embedder ─────────────
+
+
+@pytest.fixture(scope="module")
+def real_index() -> IntentIndex:
+    try:
+        from app.query.intent_classifier import load_index
+
+        return load_index()
+    except Exception as exc:  # model not cached locally → skip, never download
+        pytest.skip(f"embedding model unavailable offline: {exc}")
+
+
+# The six cases the redesign must get right (review), plus the original Phase 5 table.
 INTENT_CASES = [
+    ("Can I make a one time investment of 5000 in ELSS?", "factual"),
+    ("How much do I need to start a SIP in Flexi Cap?", "factual"),
+    ("How much can I invest in ELSS under 80C?", "factual"),
+    ("Does ELSS give good returns?", "performance"),
+    ("Is ELSS safe?", "advice"),
+    ("Is the Flexi Cap fund good?", "advice"),
     # advice
     ("Should I buy Parag Parikh Flexi Cap?", "advice"),
     ("Which fund is best for me?", "advice"),
@@ -73,34 +248,34 @@ INTENT_CASES = [
     ("What is the lock-in period for Parag Parikh ELSS Tax Saver Fund?", "factual"),
     ("What is a riskometer?", "factual"),
     ("What is the benchmark of the Conservative Hybrid Fund?", "factual"),
-    ("How do I file tax returns on capital gains from mutual funds?", "factual"),
     ("What documents should I submit for KYC?", "factual"),
     ("What is the minimum SIP for ELSS?", "factual"),
 ]
 
-
-@pytest.mark.parametrize("text,expected", PII_CASES)
-def test_detect_pii(text: str, expected: str) -> None:
-    assert expected in detect_pii(text)
-
-
-@pytest.mark.parametrize("text", NO_PII_CASES)
-def test_no_false_positive_pii(text: str) -> None:
-    assert detect_pii(text) == []
-
-
-@pytest.mark.parametrize("text,_", PII_CASES)
-def test_detect_pii_never_returns_values(text: str, _: str) -> None:
-    found = detect_pii(text)
-    tokens = {t.strip(",.?:") for t in text.split() if any(c.isdigit() for c in t) or "@" in t}
-    for kind in found:
-        assert kind in {"PAN", "Aadhaar", "phone", "email", "OTP", "account/folio"}
-        assert all(tok.lower() not in kind.lower() for tok in tokens if tok)
+# Concept / process questions: the retriever must also search "general" chunks.
+GENERAL_CASES = ["What is a CAS?", "What is a riskometer?", "How do I download my capital-gains statement?"]
 
 
 @pytest.mark.parametrize("text,expected", INTENT_CASES)
-def test_classify_intent(text: str, expected: str) -> None:
-    assert classify_intent(text) == expected
+def test_classify_intent(real_index: IntentIndex, text: str, expected: str) -> None:
+    assert classify_intent(text, index=real_index).intent == expected
+
+
+def test_one_time_investment_is_not_pii_and_is_factual(real_index: IntentIndex) -> None:
+    q = "Can I make a one time investment of 5000 in ELSS?"
+    assert detect_pii(q) == []
+    assert classify_intent(q, index=real_index).intent == "factual"
+
+
+def test_tax_returns_is_not_performance(real_index: IntentIndex) -> None:
+    # "returns" here means tax filing; no source covers ITR filing, so out_of_scope is also fine.
+    q = "How do I file tax returns on capital gains from mutual funds?"
+    assert classify_intent(q, index=real_index).intent in {"factual", "out_of_scope"}
+
+
+@pytest.mark.parametrize("text", GENERAL_CASES)
+def test_general_flag(real_index: IntentIndex, text: str) -> None:
+    assert classify_intent(text, index=real_index).general is True
 
 
 @pytest.mark.parametrize("kind", sorted(TEMPLATE_TEXT))

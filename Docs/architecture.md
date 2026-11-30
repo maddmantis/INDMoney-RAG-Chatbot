@@ -58,6 +58,7 @@ INDMoney Chat/
 │   └── implementation.md
 ├── config/
 │   ├── sources.yaml          # the 20 URLs + metadata (single source of truth)
+│   ├── intent_examples.yaml  # intent question bank (~25 examples per intent)
 │   └── settings.py           # paths, model names, k, thresholds, chunk sizes
 ├── app/
 │   ├── ingest.py             # CLI entry: runs stages 1–5 in order
@@ -68,7 +69,8 @@ INDMoney Chat/
 │   │   ├── embedder.py       # Stage 4: MiniLM embeddings (shared with query side)
 │   │   └── store.py          # Stage 5: ChromaDB upsert / query wrapper
 │   ├── query/
-│   │   ├── guardrails.py     # A: PII detection · B: intent routing
+│   │   ├── guardrails.py     # A: PII detection · B: intent routing (rules + classifier)
+│   │   ├── intent_classifier.py  # B: embedding kNN over intent_examples.yaml (in memory)
 │   │   ├── retriever.py      # C: top-k search + scheme filter + threshold
 │   │   ├── generator.py      # D: prompt build + LLM call
 │   │   ├── validator.py      # E: output checks (length, source_id, advice words)
@@ -86,7 +88,11 @@ INDMoney Chat/
 ├── chroma_db/                # persistent vector store (committed to git)
 ├── eval/
 │   ├── sample_qa.yaml        # 5–10 golden questions (deliverable #4)
-│   └── run_eval.py           # metrics from PRD §11
+│   ├── run_eval.py           # metrics from PRD §11
+│   ├── intent_practice.yaml  # 45 intent questions, used to improve the examples
+│   ├── intent_holdout.yaml   # 30 intent questions, run once at the end
+│   ├── run_intent_eval.py    # intent accuracy + every miss
+│   └── check_intent_examples.py  # answer_source + answer_section exist in chunks.jsonl
 ├── tests/                    # unit tests: guardrails, validator, pipeline only
 ├── sources.md                # deliverable #2 (generated from sources.yaml)
 ├── requirements.txt
@@ -234,11 +240,13 @@ User ──► ui.py ──► pipeline.answer(question)
                      │
                      ├─A─ guardrails.detect_pii(q)         ──hit──► BotResponse(pii_blocked)
                      │
-                     ├─B─ guardrails.classify_intent(q)    ──advice / performance / out_of_scope──► template
-                     │        (deterministic rules only; no LLM call)
+                     ├─── v = embedder.embed_query(q)      (once; reused by B and C)
                      │
-                     ├─C─ retriever.search(q)              ──max score < τ──► BotResponse(not_found)
-                     │        embed q → scheme filter → Chroma top-k → threshold
+                     ├─B─ guardrails.classify_intent(q, v) ──advice / performance / out_of_scope──► template
+                     │        (high-precision rules → embedding kNN classifier; no LLM call)
+                     │
+                     ├─C─ retriever.search(q, v, general)  ──max score < τ──► BotResponse(not_found)
+                     │        scheme filter → Chroma top-k → threshold
                      │
                      ├─D─ generator.generate(q, chunks)    → {answer, source_id}
                      │
@@ -256,17 +264,29 @@ Runs **first**, on the raw input, before anything is logged or sent anywhere.
 | Aadhaar | `\b[2-9][0-9]{3}\s?[0-9]{4}\s?[0-9]{4}\b` |
 | Phone (IN) | `(\+91[\-\s]?)?\b[6-9][0-9]{9}\b` |
 | Email | standard email regex |
-| OTP | `\b(otp\|one[- ]time)\b` near a 4–8 digit number |
+| OTP | `\b(otp\|password\|passcode\|pin)\b` within ~20 chars of a 4–8 digit number. "one time" alone does **not** count ("Can I make a one time investment of 5000?" is not PII). |
 | Account / folio | 9–18 consecutive digits, or keywords "folio", "account no" near digits |
 
 If anything matches, return the PII template. The message is **not** stored in session history or logs.
 
-### 6.3 B: Intent Router (`guardrails.classify_intent`)
-Deterministic rules only, with no LLM call, so routing is cheap, predictable, and testable. Anything no rule matches is `factual`; the validator (§6.6) is the second safety net.
+### 6.3 B: Intent Router (`guardrails.classify_intent` + `intent_classifier.py`)
+Hybrid and LLM-free: a few **high-precision rules** for the obvious cases, then an **embedding nearest-neighbour classifier** for everything else. Keyword rules alone misclassified questions they weren't written for (a review found 5 of 19 new questions wrong), so rules now only cover cases where a keyword is unambiguous.
 
-- *Advice:* matches opinion **phrasing**: `should i`, `is it good`, `which (fund|scheme|plan|one)? is (better|best)`, `recommend`, `worth`. Bare action words (`buy`, `sell`, `switch`, `redeem`) are **not** advice triggers, because factual process questions use them ("What is the exit load if I redeem within a year?", "Can I switch from regular to direct plan?", "How do I redeem my units?").
-- *Performance:* `return(s)`, `performance`, `cagr`, `xirr`, `how much will`, `compare … returns`, `nav growth`
-- *Out of scope:* names of other AMCs, stocks, crypto, or no MF vocabulary at all
+**Step 1: high-precision rules** (`guardrails.py`, checked in this order; first hit wins):
+- *Performance:* `cagr`, `xirr`, and future-value projections (`how much will/would I get|earn|make|have|be worth`), which embeddings can't tell apart from "Can I invest 5000 …?".
+- *Advice:* `should i/we buy|sell|invest|exit|hold|…` (opinion phrasing with an action verb). Process questions ("What documents should I submit?") don't match.
+- *Out of scope:* names of other AMCs (HDFC, SBI, ICICI, …) and non-MF products (crypto, bitcoin, share price, …).
+
+**Step 2: embedding classifier** (`app/query/intent_classifier.py`), used when no rule matches:
+- **Examples** live in `config/intent_examples.yaml`, shaped as a question bank. Each entry has `question` and `intent` (`factual` | `advice` | `performance` | `out_of_scope`). Factual entries also have `scheme` (a scheme name or `general`), `answer_source` (a `source_id`), `answer_section` (the heading of the section holding the answer) and `answer_quote` (a verbatim snippet of that chunk that answers the question). There are about 25 varied entries per non-factual intent and ~40 factual ones, including **contrast pairs**: factual how/what questions that reuse the advice examples' words (exit, switch, redeem, keep). A single NAV value ("What is the NAV of …?") is factual; NAV change over time is performance. "Which PPFAS fund has the lowest expense ratio?" is factual.
+- **Index:** the examples are embedded **once at app startup** with the shared embedder (§5.5) and kept in memory as a normalized matrix. They are **not** stored in ChromaDB.
+- **Classify:** cosine similarity (dot product) between the question vector and every example; take the top `INTENT_TOP_K` (5). If the best similarity is below `INTENT_MIN_SIMILARITY`, the result is `factual` (default; the retriever threshold and the validator are the later safety nets). Otherwise, majority vote over the top 5, ties broken by the higher summed similarity.
+- **Concept flag:** the result also reports whether the question is a *general* (concept / process) question: true when most of the factual neighbours among the top 5 have `scheme: general`. The retriever uses it (§6.4).
+- **One embedding per question:** the pipeline embeds the question once and passes the same vector to the classifier and the retriever.
+- **Integrity check:** `python -m eval.check_intent_examples [--table]` confirms that every factual entry's `answer_source` + `answer_section` exists in `data/chunks.jsonl` and that one of its chunks (for that scheme) contains `answer_quote`.
+- **Evaluation:** `eval/intent_practice.yaml` (45 questions) is used to find mistakes, which are fixed by improving the examples, **never** by copying practice questions into them. `eval/intent_holdout.yaml` (30 questions) is run once at the end. Both use wording different from the examples (typos, Hinglish, mixed questions). Run with `python -m eval.run_intent_eval practice|holdout`.
+
+The output is an `IntentResult` (`intent`, `method`: `rule` | `classifier` | `default`, `general`, and the top neighbours for logging/debugging).
 
 | Intent | Response | Link |
 |---|---|---|
@@ -279,10 +299,11 @@ Deterministic rules only, with no LLM call, so routing is cheap, predictable, an
 1. **Scheme detection:** an alias map finds the scheme in the question, e.g. `{"flexi cap", "ppfcf", "flexicap"} → Parag Parikh Flexi Cap Fund`; `{"elss", "tax saver"} → ELSS`; and so on.
 2. **Metadata filter:**
    - Scheme found: `where={"scheme_name": {"$in": [scheme, "multi"]}}` (`multi` covers the factsheet sections tagged to it).
-   - No scheme, concept question: no filter (AMFI/SEBI chunks are `general`).
-3. **Search:** embed the query (same embedder), `k=5`.
+   - Scheme found **and** the question is a statement question (step 5 regex) or a concept question (`IntentResult.general`, §6.3): add `"general"` to the `$in` list, so Investor Desk / AMFI / SEBI chunks stay eligible ("How do I download the capital gains statement for ELSS?" → `ppfas_investor_desk`).
+   - No scheme: no filter (AMFI/SEBI chunks are `general`).
+3. **Search:** use the question vector passed in by the pipeline (embedded once, §6.1; embedded here only when run standalone), `k=5`.
 4. **Threshold:** if the top score is below `τ = 0.35` (tuned on the eval set), return `not_found` with the most relevant scheme page or AMFI Investor Corner as the link.
-5. **Statement questions** ("capital gains statement", "CAS", "account statement") get a small score boost (`STATEMENT_BOOST`) for `investor_desk`, `amfi` CAS chunks (#13, #17, #18).
+5. **Statement questions** ("capital gains statement", "CAS", "account statement") always get the `investor_desk` and `amfi` CAS chunks (#13, #17, #18) as candidates (a second small query restricted to those sources, using the same vector), and those chunks get a score boost (`STATEMENT_BOOST`). Without the extra candidates, a question naming a scheme ("… statement for ELSS") ranks them below the over-fetch window, so the boost never applies.
 6. **Expense ratio / TER questions** ("expense ratio", "TER", "total expense ratio") get a score boost (`TER_BOOST`) for `ppfas_factsheet` chunks. Scheme-specific expense ratio figures come **only** from the factsheet (#12); scheme pages don't contain them.
 
 ### 6.5 D: Generator (`generator.py` + `llm/client.py`)
@@ -302,6 +323,12 @@ Rules:
 - Never give advice, opinions, recommendations, or compute/compare returns.
 - Return the source_id of the ONE context block your answer is based on.
 - For expense ratio / TER, prefer the factsheet (ppfas_factsheet).
+- Date-sensitive values (NAV, AUM, expense ratio): state the "as on" date written in the
+  CONTEXT (e.g. "NAV as on October 30, 2026"; for "as on last business day of the month",
+  take the month from the source title, e.g. "Monthly Factsheet (Oct 2026 …)").
+  Never present such a figure without its date.
+- NAV: give the single value with its date, e.g. "As of <date>, the NAV of the Direct Plan -
+  Growth was ₹X; NAV changes every business day." Never describe NAV change over time.
 Respond as JSON: {"found": bool, "answer": str, "source_id": str}
 
 USER:
@@ -315,6 +342,8 @@ QUESTION: What is the exit load of Parag Parikh Flexi Cap Fund?
 
 - Context = the top-k chunks, each labeled with `source_id`. Total context stays around 2–3k tokens.
 - Structured JSON output means the citation is **chosen** from known IDs and never written freehand as a URL.
+- **Date transparency:** "Last updated from sources" (§6.7) is the date the source was *downloaded*. Date-sensitive figures (NAV, AUM, expense ratio) carry their own *as-of* date inside the source (the factsheet's "NAV as on October 30, 2026", "AUM as on October 31, 2026", expense ratio "as on last business day of the month" of the factsheet month in its title), and the answer must state that date. The factsheet NAV and AUM chunks contain their "as on" dates (checked in Phase 5), so no chunker change is needed.
+- **Single NAV value = factual; NAV change over time = performance** (§6.3). A NAV question is answered with the value and its date and the factsheet link.
 
 ### 6.6 E: Validator (`validator.py`)
 Deterministic checks on the LLM output:
@@ -367,7 +396,7 @@ Last updated from sources: 22 Nov 2026
 ```
 
 - `st.chat_message` / `st.chat_input`. History is kept in `st.session_state` for display only, and every turn is answered **single-turn** (resolves PRD §14 Q4 for v1).
-- Heavy resources (embedder, Chroma client, LLM client) load once with `@st.cache_resource`.
+- Heavy resources (embedder, intent example index, Chroma client, LLM client) load once with `@st.cache_resource`.
 - Messages blocked by the PII check are never added to session history.
 
 ## 8. Configuration (`config/settings.py`)
@@ -380,8 +409,11 @@ Last updated from sources: 22 Nov 2026
 | `MAX_CHUNK_TOKENS` | 256 | MiniLM limit |
 | `TOP_K` | 5 | |
 | `SIM_THRESHOLD` | 0.35 | tuned with `eval/` |
-| `STATEMENT_BOOST` | 0.05 | retriever boost for CAS / statement chunks |
+| `STATEMENT_BOOST` | 0.08 | retriever boost for CAS / statement chunks (0.05 left the ELSS capital-gains question at a 4th-place tie) |
 | `TER_BOOST` | 0.05 | retriever boost for `ppfas_factsheet` chunks on expense ratio / TER questions |
+| `INTENT_EXAMPLES_PATH` | `config/intent_examples.yaml` | intent question bank (§6.3) |
+| `INTENT_TOP_K` | 5 | neighbours in the intent vote |
+| `INTENT_MIN_SIMILARITY` | 0.30 (tuned on `eval/intent_practice.yaml`) | below it, intent defaults to `factual` |
 | `LLM_BASE_URL` | `https://api.groq.com/openai/v1` | Groq, OpenAI-compatible |
 | `LLM_MODEL` | env | configurable Groq model id |
 | `LLM_TEMPERATURE` | 0 | deterministic |
@@ -424,7 +456,7 @@ The same set is exported as the **Sample Q&A deliverable** (question → answer 
 | D1 | Chunking strategy chosen per section type (FAQ / table / prose) | Matches the mixed corpus. Keeps Q&A pairs and table rows whole (PRD §7.2). |
 | D2 | Contextual header prepended to every chunk | A small model like MiniLM needs the scheme and section name inside the text to match short fragments correctly. |
 | D3 | Embeddings computed outside Chroma | One embedder instance shared by ingestion and query, so the two can't drift apart. |
-| D4 | Guardrails are deterministic rules (no LLM) and run before retrieval | Cheap, predictable, and testable. PII never reaches the LLM. |
+| D4 | Guardrails run before retrieval and never call the LLM. PII is regex. Intent is hybrid: a few high-precision rules, then an embedding nearest-neighbour classifier over a curated question bank (`config/intent_examples.yaml`), embedded once at startup and held in memory | PII never reaches the LLM. Pure keyword rules misclassified questions they weren't written for; nearest neighbours generalize to new wording while staying cheap, deterministic, local, and testable. Improving routing means editing examples, not regexes. Reuses the question's single embedding. |
 | D5 | LLM returns a `source_id`, the app maps it to a URL | Guarantees exactly one real citation (FR-4) and no made-up links. |
 | D6 | Validator after generation | A second deterministic check against advice, performance claims, and wrong figures. |
 | D7 | Single-turn answering | Simpler, and avoids context bleed and storing history. |

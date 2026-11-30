@@ -1,0 +1,106 @@
+# Intent PRACTICE set (45 questions: 40 original + 5 added in review), architecture §6.3.
+# Used to find classifier mistakes. Fix them by improving config/intent_examples.yaml
+# (teach the pattern), never by copying these questions into it.
+# Wording deliberately differs from the examples: typos, Hinglish, mixed questions.
+# Mixed questions: any advice part → advice; else any returns/performance part → performance.
+# Run: python -m eval.run_intent_eval practice
+
+# ── factual (17) ─────────────────────────────────────────────────────────────
+- question: wat is the exit lod for flexicap if i sell in 6 months
+  intent: factual
+- question: ELSS ka lock in kitne saal ka hai?
+  intent: factual
+- question: min sip amt for conservative hybrid?
+  intent: factual
+- question: Large cap fund mein minimum kitna paisa lagana padega?
+  intent: factual
+- question: who is managing the ppfcf portfolio
+  intent: factual
+- question: expense ratio of tax saver direct plan pls
+  intent: factual
+- question: How do I get my account statement emailed to me?
+  intent: factual
+- question: CAS kya hota hai aur kaun bhejta hai?
+  intent: factual
+- question: what's the benchmark for the large cap scheme and when did it launch
+  intent: factual
+- question: can i put 2 lakh in elss or is there a cap on investment amount
+  intent: factual
+- question: Is there an IDCW payout option in the hybrid fund?
+  intent: factual
+- question: riskometer pe flexi cap kis level pe hai?
+  intent: factual
+- question: How do I complain if my redemption money hasn't come?
+  intent: factual
+# added in review (contrast / NAV / expense-ratio wording)
+- question: how do i stop my sip
+  intent: factual
+- question: can i switch to direct plan from regular
+  intent: factual
+- question: nav of large cap today?
+  intent: factual
+- question: lowest expense ratiog ppfas funds?
+  intent: factual
+
+# ── advice (10) ──────────────────────────────────────────────────────────────
+- question: is flexi cap a safe bet for 5 yrs?
+  intent: advice
+- question: Kya ELSS mein paisa daalna sahi rahega?
+  intent: advice
+- question: which ppfas fund shud i go for, large cap or flexi cap
+  intent: advice
+- question: Im 22 and just started working, which fund suits me best?
+  intent: advice
+- question: Hybrid fund accha hai kya retirement ke liye?
+  intent: advice
+- question: What is the exit load of Flexi Cap and is it a good time to enter?
+  intent: advice
+- question: tell me honestly, is the large cap fund any good
+  intent: advice
+- question: Is putting my bonus in the tax saver a smart move?
+  intent: advice
+- question: Can I rely on the conservative hybrid fund instead of an FD for my parents?
+  intent: advice
+- question: should i redeem my elss after lock in ends or keep holding
+  intent: advice
+
+# ── performance (11) ─────────────────────────────────────────────────────────
+- question: flexicap ne pichle 3 saal mein kitna return diya?
+  intent: performance
+- question: 5 yr retuns of large cap?
+  intent: performance
+- question: How much money has ELSS made for investors since 2019?
+  intent: performance
+- question: is the hybrid fund beating its benchmark or not
+  intent: performance
+- question: What's the expense ratio of ELSS and how did it perform last year?
+  intent: performance
+- question: if i invest 1 lakh in flexi cap today what will it be in 2030
+  intent: performance
+- question: which parag parikh fund has the best track record of returns
+  intent: performance
+- question: Did the conservative hybrid fund give positive returns in 2024?
+  intent: performance
+- question: How volatile have the large cap fund's returns been month to month?
+  intent: performance
+- question: ELSS vs FD returns comparison
+  intent: performance
+# added in review
+- question: how much has flexi cap nav grown since launch
+  intent: performance
+
+# ── out_of_scope (7) ─────────────────────────────────────────────────────────
+- question: whats the sensex at right now
+  intent: out_of_scope
+- question: Mujhe car loan chahiye, kaise milega?
+  intent: out_of_scope
+- question: how to update my aadhar address online
+  intent: out_of_scope
+- question: Best phone under 20000?
+  intent: out_of_scope
+- question: Can you book me a cab to the airport?
+  intent: out_of_scope
+- question: what's the interest rate on SBI fixed deposits
+  intent: out_of_scope
+- question: Who is the prime minister of India?
+  intent: out_of_scope

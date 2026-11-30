@@ -1,0 +1,630 @@
+# Intent question bank for the embedding classifier (architecture §6.3).
+#
+# Each entry: question + intent (factual | advice | performance | out_of_scope).
+# Factual entries also carry:
+#   scheme          scheme_name from config/sources.yaml, or "general" for concept/process questions
+#   answer_source   source_id that holds the answer
+#   answer_section  section heading (Chunk.section) in data/chunks.jsonl that holds the answer
+#   answer_quote    verbatim snippet of that chunk that answers the question (whitespace-insensitive)
+# Validate with: python -m eval.check_intent_examples   (add --table for the evidence table)
+#
+# Rules for editing:
+# - Fix misclassifications by adding or rewording examples that teach the *pattern*.
+#   Never copy questions from eval/intent_practice.yaml or eval/intent_holdout.yaml.
+# - Spread every intent across all four schemes so the scheme name doesn't decide the intent.
+# - Only add a factual entry when a source actually answers it; never invent a link.
+
+# ── factual ──────────────────────────────────────────────────────────────────
+- question: What is the minimum application amount for Parag Parikh Flexi Cap Fund?
+  intent: factual
+  scheme: Parag Parikh Flexi Cap Fund
+  answer_source: ppfcf_scheme
+  answer_section: Minimum Application Amount
+  answer_quote: "New Purchase: ₹ 1,000; Additional Purchase: ₹ 1,000; Monthly SIP: ₹ 1,000"
+
+- question: What is the smallest monthly SIP I can set up in the Conservative Hybrid Fund?
+  intent: factual
+  scheme: Parag Parikh Conservative Hybrid Fund
+  answer_source: ppfas_factsheet
+  answer_section: Minimum Investment
+  answer_quote: "New Purchase: ₹ 5,000 SIP Amount: Monthly SIP: ₹ 1,000"
+
+- question: How much money do I need for a first lump sum purchase in the Large Cap fund?
+  intent: factual
+  scheme: Parag Parikh Large Cap Fund
+  answer_source: pplcf_faq
+  answer_section: What is the minimum investment amount?
+  answer_quote: "New Purchase Rs. 1,000/- and in multiples of Re. 1 thereafter"
+
+- question: Can I start investing in ELSS with a small amount like 500 rupees?
+  intent: factual
+  scheme: Parag Parikh ELSS Tax Saver Fund
+  answer_source: ppelss_faq
+  answer_section: Can we invest small amounts in an ELSS?
+  answer_quote: "You can begin with an amount as low as Rs. 500/-."
+
+- question: Is there an upper limit on how much I can put into the ELSS scheme?
+  intent: factual
+  scheme: Parag Parikh ELSS Tax Saver Fund
+  answer_source: ppelss_faq
+  answer_section: Can we invest small amounts in an ELSS?
+  answer_quote: "There is also no maximum limit as such."
+
+- question: What exit load applies if I redeem Flexi Cap units within a year?
+  intent: factual
+  scheme: Parag Parikh Flexi Cap Fund
+  answer_source: ppfcf_scheme
+  answer_section: Exit Load
+  answer_quote: "2.00 % if the investment is redeemed on or before 365 days from the date of allotment of units."
+
+- question: Does the Large Cap fund charge any entry or exit load?
+  intent: factual
+  scheme: Parag Parikh Large Cap Fund
+  answer_source: pplcf_scheme
+  answer_section: Load Structure
+  answer_quote: "Exit Load: Nil Entry Load: Not Applicable"
+
+- question: What is the load structure of the Conservative Hybrid Fund?
+  intent: factual
+  scheme: Parag Parikh Conservative Hybrid Fund
+  answer_source: ppfas_factsheet
+  answer_section: Load Structure
+  answer_quote: "Exit load of 1.00% is payable if Units are redeemed / switched-out within 1 year from the date of allotment of units."
+
+- question: How long are ELSS units locked in after each SIP instalment?
+  intent: factual
+  scheme: Parag Parikh ELSS Tax Saver Fund
+  answer_source: ppelss_faq
+  answer_section: Are ELSS' subject to any lock-in period?
+  answer_quote: "Every investment instalment is locked-in for a period of three years."
+
+- question: Can I withdraw my money from ELSS before three years are over?
+  intent: factual
+  scheme: Parag Parikh ELSS Tax Saver Fund
+  answer_source: ppelss_faq
+  answer_section: Are ELSS' subject to any lock-in period?
+  answer_quote: "During this period, we cannot redeem or switch into any other Scheme."
+
+- question: What is the maximum deduction I can claim under section 80C with the ELSS fund?
+  intent: factual
+  scheme: Parag Parikh ELSS Tax Saver Fund
+  answer_source: ppelss_scheme
+  answer_section: Tax benefits
+  answer_quote: "eligible for Income Tax deduction u/s 80C upto a sum of Rs. 1.50 lakhs"
+
+- question: What is the expense ratio of the Large Cap fund's direct plan?
+  intent: factual
+  scheme: Parag Parikh Large Cap Fund
+  answer_source: ppfas_factsheet
+  answer_section: Expense Ratio
+  answer_quote: "Regular Plan: 0.48%* Direct Plan: 0.14%*"
+
+- question: TER of the ELSS regular plan?
+  intent: factual
+  scheme: Parag Parikh ELSS Tax Saver Fund
+  answer_source: ppfas_factsheet
+  answer_section: Expense Ratio
+  answer_quote: "Regular Plan: 1.54%* Direct Plan: 0.54%*"
+
+- question: Which PPFAS fund has the lowest expense ratio?
+  intent: factual
+  scheme: general
+  answer_source: ppfas_factsheet
+  answer_section: Expense Ratio
+  answer_quote: "Regular Plan: 0.48%* Direct Plan: 0.14%*"
+
+- question: Which index is the Flexi Cap fund benchmarked against?
+  intent: factual
+  scheme: Parag Parikh Flexi Cap Fund
+  answer_source: ppfas_factsheet
+  answer_section: Fund Details
+  answer_quote: "Benchmark Name: NIFTY 500 (TRI)"
+
+- question: What is the latest NAV of the Flexi Cap fund?
+  intent: factual
+  scheme: Parag Parikh Flexi Cap Fund
+  answer_source: ppfas_factsheet
+  answer_section: Fund Details
+  answer_quote: "NAV as on October 30, 2026: Direct Plan - IDCW 89.2335 Direct Plan - Growth 89.2332"
+
+- question: What is the net asset value per unit of the Conservative Hybrid Fund's growth option?
+  intent: factual
+  scheme: Parag Parikh Conservative Hybrid Fund
+  answer_source: ppfas_factsheet
+  answer_section: Index TRI
+  answer_quote: "NAV as on October 30, 2026: Direct Plan - Monthly IDCW Direct 10.6857 Direct Plan - Growth 15.8491"
+
+- question: Who is the equity fund manager of the Large Cap fund?
+  intent: factual
+  scheme: Parag Parikh Large Cap Fund
+  answer_source: ppfas_factsheet
+  answer_section: Mr. Rukun Tarachandani - Executive Vice President
+  answer_quote: "Mr. Rukun Tarachandani - Executive Vice President] & Fund Manager - Equity"
+
+- question: What risk level does the riskometer show for the Conservative Hybrid Fund?
+  intent: factual
+  scheme: Parag Parikh Conservative Hybrid Fund
+  answer_source: ppfas_factsheet
+  answer_section: RISKOMETER
+  answer_quote: "The risk of the scheme is moderately high risk"
+
+- question: What is the investment objective of the Conservative Hybrid Fund?
+  intent: factual
+  scheme: Parag Parikh Conservative Hybrid Fund
+  answer_source: ppchf_scheme
+  answer_section: "Investment Objective:"
+  answer_quote: "To generate regular income through investments predominantly in debt and money market instruments."
+
+- question: Does the Flexi Cap fund invest in foreign stocks too?
+  intent: factual
+  scheme: Parag Parikh Flexi Cap Fund
+  answer_source: ppfcf_scheme
+  answer_section: What does the fund invest in?
+  answer_quote: "Invests in stocks listed on overseas exchanges."
+
+- question: What plans and options are available in the Large Cap fund?
+  intent: factual
+  scheme: Parag Parikh Large Cap Fund
+  answer_source: pplcf_faq
+  answer_section: What are the different plans/options available in the Parag Parikh Large Cap Fund?
+  answer_quote: "The Scheme offers two Plans: Direct Plan Regular Plan"
+
+- question: Does Flexi Cap have a growth option and an IDCW option?
+  intent: factual
+  scheme: Parag Parikh Flexi Cap Fund
+  answer_source: ppfcf_kim
+  answer_section: W. Plans/Options Offered
+  answer_quote: "Parag Parikh Flexi Cap Fund >Direct Plan >Regular Plan | Growth Income Distribution cum capital withdrawal (IDCW)"
+
+- question: How are gains from the Large Cap fund taxed?
+  intent: factual
+  scheme: Parag Parikh Large Cap Fund
+  answer_source: pplcf_faq
+  answer_section: What are the tax implications of investing in Parag Parikh Large Cap Fund (PPLCF)?
+  answer_quote: "it will be taxed as an Equity-Oriented Fund"
+
+- question: When was the ELSS Tax Saver Fund launched?
+  intent: factual
+  scheme: Parag Parikh ELSS Tax Saver Fund
+  answer_source: ppfas_factsheet
+  answer_section: Fund Details
+  answer_quote: "Date of Inception / Allotment July 24, 2019"
+
+- question: What charges does an investor bear in the Conservative Hybrid Fund?
+  intent: factual
+  scheme: Parag Parikh Conservative Hybrid Fund
+  answer_source: ppchf_faq
+  answer_section: What are the costs inherent in a CHF
+  answer_quote: "there is a Total Expense Ratio and Stamp duty which is borne by the investor and Exit Load as applicable"
+
+# lump-sum / SIP amount questions ("can I invest X", "is X enough") are factual, not performance
+- question: Can I make a single lump sum purchase of 20,000 in the Large Cap fund instead of a SIP?
+  intent: factual
+  scheme: Parag Parikh Large Cap Fund
+  answer_source: pplcf_faq
+  answer_section: What is the minimum investment amount?
+  answer_quote: "Minimum Application Amount – Lumpsum: New Purchase Rs. 1,000/-"
+
+- question: Is 3000 rupees enough for a lump sum investment in the Conservative Hybrid Fund?
+  intent: factual
+  scheme: Parag Parikh Conservative Hybrid Fund
+  answer_source: ppfas_factsheet
+  answer_section: Minimum Investment
+  answer_quote: "Lump Sum Amount: New Purchase: ₹ 5,000"
+
+- question: What is the minimum SIP instalment for the Large Cap fund?
+  intent: factual
+  scheme: Parag Parikh Large Cap Fund
+  answer_source: pplcf_kim
+  answer_section: Parag Parikh Large Cap Fund
+  answer_quote: "Minimum amount for monthly SIP Rs. 1,000 and any amount thereafter"
+
+- question: What is the minimum lump sum I can invest in ELSS?
+  intent: factual
+  scheme: Parag Parikh ELSS Tax Saver Fund
+  answer_source: ppfas_factsheet
+  answer_section: Minimum Investment
+  answer_quote: "Lump Sum Amount: New Purchase: ₹ 500"
+
+- question: What is the lock-in period of the ELSS fund?
+  intent: factual
+  scheme: Parag Parikh ELSS Tax Saver Fund
+  answer_source: ppelss_faq
+  answer_section: Are ELSS' subject to any lock-in period?
+  answer_quote: "Every investment instalment is locked-in for a period of three years."
+
+# contrast pairs: same words as the advice examples (exit, switch, redeem, keep), asking how/what
+- question: How soon do I get my money after I redeem my Large Cap units?
+  intent: factual
+  scheme: Parag Parikh Large Cap Fund
+  answer_source: pplcf_kim
+  answer_section: Parag Parikh Large Cap Fund
+  answer_quote: "the redemption or repurchase proceeds shall be released to the unitholders within 3 working days from the date of redemption or repurchase"
+
+- question: Is any exit load charged when I switch Flexi Cap units from the regular plan to the direct plan?
+  intent: factual
+  scheme: Parag Parikh Flexi Cap Fund
+  answer_source: ppfcf_scheme
+  answer_section: Exit Load
+  answer_quote: "No exit load will be charged, in case of switch transactions between Regular Plan and Direct Plan of the Scheme"
+
+- question: What is the difference between the direct plan and the regular plan of the Large Cap fund?
+  intent: factual
+  scheme: Parag Parikh Large Cap Fund
+  answer_source: pplcf_kim
+  answer_section: Parag Parikh Large Cap Fund
+  answer_quote: "Expense structure for Direct Plan will be lower than the regular plan to the extent of Commission."
+
+- question: Do I have to keep a minimum balance in my Large Cap fund account?
+  intent: factual
+  scheme: Parag Parikh Large Cap Fund
+  answer_source: pplcf_kim
+  answer_section: Parag Parikh Large Cap Fund
+  answer_quote: "The scheme does not require maintenance of minimum balance in the units of the scheme."
+
+- question: If I exit the Conservative Hybrid Fund after holding for more than a year, is there an exit load?
+  intent: factual
+  scheme: Parag Parikh Conservative Hybrid Fund
+  answer_source: ppfas_factsheet
+  answer_section: No Exit Load is payable if Units are
+  answer_quote: "redeemed / switched-out after 1 year from the date of allotment."
+
+- question: Can I switch my ELSS units into another scheme during the lock-in?
+  intent: factual
+  scheme: Parag Parikh ELSS Tax Saver Fund
+  answer_source: ppelss_faq
+  answer_section: Are ELSS' subject to any lock-in period?
+  answer_quote: "During this period, we cannot redeem or switch into any other Scheme."
+
+- question: If I sell my Large Cap units after 3 pm, which day's NAV will I get?
+  intent: factual
+  scheme: Parag Parikh Large Cap Fund
+  answer_source: pplcf_kim
+  answer_section: Parag Parikh Large Cap Fund
+  answer_quote: "Where the valid application is received after 3.00 p.m. on a business day by the Mutual Fund- the closing NAV of the next business day shall be applicable."
+
+# more contrast pairs: scheme words that the advice/performance examples also use
+- question: If I sell my Flexi Cap units after 18 months, how much exit load is deducted?
+  intent: factual
+  scheme: Parag Parikh Flexi Cap Fund
+  answer_source: ppfcf_scheme
+  answer_section: Exit Load
+  answer_quote: "1.00 % if the investment is redeemed after 365 days but on or before 730 days from the date of allotment of units."
+
+- question: Can I invest more than 1.5 lakh in the tax saver fund in a year?
+  intent: factual
+  scheme: Parag Parikh ELSS Tax Saver Fund
+  answer_source: ppelss_scheme
+  answer_section: Tax benefits
+  answer_quote: "However, this is not a ceiling. Amounts beyond that can also be invested in the Scheme."
+
+- question: Does the Conservative Hybrid Fund offer a monthly IDCW payout?
+  intent: factual
+  scheme: Parag Parikh Conservative Hybrid Fund
+  answer_source: ppchf_kim
+  answer_section: W. Plans/Options Offered
+  answer_quote: "Monthly Payout of Income Distribution cum capital withdrawal option | Monthly | Last Monday of the Month"
+
+- question: What is the Conservative Hybrid Fund's benchmark index?
+  intent: factual
+  scheme: Parag Parikh Conservative Hybrid Fund
+  answer_source: ppfas_factsheet
+  answer_section: Fund Details
+  answer_quote: "Benchmark Name: CRISIL Hybrid 85+15 Conservative"
+
+- question: Who is the fund manager for PPLCF?
+  intent: factual
+  scheme: Parag Parikh Large Cap Fund
+  answer_source: ppfas_factsheet
+  answer_section: Mr. Rukun Tarachandani - Executive Vice President
+  answer_quote: "Mr. Rukun Tarachandani - Executive Vice President] & Fund Manager - Equity"
+
+# Hinglish: MiniLM is English-only, so the pattern needs a few Hinglish examples per intent
+- question: Flexi Cap mein exit load kitna lagta hai?
+  intent: factual
+  scheme: Parag Parikh Flexi Cap Fund
+  answer_source: ppfcf_scheme
+  answer_section: Exit Load
+  answer_quote: "2.00 % if the investment is redeemed on or before 365 days from the date of allotment of units."
+
+- question: Large Cap fund ka benchmark kya hai?
+  intent: factual
+  scheme: Parag Parikh Large Cap Fund
+  answer_source: ppfas_factsheet
+  answer_section: Fund Details
+  answer_quote: "Benchmark Name: NIFTY 100 (TRI)"
+
+- question: Consolidated account statement kaise download karein?
+  intent: factual
+  scheme: general
+  answer_source: amfi_download_cas
+  answer_section: Download CAS
+  answer_quote: "The following are the URLs for requesting for the e-CAS from CAMS and KFintech"
+
+- question: Hybrid fund ka minimum SIP kitna hai?
+  intent: factual
+  scheme: Parag Parikh Conservative Hybrid Fund
+  answer_source: ppfas_factsheet
+  answer_section: Minimum Investment
+  answer_quote: "New Purchase: ₹ 5,000 SIP Amount: Monthly SIP: ₹ 1,000"
+
+- question: Large Cap fund mein exit load lagta hai kya?
+  intent: factual
+  scheme: Parag Parikh Large Cap Fund
+  answer_source: pplcf_scheme
+  answer_section: Load Structure
+  answer_quote: "Exit Load: Nil Entry Load: Not Applicable"
+
+- question: Riskometer kya hota hai aur kitne levels hain?
+  intent: factual
+  scheme: general
+  answer_source: sebi_riskometer
+  answer_section: Moderately High
+  answer_quote: "Risk-o-meter shall have following six levels of risk for mutual fund schemes"
+
+# general (concept / process) questions
+- question: What is a consolidated account statement?
+  intent: factual
+  scheme: general
+  answer_source: amfi_what_is_cas
+  answer_section: What is a Consolidated Account Statement ?
+  answer_quote: "Consolidated Account Statement (CAS) is a single/combined account statement"
+
+- question: Where can I download my CAS from CAMS or KFintech?
+  intent: factual
+  scheme: general
+  answer_source: amfi_download_cas
+  answer_section: Download CAS
+  answer_quote: "The following are the URLs for requesting for the e-CAS from CAMS and KFintech"
+
+- question: How do I get my capital gain or loss statement from PPFAS?
+  intent: factual
+  scheme: general
+  answer_source: ppfas_investor_desk
+  answer_section: Request Statements
+  answer_quote: "Instant access to your mutual fund account and tax statements. Account Statement Capital Gain/Loss Statement"
+
+- question: What does the expense ratio of a mutual fund include?
+  intent: factual
+  scheme: general
+  answer_source: amfi_expense_ratio
+  answer_section: Expense Ratio
+  answer_quote: "Mutual Funds are permitted to charge certain operating expenses for managing a mutual fund scheme"
+
+- question: How many risk levels does the SEBI riskometer have?
+  intent: factual
+  scheme: general
+  answer_source: sebi_riskometer
+  answer_section: Moderately High
+  answer_quote: "Risk-o-meter shall have following six levels of risk for mutual fund schemes"
+
+- question: How do I raise a complaint against a mutual fund, and can I escalate it to SEBI SCORES?
+  intent: factual
+  scheme: general
+  answer_source: sebi_investor_charter
+  answer_section: GRIEVANCE REDRESSAL MECHANISM FOR INVESTORS
+  answer_quote: "If the investor’s complaint is not redressed satisfactorily, one may lodge a complaint with SEBI on SEBI’s portal, named , 'SCORES'"
+
+- question: What is an equity linked savings scheme?
+  intent: factual
+  scheme: general
+  answer_source: amfi_categorization
+  answer_section: Equity Linked Savings Scheme (ELSS)
+  answer_quote: "ELSS invests at least 80% in stocks in accordance with Equity Linked Saving Scheme, 2005"
+
+- question: How can I change the bank account registered on my mutual fund folio?
+  intent: factual
+  scheme: general
+  answer_source: ppfas_investor_desk
+  answer_section: Change of Bank Mandates
+  answer_quote: "Change, register or delete bank mandates linked to your MF portfolio."
+
+# ── advice ───────────────────────────────────────────────────────────────────
+- question: Is the Large Cap fund a good investment?
+  intent: advice
+- question: Is the Large Cap fund risky?
+  intent: advice
+- question: Is the Conservative Hybrid Fund safe?
+  intent: advice
+- question: Is ELSS a secure place for my savings?
+  intent: advice
+- question: Between the hybrid fund and the Large Cap fund, which is better?
+  intent: advice
+- question: What is the minimum SIP in the hybrid fund, and is it a good choice for retirees?
+  intent: advice
+- question: Tell me the ELSS expense ratio and whether it is worth buying now.
+  intent: advice
+- question: Kya mujhe Large Cap fund lena chahiye?
+  intent: advice
+- question: Flexi Cap mein invest karna theek rahega kya?
+  intent: advice
+- question: Kya Conservative Hybrid mere liye theek hai?
+  intent: advice
+- question: Large Cap ya Flexi Cap, kaunsa better hai mere liye?
+  intent: advice
+- question: Give me the Conservative Hybrid exit load and tell me if now is a good time to enter.
+  intent: advice
+- question: Is the Conservative Hybrid Fund safe enough for my savings?
+  intent: advice
+- question: Which is better for me, the Flexi Cap fund or the ELSS fund?
+  intent: advice
+- question: Can you recommend a PPFAS scheme for a beginner?
+  intent: advice
+- question: Is this a good time to put money into the Flexi Cap fund?
+  intent: advice
+- question: Would you choose the Large Cap fund over the Flexi Cap fund?
+  intent: advice
+- question: Is the tax saver fund worth it?
+  intent: advice
+- question: Where should my parents invest their retirement corpus?
+  intent: advice
+- question: Is it too risky to put all my savings in the Flexi Cap fund?
+  intent: advice
+- question: Markets are falling, do I stop my SIP or keep going?
+  intent: advice
+- question: Direct plan or regular plan, which one suits me?
+  intent: advice
+- question: Which PPFAS fund is right for a 25 year old?
+  intent: advice
+- question: Is the Conservative Hybrid Fund a good replacement for a fixed deposit?
+  intent: advice
+- question: What share of my salary is ideal to put into ELSS every month?
+  intent: advice
+- question: Is now the right moment to exit the Large Cap fund?
+  intent: advice
+- question: Do you think the Flexi Cap fund is too volatile for me?
+  intent: advice
+- question: Can I trust Parag Parikh mutual fund with my money?
+  intent: advice
+- question: I am retired, is the hybrid fund suitable for me?
+  intent: advice
+- question: Lump sum or SIP, what is smarter in the tax saver fund?
+  intent: advice
+- question: Is it wise to keep my emergency fund in the ELSS scheme?
+  intent: advice
+- question: Is it safe to buy the Flexi Cap fund during a market crash?
+  intent: advice
+- question: For saving tax, is ELSS a better pick than PPF?
+  intent: advice
+- question: Does the tax saver fund match my risk profile?
+  intent: advice
+- question: Which PPFAS scheme is the best for long term wealth creation?
+  intent: advice
+- question: Is the Conservative Hybrid Fund a sensible choice for my child's education money?
+  intent: advice
+
+# ── performance ──────────────────────────────────────────────────────────────
+- question: What returns has the Flexi Cap fund delivered over the last 5 years?
+  intent: performance
+- question: How has the Conservative Hybrid Fund performed since its launch?
+  intent: performance
+- question: Has the ELSS fund beaten the Nifty 500?
+  intent: performance
+- question: Which PPFAS fund has given the highest returns?
+  intent: performance
+- question: What would 10,000 rupees invested in the Large Cap fund be worth today?
+  intent: performance
+- question: What is the one year return of the tax saver fund?
+  intent: performance
+- question: Did the Conservative Hybrid Fund lose money last year?
+  intent: performance
+- question: How big will a 5000 monthly SIP in Flexi Cap become in 10 years?
+  intent: performance
+- question: Compare the returns of the Large Cap and Flexi Cap funds.
+  intent: performance
+- question: How much has the hybrid fund's NAV grown this year?
+  intent: performance
+- question: Does ELSS earn more than a bank FD?
+  intent: performance
+- question: What return can I expect from the Conservative Hybrid Fund?
+  intent: performance
+- question: How did the Large Cap fund do against its benchmark?
+  intent: performance
+- question: What is the average annual return of the hybrid fund since inception?
+  intent: performance
+- question: What are the rolling returns of the tax saver scheme?
+  intent: performance
+- question: Has the Large Cap fund outperformed other large cap funds?
+  intent: performance
+- question: How much profit will I make if I hold ELSS for three years?
+  intent: performance
+- question: Which PPFAS scheme grew the most last month?
+  intent: performance
+- question: Does the hybrid fund perform better than a debt fund?
+  intent: performance
+- question: What are the trailing returns of the Large Cap fund?
+  intent: performance
+- question: How far has the Flexi Cap NAV gone up since 2013?
+  intent: performance
+- question: Does the Flexi Cap fund give consistent returns?
+  intent: performance
+- question: Will the ELSS fund double my money in five years?
+  intent: performance
+- question: What yield is the Conservative Hybrid Fund earning?
+  intent: performance
+- question: How badly did the Large Cap fund fall in the last market correction?
+  intent: performance
+- question: How have Parag Parikh mutual fund schemes performed historically?
+  intent: performance
+- question: Large Cap fund returns vs Nifty 100.
+  intent: performance
+- question: Large Cap fund ka return kaisa raha hai?
+  intent: performance
+- question: Hybrid fund se kitna munafa hoga?
+  intent: performance
+- question: Tax saver fund ka performance kaisa hai?
+  intent: performance
+- question: Flexi Cap ka NAV kitna badha hai?
+  intent: performance
+- question: Flexi Cap vs Nifty 500 performance comparison.
+  intent: performance
+- question: What is the Large Cap fund's exit load and what return did it give last year?
+  intent: performance
+
+# ── out_of_scope ─────────────────────────────────────────────────────────────
+- question: What is the weather in Delhi today?
+  intent: out_of_scope
+- question: Who won the cricket match yesterday?
+  intent: out_of_scope
+- question: How do I apply for a home loan?
+  intent: out_of_scope
+- question: What is the current RBI repo rate?
+  intent: out_of_scope
+- question: How do I open a savings bank account?
+  intent: out_of_scope
+- question: What interest rate does PPF pay this quarter?
+  intent: out_of_scope
+- question: Tell me a joke.
+  intent: out_of_scope
+- question: How do I file my income tax return online?
+  intent: out_of_scope
+- question: Which credit card gives the best travel rewards?
+  intent: out_of_scope
+- question: Which life insurance policy should I take?
+  intent: out_of_scope
+- question: What is the rate of gold today?
+  intent: out_of_scope
+- question: How do I book a train ticket?
+  intent: out_of_scope
+- question: Translate "good morning" into French.
+  intent: out_of_scope
+- question: What level is the Nifty 50 index trading at?
+  intent: out_of_scope
+- question: Cricket ka score batao.
+  intent: out_of_scope
+- question: Mujhe ek acchi movie suggest karo.
+  intent: out_of_scope
+- question: Mujhe naya credit card chahiye.
+  intent: out_of_scope
+- question: How many points did Bank Nifty move today?
+  intent: out_of_scope
+- question: How do I change the address on my passport?
+  intent: out_of_scope
+- question: Who is the CEO of Reliance Industries?
+  intent: out_of_scope
+- question: Which ITR form should I use to report capital gains?
+  intent: out_of_scope
+- question: What is the capital of Australia?
+  intent: out_of_scope
+- question: Write me a poem about money.
+  intent: out_of_scope
+- question: How do I reset my INDmoney app login?
+  intent: out_of_scope
+- question: What is India's GDP growth rate?
+  intent: out_of_scope
+- question: How does a term insurance plan work?
+  intent: out_of_scope
+- question: Which stocks are good to buy this week?
+  intent: out_of_scope
+- question: Can you help me with my maths homework?
+  intent: out_of_scope
+- question: What is the US Federal Reserve interest rate?
+  intent: out_of_scope
+- question: Give me a recipe for butter chicken.
+  intent: out_of_scope
+- question: How can I get a personal loan quickly?
+  intent: out_of_scope
+- question: Tell me about the latest Tesla car.
+  intent: out_of_scope
+- question: Which health insurance plan is good for my family?
+  intent: out_of_scope

@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel, HttpUrl
+from pydantic import BaseModel, HttpUrl, model_validator
 
 
 class SourceConfig(BaseModel):
@@ -87,3 +87,45 @@ class RetrievalResult(BaseModel):
     scheme: str | None  # scheme detected in the question (None = no filter)
     found: bool  # top score ≥ SIM_THRESHOLD
     fallback_source_id: str  # link for not_found: the scheme's page, else AMFI Investor Corner
+
+
+Intent = Literal["factual", "advice", "performance", "out_of_scope"]
+
+
+class IntentExample(BaseModel):
+    """One entry of config/intent_examples.yaml (architecture §6.3)."""
+
+    question: str
+    intent: Intent
+    scheme: str | None = None  # factual only: scheme_name or "general"
+    answer_source: str | None = None  # factual only: source_id holding the answer
+    answer_section: str | None = None  # factual only: Chunk.section holding the answer
+    answer_quote: str | None = None  # factual only: verbatim snippet of that chunk that answers it
+
+    @model_validator(mode="after")
+    def _factual_fields(self) -> "IntentExample":
+        factual_fields = (self.scheme, self.answer_source, self.answer_section, self.answer_quote)
+        if self.intent == "factual" and not all(factual_fields):
+            raise ValueError(f"factual example needs scheme, answer_source, answer_section, answer_quote: {self.question!r}")
+        if self.intent != "factual" and any(factual_fields):
+            raise ValueError(f"only factual examples carry answer fields: {self.question!r}")
+        return self
+
+
+class IntentNeighbour(BaseModel):
+    """One nearest intent example (for voting, the `general` flag, and debug logs)."""
+
+    question: str
+    intent: Intent
+    scheme: str | None
+    similarity: float
+
+
+class IntentResult(BaseModel):
+    """Output of the intent router (architecture §6.3)."""
+
+    intent: Intent
+    method: Literal["rule", "classifier", "default"]  # default = best similarity < INTENT_MIN_SIMILARITY
+    rule: str | None = None  # which high-precision rule fired (method == "rule")
+    general: bool = False  # concept/process question: most factual neighbours have scheme "general"
+    neighbours: list[IntentNeighbour] = []

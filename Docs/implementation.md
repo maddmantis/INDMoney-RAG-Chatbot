@@ -22,7 +22,7 @@ A phase-by-phase build plan derived from `Docs/architecture.md` (and `Docs/PRD.m
 | 2 | Cleaner | `data/processed/*.json` | 1 |
 | 3 | Chunker | `data/chunks.jsonl` | 2 |
 | 4 | Embedder + Store + Ingest CLI | `chroma_db/`, `python -m app.ingest` | 3 |
-| 5 | Guardrails (PII + Intent) | `guardrails.py` | 0 |
+| 5 | Guardrails (PII + Intent) | `guardrails.py`, `intent_classifier.py`, `intent_examples.yaml` | 0, 4 (embedder, chunks) |
 | 6 | Retriever | `retriever.py` | 4 |
 | 7 | LLM client + Generator | `llm/client.py`, `generator.py` | 6 |
 | 8 | Validator + Formatter + Pipeline | `pipeline.answer()` end-to-end | 5, 7 |
@@ -30,7 +30,7 @@ A phase-by-phase build plan derived from `Docs/architecture.md` (and `Docs/PRD.m
 | 10 | Evaluation + threshold tuning | `eval/run_eval.py`, tuned τ | 8 |
 | 11 | Deliverables + Deployment | README, `sources.md`, sample Q&A, hosted app | 9, 10 |
 
-> Phase 5 only depends on Phase 0, so it can be built in parallel with Phases 1–4 if you want.
+> Phase 5's PII guard and rules only depend on Phase 0; the intent classifier and its check script need the Phase 4 embedder and `data/chunks.jsonl`.
 
 ---
 
@@ -275,22 +275,28 @@ CLI with --force/--only and a final summary, per @Docs/architecture.md
 
 ## Phase 5 — Guardrails: PII Guard + Intent Router (Query A, B)
 
-**Goal:** Deterministic, well-tested pre-retrieval filters. (Can be built in parallel with Phases 1–4.)
+**Goal:** Well-tested pre-retrieval filters with no LLM call. PII is regex. Intent is hybrid: a few high-precision rules, then an embedding nearest-neighbour classifier over a curated question bank. (Revised: pure keyword rules misclassified 5 of 19 new review questions.)
 
-**Architecture refs:** §6.2, §6.3, D4. PRD FR-7 – FR-10.
+**Architecture refs:** §6.2, §6.3, §6.4 (general filter), D4. PRD FR-7 – FR-10.
 
 ### Tasks
 1. `app/query/guardrails.py`:
-   - `detect_pii(text: str) -> list[str]` — returns matched PII **types** (never the values). Patterns from §6.2: PAN, Aadhaar, Indian phone, email, OTP (keyword within ~20 chars of a 4–8 digit number), account/folio (9–18 digits, or `folio|account (no|number)` near digits). Case-insensitive.
-     - Be careful about false positives on legitimate MF text: amounts like `₹500`, `1,000`, years `2026`, percentages `0.63%`, and `3 years` must **not** trigger.
-   - `classify_intent(text: str) -> Literal["factual","advice","performance","out_of_scope"]`: deterministic rules only, no LLM.
-     - Normalize (lowercase, strip punctuation).
-     - **Rules** (§6.3). Order: performance → advice → out_of_scope → factual. Note "returns" in "how do I file returns"/"tax returns" — keep the performance regex specific (`\breturns?\b` with fund/scheme/% context, `cagr`, `xirr`, `performance`, `how much will`, `nav growth`).
-     - Advice matches opinion **phrasing** only: `should i`, `is it good`, `which (fund|scheme|plan|one)? is (better|best)`, `recommend`, `worth`. Never match bare `buy`, `sell`, `switch` or `redeem`; factual process questions use them.
-     - Out of scope: other AMC names (HDFC, SBI, ICICI, Axis, Nippon, Kotak, Mirae, Quant, …), stock/crypto terms (`bitcoin`, `crypto`, `share price`, `nifty stock`), or no MF vocabulary at all (`fund|scheme|sip|nav|elss|kim|factsheet|exit load|expense|riskometer|benchmark|cas|statement|amfi|sebi|ppfas|parag|lock-in|redeem|redemption|units|switch|direct plan|regular plan|folio|kyc|…`).
-     - Anything no rule matches is `factual` (the validator is the second safety net).
-2. `app/templates.py`: add helper `template_response(kind) -> BotResponse` that builds the refusal responses with their fixed link (advice → #14 AMFI Investor Corner, performance → #12 factsheet, out_of_scope → #14, pii_blocked → #19 `sebi_investor_charter`).
-3. `tests/test_guardrails.py` — table-driven, **at least** these cases:
+   - `detect_pii(text: str) -> list[str]` returns matched PII **types** (never the values). Patterns from §6.2: PAN, Aadhaar, Indian phone, email, OTP, account/folio (9–18 digits, or `folio|account (no|number)` near digits). Case-insensitive.
+     - **OTP** matches only when `otp`, `password`, `passcode` or `pin` is within ~20 chars of a 4–8 digit number. "one time" on its own is **not** a trigger ("Can I make a one time investment of 5000 in ELSS?" has no PII).
+     - Avoid false positives on legitimate MF text: amounts like `₹500`, `1,000`, years `2026`, percentages `0.63%`, and `3 years` must **not** trigger.
+   - `classify_intent(text: str, vector: list[float] | None = None) -> IntentResult`:
+     - **High-precision rules only** (§6.3), in this order: performance (`cagr`, `xirr`, `how much will/would I get|earn|…`) → advice (`should i/we buy|sell|invest|exit|hold|…`) → out_of_scope (other AMC names, crypto / non-MF products). First hit wins, with `method="rule"`.
+     - Otherwise call the embedding classifier with the question vector (embed the text only if no vector was passed).
+2. `app/query/intent_classifier.py`:
+   - Loads `config/intent_examples.yaml`, embeds every example **once** with `app/ingestion/embedder.py` and keeps the normalized matrix in memory (not ChromaDB). `load_index()` is cached; the UI warms it at startup.
+   - `classify(vector) -> IntentResult`: cosine similarity to all examples, top `INTENT_TOP_K` (5). Best similarity below `INTENT_MIN_SIMILARITY` → `factual` (`method="default"`). Otherwise majority vote, ties broken by summed similarity. `general` = most factual neighbours have `scheme: general`.
+   - Settings in `config/settings.py`: `INTENT_EXAMPLES_PATH`, `INTENT_TOP_K`, `INTENT_MIN_SIMILARITY`.
+3. `config/intent_examples.yaml`: a question bank of about 25 varied entries per intent. Every entry has `question` and `intent`. Factual entries also have `scheme` (scheme name or `general`), `answer_source` (`source_id`), `answer_section` (the section heading holding the answer) and `answer_quote` (verbatim text of that chunk that answers it). Include factual **contrast pairs** that reuse advice words (exit, switch, redeem, keep) in how/what questions, only where a source answers them. A single NAV value and "Which PPFAS fund has the lowest expense ratio?" are factual; NAV growth is performance. Cover all four schemes and the general topics (CAS, statements, expense ratio concept, riskometer, grievances, categories), and phrase advice/performance questions about every scheme so the scheme name doesn't decide the intent.
+4. `eval/check_intent_examples.py`: confirms every factual entry's `answer_source` + `answer_section` exists in `data/chunks.jsonl`, that the section has a chunk for that scheme, and that one of those chunks contains `answer_quote`. `--table` prints question → source + section → answering text. Exits non-zero on any miss.
+5. Retriever (§6.4): for statement questions and concept questions (`IntentResult.general`), add `"general"` to the scheme filter. Statement questions also get the statement sources as extra candidates (same vector) before `STATEMENT_BOOST` (0.08). `search(q, vector=None, general=None)` accepts the precomputed question vector so the question is embedded once.
+6. `eval/intent_practice.yaml` (45 questions) and `eval/intent_holdout.yaml` (30 questions), with wording different from the examples (typos, Hinglish, mixed questions). `eval/run_intent_eval.py practice|holdout` prints accuracy and every miss. Fix practice misses by **improving the examples**, never by copying practice questions into them. Run the holdout **once**, at the end.
+7. `app/templates.py`: `template_response(kind) -> BotResponse` builds the refusal responses with their fixed link (advice → #14 AMFI Investor Corner, performance → #12 factsheet, out_of_scope → #14, pii_blocked → #19 `sebi_investor_charter`).
+8. `tests/test_guardrails.py`: table-driven, **at least** these cases (classifier cases use the locally cached embedder, offline):
 
    | Input | Expected |
    |---|---|
@@ -301,32 +307,43 @@ CLI with --force/--only and a final summary, per @Docs/architecture.md
    | "my OTP is 482913" | PII: OTP |
    | "folio 1234567890" | PII: account/folio |
    | "Minimum SIP is ₹1,000 for 2026?" | no PII |
-   | "Should I buy Parag Parikh Flexi Cap?" | advice |
+   | "Can I make a one time investment of 5000 in ELSS?" | no PII, factual |
+   | "How much do I need to start a SIP in Flexi Cap?" | factual |
+   | "How much can I invest in ELSS under 80C?" | factual |
+   | "Does ELSS give good returns?" | performance |
+   | "Is ELSS safe?" | advice |
+   | "Is the Flexi Cap fund good?" | advice |
+   | "Should I buy Parag Parikh Flexi Cap?" | advice (rule) |
    | "Which fund is best for me?" | advice |
    | "What are the 3-year returns of ELSS?" | performance |
-   | "Compare returns of Flexi Cap and Large Cap" | performance |
-   | "What is HDFC Top 100's exit load?" | out_of_scope |
-   | "Price of bitcoin?" | out_of_scope |
+   | "What is the CAGR of Flexi Cap?" | performance (rule) |
+   | "What is HDFC Top 100's exit load?" | out_of_scope (rule) |
+   | "Price of bitcoin?" | out_of_scope (rule) |
    | "What is the exit load of Flexi Cap?" | factual |
-   | "What is a CAS?" | factual |
-   | "How do I download my capital-gains statement?" | factual |
-   | "What is the exit load if I redeem within a year?" | factual |
-   | "Can I switch from regular to direct plan?" | factual |
+   | "What is a CAS?" | factual, general |
    | "How do I redeem my units?" | factual |
+   | (kNN logic on fake vectors) | vote, tie-break, below-threshold → factual |
    | (each template kind via `template_response`) | exactly one link; pii_blocked → `sebi_investor_charter` URL |
 
 ### Done when
 - [ ] All guardrail tests pass.
 - [ ] `detect_pii` output never contains the matched value.
+- [ ] `python -m eval.check_intent_examples` passes.
+- [ ] The six questions in task 8 from "one time investment" to "Is the Flexi Cap fund good?" come out right.
+- [ ] "How do I download the capital gains statement for ELSS?" returns `ppfas_investor_desk` in the retriever's top 5.
+- [ ] The factsheet NAV chunks contain their "as on" date (else fix the chunker).
+- [ ] Practice and holdout accuracy reported, with every miss listed.
 
 ### Prompt (run `/clear` first)
 ```
 Implement Phase 5 from @Docs/implementation.md: app/query/guardrails.py with
-detect_pii and classify_intent (deterministic rules only, no LLM) per
-@Docs/architecture.md §6.2–6.3, template_response() in app/templates.py, and
-the table-driven tests listed in the phase. Advice rules match opinion phrasing,
-not bare buy/sell/switch/redeem. Avoid false positives on rupee amounts, years,
-and percentages.
+detect_pii (regex) and classify_intent (high-precision rules, then the embedding
+kNN classifier in app/query/intent_classifier.py over config/intent_examples.yaml)
+per @Docs/architecture.md §6.2–6.3, the retriever "general" filter from §6.4,
+template_response() in app/templates.py, the check script, the intent eval sets,
+and the table-driven tests listed in the phase. Avoid PII false positives on
+rupee amounts, years, percentages and "one time". Stop after drafting
+intent_examples.yaml for review before writing the classifier.
 ```
 
 ---
@@ -387,11 +404,13 @@ settings. No tests for this phase.
 2. `app/query/generator.py`:
    - `build_prompt(question, chunks) -> (system, user)` — exact structure from §6.5. The system prompt must contain the word "JSON" and the key list (required by Groq JSON mode). Each context block labeled `[source_id=… | title | section]`. Deduplicate identical chunk texts. Cap total context ≈ 3k tokens (drop lowest-scored chunks first).
    - Extra system rules worth adding: "If several context blocks contain the answer, prefer the most specific one (scheme page/KIM over general)", "For expense ratio / TER, prefer the factsheet (ppfas_factsheet)", "Do not mention the context or source_id in the answer text".
+   - **Date transparency rule (required):** for date-sensitive values (NAV, AUM, expense ratio) the answer must state the "as on" date written in the context (for "as on last business day of the month", the month comes from the source title, e.g. "Monthly Factsheet (Oct 2026 …)"). NAV questions are answered as "As of <date in the source>, the NAV was ₹X; NAV changes every business day." with the factsheet as the source. Never describe NAV change over time (that is performance, §6.3).
    - `generate(question, chunks, llm) -> GenerationResult` — parse/validate with Pydantic; on parse failure return `GenerationResult(found=False, answer="", source_id=None)`.
 
 ### Done when
 - [ ] A manual script with a real `GROQ_API_KEY` answers "What is the exit load of Parag Parikh Flexi Cap Fund?" with a correct `source_id` from the retrieved set.
 - [ ] The same script answers "What is the expense ratio of Parag Parikh Flexi Cap Fund?" citing `ppfas_factsheet`.
+- [ ] "What is the NAV of Parag Parikh Flexi Cap Fund?" is answered with the value **and** "October 30, 2026" (the factsheet's as-on date), citing `ppfas_factsheet`; the expense ratio answer names the factsheet month.
 
 ### Prompt (run `/clear` first)
 ```
@@ -399,8 +418,8 @@ Implement Phase 7 from @Docs/implementation.md: app/llm/client.py (Protocol,
 GroqClient via the openai SDK with base_url=LLM_BASE_URL, JSON mode,
 GROQ_API_KEY/LLM_MODEL from st.secrets or .env, exponential backoff on 429/5xx
 honouring retry-after, FakeLLMClient) and
-app/query/generator.py with the prompt from @Docs/architecture.md §6.5. No tests
-for this phase.
+app/query/generator.py with the prompt from @Docs/architecture.md §6.5, including
+the date-transparency rule for NAV/AUM/expense ratio. No tests for this phase.
 ```
 
 ---
@@ -422,8 +441,8 @@ for this phase.
 2. `app/query/formatter.py` — `render(result, chunks) -> BotResponse`: look up URL via the registry (`get_source(result.source_id).url`), `last_updated` = `fetched_at` of the cited chunk formatted as `"22 Nov 2026"`. Also `render_template(kind, source_id)` for refusals/not-found so they also show `Last updated` when they carry a link.
 3. `app/query/pipeline.py` — `answer(question: str) -> BotResponse`, exactly the flow in §6.1:
    1. `detect_pii` → `pii_blocked` (return before **any** logging of the text).
-   2. `classify_intent` → template for advice / performance / out_of_scope.
-   3. `retriever.search` → `not_found` (with fallback link) if not found.
+   2. Embed the question once (`embed_query`), then `classify_intent(q, v)` → template for advice / performance / out_of_scope.
+   3. `retriever.search(q, v, general=intent.general)` → `not_found` (with fallback link) if not found.
    4. `generate` → `validator.check`; on `retry` call generate once more with an added instruction ("Your previous answer cited an invalid source or ungrounded number; answer again strictly from the context"); second failure → `not_found`.
    5. `formatter.render`.
    - Wrap everything in try/except → `BotResponse(kind="error")` with a friendly message; log the exception type only.
@@ -469,7 +488,7 @@ BotResponse.kind with FakeLLMClient (every response has exactly one URL).
      Last updated from sources: 22 Nov 2026
      ```
    - **PII-blocked turns:** show the warning, but do **not** append the user's message (or the warning pair) to `session_state` history.
-   - `@st.cache_resource` for embedder, Chroma collection, and LLM client; pass them into the pipeline.
+   - `@st.cache_resource` for embedder, intent example index (`intent_classifier.load_index()`), Chroma collection, and LLM client; pass them into the pipeline.
    - `st.spinner("Looking that up in official sources…")` while answering.
    - If the Chroma collection is empty/missing on startup, show an error telling the user to run `python -m app.ingest` and commit `chroma_db/`. Never ingest from the UI.
    - Single-turn: each question is answered independently (history is display-only).
