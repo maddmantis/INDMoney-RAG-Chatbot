@@ -412,6 +412,23 @@ def test_factsheet_expense_ratio_is_labelled_base(text: str, expected: str) -> N
     assert "base base" not in once.lower()
 
 
+@pytest.mark.parametrize("text", [
+    "An expense ratio is the annual fee a fund charges, as a share of its assets.",
+    "The total expense ratio (TER) covers the scheme's running costs.",
+])
+def test_factsheet_concept_sentence_keeps_expense_ratio(text: str) -> None:
+    assert label_base_expense_ratio(text, "ppfas_factsheet") == text
+
+
+def test_factsheet_relabels_only_the_sentence_with_a_percentage() -> None:
+    text = ("An expense ratio is the annual fee a fund charges. "
+            "For the Direct Plan, the expense ratio is 0.53% as on 31 Oct 2026.")
+    assert label_base_expense_ratio(text, "ppfas_factsheet") == (
+        "An expense ratio is the annual fee a fund charges. "
+        "For the Direct Plan, the base expense ratio is 0.53% as on 31 Oct 2026."
+    )
+
+
 def test_other_sources_keep_expense_ratio() -> None:
     text = "The expense ratio is charged as a percentage of daily net assets."
     assert label_base_expense_ratio(text, "amfi_expense_ratio") == text

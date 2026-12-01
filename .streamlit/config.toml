@@ -1,0 +1,8 @@
+# Streamlit theme and client settings (UI polish). Secrets live in secrets.toml (git-ignored).
+[theme]
+primaryColor = "#1F6FEB"   # the single accent colour (buttons, links, focus)
+baseFontSize = 16          # readable body text
+linkColor = "#1F6FEB"
+
+[client]
+toolbarMode = "minimal"    # hides Deploy and the main menu
