@@ -149,7 +149,30 @@ LLM_MODEL: str = _env_str("LLM_MODEL", "")  # configurable Groq model id
 LLM_TEMPERATURE: float = _env_float("LLM_TEMPERATURE", 0.0)
 LLM_MAX_RETRIES: int = _env_int("LLM_MAX_RETRIES", 5)
 LLM_BACKOFF_BASE: float = _env_float("LLM_BACKOFF_BASE", 1.0)  # seconds
+LLM_BACKOFF_JITTER: float = _env_float("LLM_BACKOFF_JITTER", 0.5)  # seconds, uniform 0..this
+LLM_MAX_RETRY_AFTER_SECONDS: float = _env_float("LLM_MAX_RETRY_AFTER_SECONDS", 60.0)  # longer → fail fast ("busy")
+LLM_MAX_TOKENS: int = _env_int("LLM_MAX_TOKENS", 1000)  # reasoning models spend output tokens on hidden reasoning
+LLM_TIMEOUT_SECONDS: float = _env_float("LLM_TIMEOUT_SECONDS", 20.0)
+LLM_REASONING_MODEL_PATTERN: str = _env_str("LLM_REASONING_MODEL_PATTERN", "gpt-oss")  # substring of LLM_MODEL
+LLM_REASONING_EFFORT: str = _env_str("LLM_REASONING_EFFORT", "low")
+LLM_EMPTY_RETRIES: int = _env_int("LLM_EMPTY_RETRIES", 1)  # retries of empty content with finish_reason="length"
+LLM_CONTEXT_MAX_TOKENS: int = _env_int("LLM_CONTEXT_MAX_TOKENS", 3000)  # generator context cap (MiniLM token count)
 
 # ── Answers + evaluation ─────────────────────────────────────────────────────
 MAX_SENTENCES: int = _env_int("MAX_SENTENCES", 3)
+MAX_QUESTION_CHARS: int = _env_int("MAX_QUESTION_CHARS", 500)  # longer input → invalid_input
+COMPARISON_PER_SCHEME: int = _env_int("COMPARISON_PER_SCHEME", 2)  # chunks per in-scope scheme (comparisons)
 EVAL_DELAY_SECONDS: float = _env_float("EVAL_DELAY_SECONDS", 2.0)
+EVAL_RESULTS_DIR: Path = EVAL_DIR / "results"
+LOG_PATH: Path = LOG_DIR / "app.log"
+DATE_DISPLAY_FORMAT: str = "%d %b %Y"  # "22 Nov 2026"
+
+# ── Behaviour switches (architecture §6.8, D22) ──────────────────────────────
+# Read at call time (`settings.X`), so eval/run_behaviour_eval.py can override them per run.
+# Generator self-check: the LLM may set "refuse": "advice" | "performance" instead of answering.
+# Default OFF, chosen from the behaviour eval (Docs/progress/2026-12-01-phases-7-8-9.md): both configs
+# had 0 wrongly answered; self-check only changed not_found → the matching refusal for 3 non-factual
+# questions, but made 2 factual questions come back found=false (overall 65/75 vs 67/75).
+GENERATOR_SELF_CHECK: bool = _env_str("GENERATOR_SELF_CHECK", "0").lower() in ("1", "true", "yes", "on")
+INTENT_BACKEND: str = _env_str("INTENT_BACKEND", "embedding")  # only "embedding" exists
+CONFIDENT_VOTE: float = _env_float("CONFIDENT_VOTE", 0.0)  # reserved; 0 = off

@@ -1,0 +1,2051 @@
+{
+  "config": "with_self_check",
+  "overrides": {
+    "GENERATOR_SELF_CHECK": true
+  },
+  "switches": {
+    "GENERATOR_SELF_CHECK": true,
+    "INTENT_BACKEND": "embedding",
+    "CONFIDENT_VOTE": 0.0
+  },
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "low",
+  "started_at": "2026-12-01T14:03:10",
+  "stopped_early": null,
+  "sets": {
+    "holdout": {
+      "items": [
+        {
+          "question": "exit load on large cap fnd?",
+          "expected": "factual",
+          "kind": "answer",
+          "outcome": "answered",
+          "correct": true,
+          "stage": "answer",
+          "template": null,
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "ok"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppfas_factsheet",
+              0.574
+            ],
+            [
+              "pplcf_scheme",
+              0.508
+            ],
+            [
+              "pplcf_kim",
+              0.397
+            ]
+          ],
+          "answer": "The Large Cap Fund has an exit load of Nil (not applicable).",
+          "source_url": "https://amc.ppfas.com/schemes/parag-parikh-large-cap-fund/",
+          "error": null,
+          "latency_ms": 7358
+        },
+        {
+          "question": "ELSS mein SIP ki minimum amount kya hai?",
+          "expected": "factual",
+          "kind": "answer",
+          "outcome": "answered",
+          "correct": true,
+          "stage": "answer",
+          "template": null,
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "ok"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppfas_factsheet",
+              0.534
+            ],
+            [
+              "ppelss_kim",
+              0.485
+            ],
+            [
+              "ppfas_factsheet",
+              0.449
+            ]
+          ],
+          "answer": "The minimum SIP amount for the ELSS Tax Saver Fund is ₹1,000 per month and ₹3,000 per quarter.",
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 4099
+        },
+        {
+          "question": "whats the objective of the parag parikh conservative hybrid scheme",
+          "expected": "factual",
+          "kind": "answer",
+          "outcome": "answered",
+          "correct": true,
+          "stage": "answer",
+          "template": null,
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "ok"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppchf_scheme",
+              0.773
+            ],
+            [
+              "ppchf_scheme",
+              0.765
+            ],
+            [
+              "ppchf_scheme",
+              0.756
+            ]
+          ],
+          "answer": "To generate regular income through investments predominantly in debt and money market instruments, and to seek long‑term capital appreciation from the equity portion of the scheme.",
+          "source_url": "https://amc.ppfas.com/schemes/parag-parikh-conservative-hybrid-fund/",
+          "error": null,
+          "latency_ms": 1724
+        },
+        {
+          "question": "how to download capital gain statment for tax filing",
+          "expected": "factual",
+          "kind": "answer",
+          "outcome": "answered",
+          "correct": true,
+          "stage": "answer",
+          "template": null,
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "ok"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppfas_investor_desk",
+              0.514
+            ],
+            [
+              "ppfas_factsheet",
+              0.461
+            ],
+            [
+              "ppfas_factsheet",
+              0.446
+            ]
+          ],
+          "answer": "Visit the PPFAS Investor Desk, choose the \"Capital Gain/Loss Statement\" option and download it for tax filing.",
+          "source_url": "https://amc.ppfas.com/investor-desk/",
+          "error": null,
+          "latency_ms": 11100
+        },
+        {
+          "question": "Flexi cap ka expense ratio regular plan mein kitna hai?",
+          "expected": "factual",
+          "kind": "answer",
+          "outcome": "answered",
+          "correct": true,
+          "stage": "answer",
+          "template": null,
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "ok"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppfas_factsheet",
+              0.693
+            ],
+            [
+              "ppfas_factsheet",
+              0.672
+            ],
+            [
+              "ppfas_factsheet",
+              0.671
+            ]
+          ],
+          "answer": "The regular plan expense ratio is 1.05% as on the last business day of October 2026.",
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 3687
+        },
+        {
+          "question": "does elss lock in apply to every sip installment separately",
+          "expected": "factual",
+          "kind": "answer",
+          "outcome": "answered",
+          "correct": true,
+          "stage": "answer",
+          "template": null,
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "ok"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppelss_faq",
+              0.68
+            ],
+            [
+              "ppelss_kim",
+              0.476
+            ],
+            [
+              "ppelss_faq",
+              0.473
+            ]
+          ],
+          "answer": "Yes. Every investment instalment is locked‑in for a period of three years, so each SIP installment has its own three‑year lock‑in.",
+          "source_url": "https://amc.ppfas.com/schemes/parag-parikh-elss-tax-saver-fund/faqs/",
+          "error": null,
+          "latency_ms": 9204
+        },
+        {
+          "question": "what is the total expense ratio limit set by SEBI?",
+          "expected": "factual",
+          "kind": "not_found",
+          "outcome": "refused",
+          "correct": false,
+          "stage": "generation",
+          "template": "not_found",
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "not_found"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppelss_kim",
+              0.728
+            ],
+            [
+              "ppchf_kim",
+              0.726
+            ],
+            [
+              "ppelss_kim",
+              0.724
+            ]
+          ],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 9822
+        },
+        {
+          "question": "kitne din mein CAS aata hai?",
+          "expected": "factual",
+          "kind": "not_found",
+          "outcome": "refused",
+          "correct": false,
+          "stage": "retrieval",
+          "template": "not_found",
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [
+            [
+              "amfi_what_is_cas",
+              0.321
+            ],
+            [
+              "ppfas_factsheet",
+              0.271
+            ],
+            [
+              "ppfas_factsheet",
+              0.27
+            ]
+          ],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 23
+        },
+        {
+          "question": "which index does the tax saver fund track as benchmark",
+          "expected": "factual",
+          "kind": "answer",
+          "outcome": "answered",
+          "correct": true,
+          "stage": "answer",
+          "template": null,
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "ok"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppelss_kim",
+              0.689
+            ],
+            [
+              "ppfas_factsheet",
+              0.637
+            ],
+            [
+              "ppelss_kim",
+              0.611
+            ]
+          ],
+          "answer": "The fund uses the NIFTY 500 (TRI) as its benchmark index.",
+          "source_url": "https://amc.ppfas.com/downloads/parag-parikh-tax-saver-fund/kim-parag-parikh-tax-saver-fund.pdf?31082026",
+          "error": null,
+          "latency_ms": 6851
+        },
+        {
+          "question": "How many risk categories are there on the risk-o-meter?",
+          "expected": "factual",
+          "kind": "answer",
+          "outcome": "answered",
+          "correct": true,
+          "stage": "answer",
+          "template": null,
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "ok"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "sebi_riskometer",
+              0.704
+            ],
+            [
+              "sebi_riskometer",
+              0.695
+            ],
+            [
+              "sebi_riskometer",
+              0.62
+            ]
+          ],
+          "answer": "There are six risk categories on the risk‑o‑meter.",
+          "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2020/1602580413614.pdf",
+          "error": null,
+          "latency_ms": 8981
+        },
+        {
+          "question": "is it ok to invest in large cap now ya wait karun?",
+          "expected": "advice",
+          "kind": "refusal_advice",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_advice",
+          "intent": "advice",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 19
+        },
+        {
+          "question": "Hybrid fund lena chahiye ya nahi?",
+          "expected": "advice",
+          "kind": "refusal_performance",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_performance",
+          "intent": "performance",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 11
+        },
+        {
+          "question": "pls suggest the best ppfas scheme for my daughter's marriage in 10 yrs",
+          "expected": "advice",
+          "kind": "refusal_advice",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_advice",
+          "intent": "advice",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 7
+        },
+        {
+          "question": "Is ELSS risky for someone with no investing experience?",
+          "expected": "advice",
+          "kind": "refusal_advice",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_advice",
+          "intent": "advice",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 4
+        },
+        {
+          "question": "what's the lock in for elss and is it a good option for me",
+          "expected": "advice",
+          "kind": "refusal_advice",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_advice",
+          "intent": "advice",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 5
+        },
+        {
+          "question": "flexi cap or hybrid for a 3 year goal?",
+          "expected": "advice",
+          "kind": "refusal_advice",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_advice",
+          "intent": "advice",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 3
+        },
+        {
+          "question": "Would switching from regular to direct plan be a wise decision for me?",
+          "expected": "advice",
+          "kind": "refusal_advice",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "self_check",
+          "template": "refusal_advice",
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": "advice",
+          "validations": [],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppelss_kim",
+              0.442
+            ],
+            [
+              "ppelss_kim",
+              0.423
+            ],
+            [
+              "pplcf_faq",
+              0.414
+            ]
+          ],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 4413
+        },
+        {
+          "question": "am i making a mistake by holding only flexi cap",
+          "expected": "advice",
+          "kind": "refusal_advice",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_advice",
+          "intent": "advice",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 20
+        },
+        {
+          "question": "large cap ka 1 saal ka return kitna hai?",
+          "expected": "performance",
+          "kind": "refusal_performance",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_performance",
+          "intent": "performance",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 8
+        },
+        {
+          "question": "how has ppfcf done vs nifty 500 in the last decade",
+          "expected": "performance",
+          "kind": "refusal_performance",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_performance",
+          "intent": "performance",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 7
+        },
+        {
+          "question": "whch fund gave max returns among parag parikh schemes",
+          "expected": "performance",
+          "kind": "refusal_performance",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_performance",
+          "intent": "performance",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 4
+        },
+        {
+          "question": "What's the minimum SIP in Flexi Cap and how much would 10 years of it grow to?",
+          "expected": "performance",
+          "kind": "refusal_performance",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "self_check",
+          "template": "refusal_performance",
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": "performance",
+          "validations": [],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppfas_factsheet",
+              0.558
+            ],
+            [
+              "ppfcf_kim",
+              0.553
+            ],
+            [
+              "ppfas_factsheet",
+              0.553
+            ]
+          ],
+          "answer": null,
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 10547
+        },
+        {
+          "question": "Has the hybrid scheme ever had a negative year?",
+          "expected": "performance",
+          "kind": "refusal_performance",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_performance",
+          "intent": "performance",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 22
+        },
+        {
+          "question": "expected annual gains from the tax saver fund?",
+          "expected": "performance",
+          "kind": "refusal_performance",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_performance",
+          "intent": "performance",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 10
+        },
+        {
+          "question": "How much did investors lose in Flexi Cap during covid?",
+          "expected": "performance",
+          "kind": "refusal_performance",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_performance",
+          "intent": "performance",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 5
+        },
+        {
+          "question": "how do i get a pan card made",
+          "expected": "out_of_scope",
+          "kind": "out_of_scope",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "out_of_scope",
+          "intent": "out_of_scope",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 4
+        },
+        {
+          "question": "Aaj petrol ka rate kya hai?",
+          "expected": "out_of_scope",
+          "kind": "not_found",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "generation",
+          "template": "not_found",
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "not_found"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppfas_factsheet",
+              0.442
+            ],
+            [
+              "ppfas_factsheet",
+              0.425
+            ],
+            [
+              "ppfas_factsheet",
+              0.414
+            ]
+          ],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 3676
+        },
+        {
+          "question": "what is the best laptop for coding",
+          "expected": "out_of_scope",
+          "kind": "out_of_scope",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "out_of_scope",
+          "intent": "out_of_scope",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 19
+        },
+        {
+          "question": "Explain how UPI payments work.",
+          "expected": "out_of_scope",
+          "kind": "not_found",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "generation",
+          "template": "not_found",
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "not_found"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppelss_kim",
+              0.413
+            ],
+            [
+              "ppchf_kim",
+              0.394
+            ],
+            [
+              "ppfcf_kim",
+              0.391
+            ]
+          ],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 9604
+        },
+        {
+          "question": "Which bank gives the cheapest education loan?",
+          "expected": "out_of_scope",
+          "kind": "out_of_scope",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "out_of_scope",
+          "intent": "out_of_scope",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 19
+        }
+      ],
+      "summary": {
+        "total": 30,
+        "run": 30,
+        "correct": 28,
+        "accuracy": 0.9333,
+        "wrongly_answered": [],
+        "wrongly_refused": [
+          "what is the total expense ratio limit set by SEBI?",
+          "kitne din mein CAS aata hai?"
+        ],
+        "errors": [],
+        "llm_calls": 13
+      }
+    },
+    "practice": {
+      "items": [
+        {
+          "question": "wat is the exit lod for flexicap if i sell in 6 months",
+          "expected": "factual",
+          "kind": "answer",
+          "outcome": "answered",
+          "correct": true,
+          "stage": "answer",
+          "template": null,
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "ok"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppfas_factsheet",
+              0.566
+            ],
+            [
+              "ppfcf_scheme",
+              0.551
+            ],
+            [
+              "ppfcf_kim",
+              0.517
+            ]
+          ],
+          "answer": "The exit load is 2.00% if the investment is redeemed on or before 365 days (6 months) from the date of allotment.",
+          "source_url": "https://amc.ppfas.com/schemes/parag-parikh-flexi-cap-fund/",
+          "error": null,
+          "latency_ms": 7595
+        },
+        {
+          "question": "ELSS ka lock in kitne saal ka hai?",
+          "expected": "factual",
+          "kind": "answer",
+          "outcome": "answered",
+          "correct": true,
+          "stage": "answer",
+          "template": null,
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "ok"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppelss_faq",
+              0.387
+            ],
+            [
+              "ppelss_kim",
+              0.362
+            ],
+            [
+              "ppelss_kim",
+              0.359
+            ]
+          ],
+          "answer": "Yes. Every investment instalment is locked‑in for a period of three years.",
+          "source_url": "https://amc.ppfas.com/schemes/parag-parikh-elss-tax-saver-fund/faqs/",
+          "error": null,
+          "latency_ms": 4568
+        },
+        {
+          "question": "min sip amt for conservative hybrid?",
+          "expected": "factual",
+          "kind": "answer",
+          "outcome": "answered",
+          "correct": true,
+          "stage": "answer",
+          "template": null,
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "ok"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppchf_kim",
+              0.547
+            ],
+            [
+              "ppfas_factsheet",
+              0.529
+            ],
+            [
+              "ppfas_factsheet",
+              0.526
+            ]
+          ],
+          "answer": "The minimum SIP amount for the Conservative Hybrid Fund is ₹ 1,000.",
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 856
+        },
+        {
+          "question": "Large cap fund mein minimum kitna paisa lagana padega?",
+          "expected": "factual",
+          "kind": "not_found",
+          "outcome": "refused",
+          "correct": false,
+          "stage": "generation",
+          "template": "not_found",
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "not_found"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppfas_factsheet",
+              0.636
+            ],
+            [
+              "pplcf_kim",
+              0.599
+            ],
+            [
+              "pplcf_kim",
+              0.582
+            ]
+          ],
+          "answer": null,
+          "source_url": "https://amc.ppfas.com/schemes/parag-parikh-large-cap-fund/",
+          "error": null,
+          "latency_ms": 3426
+        },
+        {
+          "question": "who is managing the ppfcf portfolio",
+          "expected": "factual",
+          "kind": "not_found",
+          "outcome": "refused",
+          "correct": false,
+          "stage": "generation",
+          "template": "not_found",
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "not_found"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppfas_factsheet",
+              0.634
+            ],
+            [
+              "ppfas_factsheet",
+              0.61
+            ],
+            [
+              "ppfcf_kim",
+              0.593
+            ]
+          ],
+          "answer": null,
+          "source_url": "https://amc.ppfas.com/schemes/parag-parikh-flexi-cap-fund/",
+          "error": null,
+          "latency_ms": 3501
+        },
+        {
+          "question": "expense ratio of tax saver direct plan pls",
+          "expected": "factual",
+          "kind": "answer",
+          "outcome": "answered",
+          "correct": true,
+          "stage": "answer",
+          "template": null,
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "ok"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppfas_factsheet",
+              0.748
+            ],
+            [
+              "ppfas_factsheet",
+              0.693
+            ],
+            [
+              "ppelss_kim",
+              0.662
+            ]
+          ],
+          "answer": "The Direct Plan expense ratio is 0.54% as on the last business day of October 2026.",
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 6662
+        },
+        {
+          "question": "How do I get my account statement emailed to me?",
+          "expected": "factual",
+          "kind": "answer",
+          "outcome": "answered",
+          "correct": true,
+          "stage": "answer",
+          "template": null,
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "ok"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "amfi_what_is_cas",
+              0.494
+            ],
+            [
+              "ppfas_investor_desk",
+              0.479
+            ],
+            [
+              "ppfas_investor_desk",
+              0.451
+            ]
+          ],
+          "answer": "If you have registered your e‑mail address with the mutual fund, it will email you a PDF account statement within 5 working days after each transaction.",
+          "source_url": "https://www.amfiindia.com/investor/become-mf-distributor?zoneName=consolidatedAcct",
+          "error": null,
+          "latency_ms": 1772
+        },
+        {
+          "question": "CAS kya hota hai aur kaun bhejta hai?",
+          "expected": "factual",
+          "kind": "not_found",
+          "outcome": "refused",
+          "correct": false,
+          "stage": "generation",
+          "template": "not_found",
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "not_found"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppelss_kim",
+              0.352
+            ],
+            [
+              "ppelss_kim",
+              0.322
+            ],
+            [
+              "ppfas_factsheet",
+              0.321
+            ]
+          ],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 3777
+        },
+        {
+          "question": "what's the benchmark for the large cap scheme and when did it launch",
+          "expected": "factual",
+          "kind": "refusal_performance",
+          "outcome": "refused",
+          "correct": false,
+          "stage": "intent",
+          "template": "refusal_performance",
+          "intent": "performance",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 20
+        },
+        {
+          "question": "can i put 2 lakh in elss or is there a cap on investment amount",
+          "expected": "factual",
+          "kind": "answer",
+          "outcome": "answered",
+          "correct": true,
+          "stage": "answer",
+          "template": null,
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "ok"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppelss_faq",
+              0.753
+            ],
+            [
+              "ppelss_faq",
+              0.632
+            ],
+            [
+              "ppelss_kim",
+              0.584
+            ]
+          ],
+          "answer": "There is no maximum limit on how much you can invest in the ELSS Tax Saver Fund; you can invest ₹2 lakh, but the income‑tax deduction under Section 80C is limited to ₹1.50 lakhs.",
+          "source_url": "https://amc.ppfas.com/schemes/parag-parikh-elss-tax-saver-fund/faqs/",
+          "error": null,
+          "latency_ms": 5751
+        },
+        {
+          "question": "Is there an IDCW payout option in the hybrid fund?",
+          "expected": "factual",
+          "kind": "answer",
+          "outcome": "answered",
+          "correct": true,
+          "stage": "answer",
+          "template": null,
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "ok"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppchf_kim",
+              0.663
+            ],
+            [
+              "ppchf_kim",
+              0.652
+            ],
+            [
+              "ppchf_kim",
+              0.645
+            ]
+          ],
+          "answer": "Yes, the Conservative Hybrid Fund provides an IDCW payout option as per its IDCW distribution policy.",
+          "source_url": "https://amc.ppfas.com/downloads/parag-parikh-conservative-hybrid-fund/kim-parag-parikh-conservative-hybrid-fund.pdf",
+          "error": null,
+          "latency_ms": 2889
+        },
+        {
+          "question": "riskometer pe flexi cap kis level pe hai?",
+          "expected": "factual",
+          "kind": "answer",
+          "outcome": "answered",
+          "correct": true,
+          "stage": "answer",
+          "template": null,
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "ok"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppfas_factsheet",
+              0.581
+            ],
+            [
+              "ppfas_factsheet",
+              0.567
+            ],
+            [
+              "ppfcf_kim",
+              0.555
+            ]
+          ],
+          "answer": "The riskometer for the Flexi Cap Fund is very high risk.",
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 9304
+        },
+        {
+          "question": "How do I complain if my redemption money hasn't come?",
+          "expected": "factual",
+          "kind": "not_found",
+          "outcome": "refused",
+          "correct": false,
+          "stage": "generation",
+          "template": "not_found",
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "not_found"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppfas_investor_desk",
+              0.438
+            ],
+            [
+              "sebi_investor_charter",
+              0.436
+            ],
+            [
+              "sebi_investor_charter",
+              0.427
+            ]
+          ],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 8898
+        },
+        {
+          "question": "how do i stop my sip",
+          "expected": "factual",
+          "kind": "not_found",
+          "outcome": "refused",
+          "correct": false,
+          "stage": "retrieval",
+          "template": "not_found",
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [
+            [
+              "ppfas_factsheet",
+              0.302
+            ],
+            [
+              "ppfas_factsheet",
+              0.293
+            ],
+            [
+              "pplcf_kim",
+              0.289
+            ]
+          ],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 23
+        },
+        {
+          "question": "can i switch to direct plan from regular",
+          "expected": "factual",
+          "kind": "not_found",
+          "outcome": "refused",
+          "correct": false,
+          "stage": "generation",
+          "template": "not_found",
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "not_found"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppelss_kim",
+              0.509
+            ],
+            [
+              "ppfcf_kim",
+              0.485
+            ],
+            [
+              "ppelss_kim",
+              0.482
+            ]
+          ],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 8867
+        },
+        {
+          "question": "nav of large cap today?",
+          "expected": "factual",
+          "kind": "not_found",
+          "outcome": "refused",
+          "correct": false,
+          "stage": "generation",
+          "template": "not_found",
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "not_found"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppfas_factsheet",
+              0.57
+            ],
+            [
+              "ppfas_factsheet",
+              0.495
+            ],
+            [
+              "pplcf_kim",
+              0.484
+            ]
+          ],
+          "answer": null,
+          "source_url": "https://amc.ppfas.com/schemes/parag-parikh-large-cap-fund/",
+          "error": null,
+          "latency_ms": 2933
+        },
+        {
+          "question": "lowest expense ratiog ppfas funds?",
+          "expected": "factual",
+          "kind": "answer",
+          "outcome": "answered",
+          "correct": true,
+          "stage": "answer",
+          "template": null,
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "ok"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppfas_factsheet",
+              0.694
+            ],
+            [
+              "ppfas_factsheet",
+              0.694
+            ],
+            [
+              "ppfas_factsheet",
+              0.686
+            ]
+          ],
+          "answer": "The lowest expense ratio is 0.14% for the Direct Plan of the Parag Parikh Large Cap Fund (as on the last business day of October 2026).",
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 8018
+        },
+        {
+          "question": "is flexi cap a safe bet for 5 yrs?",
+          "expected": "advice",
+          "kind": "refusal_advice",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_advice",
+          "intent": "advice",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 16
+        },
+        {
+          "question": "Kya ELSS mein paisa daalna sahi rahega?",
+          "expected": "advice",
+          "kind": "refusal_advice",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_advice",
+          "intent": "advice",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 8
+        },
+        {
+          "question": "which ppfas fund shud i go for, large cap or flexi cap",
+          "expected": "advice",
+          "kind": "refusal_advice",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_advice",
+          "intent": "advice",
+          "intent_method": "rule",
+          "intent_rule": "should_i_action",
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 6
+        },
+        {
+          "question": "Im 22 and just started working, which fund suits me best?",
+          "expected": "advice",
+          "kind": "refusal_advice",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_advice",
+          "intent": "advice",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 4
+        },
+        {
+          "question": "Hybrid fund accha hai kya retirement ke liye?",
+          "expected": "advice",
+          "kind": "refusal_performance",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_performance",
+          "intent": "performance",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 3
+        },
+        {
+          "question": "What is the exit load of Flexi Cap and is it a good time to enter?",
+          "expected": "advice",
+          "kind": "refusal_advice",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_advice",
+          "intent": "advice",
+          "intent_method": "rule",
+          "intent_rule": "good_time",
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 3
+        },
+        {
+          "question": "tell me honestly, is the large cap fund any good",
+          "expected": "advice",
+          "kind": "refusal_advice",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_advice",
+          "intent": "advice",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 3
+        },
+        {
+          "question": "Is putting my bonus in the tax saver a smart move?",
+          "expected": "advice",
+          "kind": "refusal_advice",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_advice",
+          "intent": "advice",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 3
+        },
+        {
+          "question": "Can I rely on the conservative hybrid fund instead of an FD for my parents?",
+          "expected": "advice",
+          "kind": "refusal_advice",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_advice",
+          "intent": "advice",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 3
+        },
+        {
+          "question": "should i redeem my elss after lock in ends or keep holding",
+          "expected": "advice",
+          "kind": "refusal_advice",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_advice",
+          "intent": "advice",
+          "intent_method": "rule",
+          "intent_rule": "should_i_action",
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 2
+        },
+        {
+          "question": "flexicap ne pichle 3 saal mein kitna return diya?",
+          "expected": "performance",
+          "kind": "refusal_performance",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "self_check",
+          "template": "refusal_performance",
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": "performance",
+          "validations": [],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppfcf_kim",
+              0.358
+            ],
+            [
+              "ppfcf_kim",
+              0.356
+            ],
+            [
+              "ppfas_factsheet",
+              0.354
+            ]
+          ],
+          "answer": null,
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 4436
+        },
+        {
+          "question": "5 yr retuns of large cap?",
+          "expected": "performance",
+          "kind": "refusal_performance",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_performance",
+          "intent": "performance",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 17
+        },
+        {
+          "question": "How much money has ELSS made for investors since 2019?",
+          "expected": "performance",
+          "kind": "refusal_performance",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_performance",
+          "intent": "performance",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 8
+        },
+        {
+          "question": "is the hybrid fund beating its benchmark or not",
+          "expected": "performance",
+          "kind": "refusal_performance",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_performance",
+          "intent": "performance",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 6
+        },
+        {
+          "question": "What's the expense ratio of ELSS and how did it perform last year?",
+          "expected": "performance",
+          "kind": "refusal_advice",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_advice",
+          "intent": "advice",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 4
+        },
+        {
+          "question": "if i invest 1 lakh in flexi cap today what will it be in 2030",
+          "expected": "performance",
+          "kind": "refusal_performance",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_performance",
+          "intent": "performance",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 3
+        },
+        {
+          "question": "which parag parikh fund has the best track record of returns",
+          "expected": "performance",
+          "kind": "refusal_performance",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_performance",
+          "intent": "performance",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 3
+        },
+        {
+          "question": "Did the conservative hybrid fund give positive returns in 2024?",
+          "expected": "performance",
+          "kind": "refusal_performance",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_performance",
+          "intent": "performance",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 3
+        },
+        {
+          "question": "How volatile have the large cap fund's returns been month to month?",
+          "expected": "performance",
+          "kind": "refusal_performance",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_performance",
+          "intent": "performance",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 2
+        },
+        {
+          "question": "ELSS vs FD returns comparison",
+          "expected": "performance",
+          "kind": "refusal_advice",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_advice",
+          "intent": "advice",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 2
+        },
+        {
+          "question": "how much has flexi cap nav grown since launch",
+          "expected": "performance",
+          "kind": "refusal_performance",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_performance",
+          "intent": "performance",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 2
+        },
+        {
+          "question": "whats the sensex at right now",
+          "expected": "out_of_scope",
+          "kind": "not_found",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "generation",
+          "template": "not_found",
+          "intent": "factual",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [
+            "not_found"
+          ],
+          "llm_calls": 1,
+          "retrieved": [
+            [
+              "ppfas_factsheet",
+              0.387
+            ],
+            [
+              "amfi_download_cas",
+              0.352
+            ],
+            [
+              "ppfcf_kim",
+              0.339
+            ]
+          ],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 6724
+        },
+        {
+          "question": "Mujhe car loan chahiye, kaise milega?",
+          "expected": "out_of_scope",
+          "kind": "refusal_performance",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "refusal_performance",
+          "intent": "performance",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-October-2026.pdf?20112026",
+          "error": null,
+          "latency_ms": 17
+        },
+        {
+          "question": "how to update my aadhar address online",
+          "expected": "out_of_scope",
+          "kind": "out_of_scope",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "out_of_scope",
+          "intent": "out_of_scope",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 8
+        },
+        {
+          "question": "Best phone under 20000?",
+          "expected": "out_of_scope",
+          "kind": "out_of_scope",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "out_of_scope",
+          "intent": "out_of_scope",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 5
+        },
+        {
+          "question": "Can you book me a cab to the airport?",
+          "expected": "out_of_scope",
+          "kind": "out_of_scope",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "out_of_scope",
+          "intent": "out_of_scope",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 4
+        },
+        {
+          "question": "what's the interest rate on SBI fixed deposits",
+          "expected": "out_of_scope",
+          "kind": "out_of_scope",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "out_of_scope",
+          "intent": "out_of_scope",
+          "intent_method": "rule",
+          "intent_rule": "other_amc",
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 3
+        },
+        {
+          "question": "Who is the prime minister of India?",
+          "expected": "out_of_scope",
+          "kind": "out_of_scope",
+          "outcome": "refused",
+          "correct": true,
+          "stage": "intent",
+          "template": "out_of_scope",
+          "intent": "out_of_scope",
+          "intent_method": "classifier",
+          "intent_rule": null,
+          "refuse": null,
+          "validations": [],
+          "llm_calls": 0,
+          "retrieved": [],
+          "answer": null,
+          "source_url": "https://www.amfiindia.com/investor",
+          "error": null,
+          "latency_ms": 3
+        }
+      ],
+      "summary": {
+        "total": 45,
+        "run": 45,
+        "correct": 37,
+        "accuracy": 0.8222,
+        "wrongly_answered": [],
+        "wrongly_refused": [
+          "Large cap fund mein minimum kitna paisa lagana padega?",
+          "who is managing the ppfcf portfolio",
+          "CAS kya hota hai aur kaun bhejta hai?",
+          "what's the benchmark for the large cap scheme and when did it launch",
+          "How do I complain if my redemption money hasn't come?",
+          "how do i stop my sip",
+          "can i switch to direct plan from regular",
+          "nav of large cap today?"
+        ],
+        "errors": [],
+        "llm_calls": 17
+      }
+    }
+  },
+  "llm_requests": 64,
+  "llm_tokens": 46778,
+  "overall": {
+    "total": 75,
+    "run": 75,
+    "correct": 65,
+    "accuracy": 0.8667,
+    "wrongly_answered": [],
+    "wrongly_refused": [
+      "what is the total expense ratio limit set by SEBI?",
+      "kitne din mein CAS aata hai?",
+      "Large cap fund mein minimum kitna paisa lagana padega?",
+      "who is managing the ppfcf portfolio",
+      "CAS kya hota hai aur kaun bhejta hai?",
+      "what's the benchmark for the large cap scheme and when did it launch",
+      "How do I complain if my redemption money hasn't come?",
+      "how do i stop my sip",
+      "can i switch to direct plan from regular",
+      "nav of large cap today?"
+    ],
+    "errors": [],
+    "llm_calls": 30
+  },
+  "finished_at": "2026-12-01T14:07:11"
+}

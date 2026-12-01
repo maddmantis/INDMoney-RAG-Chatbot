@@ -66,6 +66,8 @@ class BotResponse(BaseModel):
         "not_found",
         "pii_blocked",
         "error",
+        "small_talk",  # greeting / thanks (architecture §6.8)
+        "invalid_input",  # empty or too long (architecture §6.8)
     ]
     text: str  # ≤ 3 sentences
     source_url: str | None  # exactly one link on every response (pii_blocked → sebi_investor_charter)
@@ -78,6 +80,7 @@ class GenerationResult(BaseModel):
     found: bool
     answer: str
     source_id: str | None
+    refuse: Literal["advice", "performance"] | None = None  # self-check (architecture §6.8, D14)
 
 
 class RetrievalResult(BaseModel):
@@ -87,6 +90,7 @@ class RetrievalResult(BaseModel):
     scheme: str | None  # scheme detected in the question (None = no filter)
     found: bool  # top score ≥ SIM_THRESHOLD
     fallback_source_id: str  # link for not_found: the scheme's page, else AMFI Investor Corner
+    comparison: bool = False  # across-scheme question: best chunk(s) per in-scope scheme (D16)
 
 
 Intent = Literal["factual", "advice", "performance", "out_of_scope"]

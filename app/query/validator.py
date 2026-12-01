@@ -1,4 +1,188 @@
-"""Query E: deterministic checks on the LLM output (source_id, length, advice, performance, number grounding).
+"""Query E: Validator. Deterministic checks on the generator output (architecture §6.6, §6.8, D6, D20).
 
-Implemented in Phase 8 (architecture §6.6).
+`check(result, chunks, question)` returns a `ValidationOutcome`:
+
+| status      | when |
+|-------------|------|
+| not_found   | found is false or the answer is empty |
+| retry       | source_id not among the retrieved chunks; a number in the answer isn't in the cited
+|               source's chunks / title / the question (ungrounded); a Direct/Regular figure is
+|               attached to the wrong plan; a factsheet NAV / TER / AUM answer has no month + year
+|               (`reason="date_missing"`, a soft check: the pipeline keeps the answer if the retry
+|               still lacks it) |
+| advice      | advice / recommendation phrasing |
+| performance | return / growth claims |
+| ok          | otherwise; the answer is truncated to MAX_SENTENCES sentences |
+
+Number normalization: ₹ / Rs. / INR, thousands separators (Indian and Western), trailing
+".0", "%", and number words before a unit ("three years" = "3 years"). Sentence splitting
+never breaks on "Rs.", "No.", "e.g.", "i.e.", "Mr.", "Ms.", "Dr.", "vs." or decimals.
 """
+
+from __future__ import annotations
+
+import re
+from decimal import Decimal, InvalidOperation
+from typing import Literal, Sequence
+
+from pydantic import BaseModel
+
+from app.models import GenerationResult, RetrievedChunk
+from config.settings import FACTSHEET_SOURCE_ID, MAX_SENTENCES
+
+Status = Literal["ok", "retry", "not_found", "advice", "performance"]
+
+
+class ValidationOutcome(BaseModel):
+    status: Status
+    answer: str = ""
+    reason: str | None = None
+
+
+# ── Sentences ────────────────────────────────────────────────────────────────
+
+_ABBREVIATIONS = ("rs", "no", "nos", "e.g", "i.e", "mr", "ms", "mrs", "dr", "vs", "approx", "viz", "sr", "st", "inc", "ltd", "pvt")
+_ABBR_RE = re.compile(
+    r"\b(" + "|".join(re.escape(a) for a in sorted(_ABBREVIATIONS, key=len, reverse=True)) + r")\.",
+    re.IGNORECASE,
+)
+_DOT = "․"  # placeholder for a protected "."
+_SENTENCE_END_RE = re.compile(r"(?<=[.!?])\s+(?=[\"'(\[₹A-Z0-9])")
+
+
+def split_sentences(text: str) -> list[str]:
+    """Split on . ! ? followed by whitespace, except after known abbreviations (decimals have no space)."""
+    protected = _ABBR_RE.sub(lambda m: m.group(1) + _DOT, text.strip())
+    parts = [p.strip() for p in _SENTENCE_END_RE.split(protected) if p.strip()]
+    return [p.replace(_DOT, ".") for p in parts]
+
+
+def truncate_sentences(text: str, max_sentences: int = MAX_SENTENCES) -> str:
+    sentences = split_sentences(text)
+    return text.strip() if len(sentences) <= max_sentences else " ".join(sentences[:max_sentences])
+
+
+# ── Numbers ──────────────────────────────────────────────────────────────────
+
+_NUMBER_WORDS = {
+    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+    "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "fifteen": 15, "twenty": 20, "thirty": 30,
+    "forty": 40, "fifty": 50, "sixty": 60, "ninety": 90, "hundred": 100,
+}
+_UNITS = r"years?|months?|days?|weeks?|business days?|working days?|percent|plans?|options?|schemes?|categories|levels?|times?|installments?|instalments?"
+_WORD_NUMBER_RE = re.compile(
+    r"\b(" + "|".join(_NUMBER_WORDS) + r")(?=[\s-]+(?:" + _UNITS + r")\b)", re.IGNORECASE
+)
+_CURRENCY_RE = re.compile(r"₹|\bRs\.?|\bINR\b", re.IGNORECASE)
+_NUMBER_RE = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+
+def _canonical(raw: str) -> str | None:
+    digits = raw.replace(",", "").rstrip(".")
+    try:
+        value = Decimal(digits)
+    except InvalidOperation:
+        return None
+    text = format(value.normalize(), "f")
+    return text.rstrip("0").rstrip(".") if "." in text else text
+
+
+def extract_numbers(text: str) -> set[str]:
+    """Canonical numbers in `text`: '₹1,000' / 'Rs. 1000' → '1000', '2.00%' → '2', 'three years' → '3'."""
+    text = _WORD_NUMBER_RE.sub(lambda m: str(_NUMBER_WORDS[m.group(1).lower()]), text)
+    text = _CURRENCY_RE.sub(" ", text)
+    return {c for m in _NUMBER_RE.finditer(text) if (c := _canonical(m.group(0))) is not None}
+
+
+def ungrounded_numbers(answer: str, allowed_text: str) -> set[str]:
+    return extract_numbers(answer) - extract_numbers(allowed_text)
+
+
+# ── Plans ────────────────────────────────────────────────────────────────────
+
+_PLAN_RE = re.compile(r"\b(direct|regular)\b", re.IGNORECASE)
+
+
+def plan_mismatches(answer: str, cited_texts: Sequence[str]) -> set[str]:
+    """Numbers the answer attaches to one plan (Direct/Regular) while every source line holding
+    that number names only the other plan. Numbers between two different plan mentions are
+    ambiguous and skipped."""
+    lines = [line.lower() for t in cited_texts for line in t.splitlines()]
+    plans = [(m.start(), m.end(), m.group(1).lower()) for m in _PLAN_RE.finditer(answer)]
+    if not plans:
+        return set()
+    bad: set[str] = set()
+    text = _CURRENCY_RE.sub(lambda m: " " * len(m.group(0)), answer)
+    for m in _NUMBER_RE.finditer(text):
+        num = _canonical(m.group(0))
+        if num is None:
+            continue
+        before = [p for p in plans if p[1] <= m.start()]
+        after = [p for p in plans if p[0] >= m.end()]
+        prev_plan = before[-1][2] if before else None
+        next_plan = after[0][2] if after else None
+        if prev_plan and next_plan and prev_plan != next_plan:
+            continue  # ambiguous
+        plan = prev_plan or next_plan
+        source_lines = [ln for ln in lines if num in extract_numbers(ln) and _PLAN_RE.search(ln)]
+        if source_lines and not any(re.search(rf"\b{plan}\b", ln) for ln in source_lines):
+            bad.add(num)
+    return bad
+
+
+# ── Advice / performance / dates ─────────────────────────────────────────────
+
+ADVICE_RE = re.compile(
+    r"\b(?:we|i) (?:would )?(?:recommend|suggest|advise)\b|\byou should (?:invest|buy|sell|consider|choose|"
+    r"go for|switch|hold|redeem|stay|exit|pick|start|stop)\b|\bbetter fund\b|\bgood investment\b|"
+    r"\bbest (?:fund|scheme|option|choice)\b|\b(?:is|are) a (?:good|great|wise|smart|safe) "
+    r"(?:choice|option|fund|investment|bet)\b|\bworth investing\b|\b(?:ideal|suitable|right) for you\b|"
+    r"\bi think you\b|\bmy (?:advice|recommendation)\b",
+    re.IGNORECASE,
+)
+PERFORMANCE_RE = re.compile(
+    r"\breturned\b|\breturns? of \d|\bcagr\b|\bxirr\b|\bgrew by\b|\bhas grown\b|\boutperform|"
+    r"\bunderperform|\bannuali[sz]ed returns?\b|\d(?:\.\d+)?\s*%\s*(?:returns?|gains?|growth)\b|"
+    r"\bbeat(?:en|s)? (?:the|its) benchmark\b|\b(?:would|will) grow\b|\bgrown to\b",
+    re.IGNORECASE,
+)
+_DATED_TOPIC_RE = re.compile(r"\bnav\b|net asset value|expense ratio|\bter\b|\baum\b|assets under management", re.IGNORECASE)
+_MONTH_YEAR_RE = re.compile(
+    r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+(?:\d{1,2},?\s+)?\d{4}\b",
+    re.IGNORECASE,
+)
+
+
+def needs_date(answer: str, question: str, source_id: str) -> bool:
+    """A factsheet NAV / TER / AUM answer with a figure but no "Month YYYY"."""
+    return (
+        source_id == FACTSHEET_SOURCE_ID
+        and bool(_DATED_TOPIC_RE.search(question) or _DATED_TOPIC_RE.search(answer))
+        and bool(extract_numbers(answer))
+        and not _MONTH_YEAR_RE.search(answer)
+    )
+
+
+# ── Check ────────────────────────────────────────────────────────────────────
+
+
+def check(result: GenerationResult, chunks: Sequence[RetrievedChunk], question: str = "") -> ValidationOutcome:
+    answer = (result.answer or "").strip()
+    if not result.found or not answer:
+        return ValidationOutcome(status="not_found", reason="not_found")
+    cited = [rc.chunk for rc in chunks if rc.chunk.source_id == result.source_id]
+    if not result.source_id or not cited:
+        return ValidationOutcome(status="retry", answer=answer, reason="invalid_source_id")
+    if ADVICE_RE.search(answer):
+        return ValidationOutcome(status="advice", answer=answer, reason="advice_phrase")
+    if PERFORMANCE_RE.search(answer):
+        return ValidationOutcome(status="performance", answer=answer, reason="performance_claim")
+    allowed = "\n".join([*(c.text for c in cited), cited[0].title, question])
+    if ungrounded_numbers(answer, allowed):
+        return ValidationOutcome(status="retry", answer=answer, reason="ungrounded_number")
+    if plan_mismatches(answer, [c.text for c in cited]):
+        return ValidationOutcome(status="retry", answer=answer, reason="plan_mismatch")
+    answer = truncate_sentences(answer)
+    if needs_date(answer, question, result.source_id):
+        return ValidationOutcome(status="retry", answer=answer, reason="date_missing")
+    return ValidationOutcome(status="ok", answer=answer)

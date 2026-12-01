@@ -4,8 +4,9 @@
   data found (never the values), so callers can block the message before it is logged,
   stored or sent anywhere.
 - `classify_intent(text, vector)` never calls an LLM. Step 1: a few high-precision rules
-  (performance: cagr/xirr, "how much will I get …" → advice: "should I buy/sell/…" → out_of_scope: other AMCs,
-  crypto and other non-MF products). Step 2: the embedding nearest-neighbour classifier
+  (performance: cagr/xirr, "how much will I get …" → advice: "should I buy/sell/…", "good time
+  to invest …" → out_of_scope: other PPFAS schemes, other AMCs, crypto and other non-MF products).
+- `is_small_talk(text)`: greetings / thanks, answered by a template (architecture §6.8). Step 2: the embedding nearest-neighbour classifier
   (app/query/intent_classifier.py), using the question vector the pipeline already computed.
 
 Run alone: `python -m app.query.guardrails "question"`.
@@ -75,6 +76,19 @@ _ADVICE_VERBS = (
 _ADVICE_RULE = re.compile(
     rf"(?<!\bhow )\bsh(?:ould|ud|ld) (?:i|we)\b(?: (?:still|just|now|really|also))? (?:{_ADVICE_VERBS})\b"
 )
+# "Is now a good time to invest …?": market-timing advice (D12). Needs "time to" + an action,
+# so process questions ("When can I redeem?", "How much time to process a redemption?") don't match.
+_GOOD_TIME_RULE = re.compile(
+    r"\b(?:good|right|best|ideal|correct|perfect|wise|smart|bad|wrong|better) time to "
+    r"(?:invest|enter|exit|buy|sell|start|redeem|switch|get in|get out|put (?:money|more)|add|book)\b"
+)
+# Other PPFAS schemes that are out of scope (D15). Name, short code, or "the/your liquid fund";
+# concept questions ("What is a liquid fund?", "liquid fund category") don't match.
+_OTHER_PPFAS_SCHEME_RULE = re.compile(
+    r"\b(?:parag parikh|ppfas|pp)(?: mutual fund)? (?:liquid|arbitrage|dynamic asset allocation)\b"
+    r"|\b(?:pplf|ppaf|ppdaaf|ppdaf)\b"
+    r"|\b(?:the|your|ppfass|ppfas) (?:liquid|arbitrage|dynamic asset allocation) (?:fund|scheme)\b(?! categor)"
+)
 OTHER_AMCS = (
     "hdfc", "sbi", "icici", "axis", "nippon", "kotak", "mirae", "quant", "quantum", "tata",
     "uti", "aditya birla", "birla sun life", "dsp", "franklin", "templeton", "motilal",
@@ -94,6 +108,8 @@ INTENT_RULES: tuple[tuple[str, Intent, re.Pattern[str]], ...] = (
     ("cagr_xirr", "performance", _PERFORMANCE_RULE),
     ("future_value", "performance", _FUTURE_VALUE_RULE),
     ("should_i_action", "advice", _ADVICE_RULE),
+    ("good_time", "advice", _GOOD_TIME_RULE),
+    ("other_ppfas_scheme", "out_of_scope", _OTHER_PPFAS_SCHEME_RULE),
     ("other_amc", "out_of_scope", _OTHER_AMC_RULE),
     ("non_mf_product", "out_of_scope", _NON_MF_PRODUCT_RULE),
 )
@@ -108,10 +124,38 @@ def match_rule(text: str) -> tuple[str, Intent] | None:
     return None
 
 
+# ── Small talk (architecture §6.8, D17) ──────────────────────────────────────
+_SMALL_TALK_PHRASE = (
+    r"hi+|hello+|hey+|hiya|yo|namaste|namaskar|good (?:morning|afternoon|evening|day)|greetings"
+    r"|thanks?|thank you|thanku|thx|ty|ok|okay|cool|great|nice|awesome|bye|goodbye|see you"
+    r"|how are you(?: doing)?|whats up|sup|who are you|what can you do|what do you do|help"
+)
+_SMALL_TALK_FILLER = r"there|bot|buddy|friend|again|a lot|so much|very much|all|everyone|team|sir|maam|today"
+_SMALL_TALK_RE = re.compile(
+    rf"^(?:(?:{_SMALL_TALK_PHRASE})(?: (?:{_SMALL_TALK_FILLER}))*\s*)+$"
+)
+
+
+def is_small_talk(text: str) -> bool:
+    """Greeting / thanks / "who are you" with no question content."""
+    t = normalize(text)
+    return bool(t) and bool(_SMALL_TALK_RE.match(t))
+
+
+INTENT_BACKENDS = ("embedding",)
+
+
 def classify_intent(
     text: str, vector: Sequence[float] | None = None, index: IntentIndex | None = None
 ) -> IntentResult:
-    """Rules first, then the embedding classifier. Pass the question's vector to avoid re-embedding."""
+    """Rules first, then the classifier selected by INTENT_BACKEND (only "embedding").
+    Pass the question's vector to avoid re-embedding."""
+    from config import settings  # switches are read at call time (D22)
+
+    if settings.INTENT_BACKEND not in INTENT_BACKENDS:
+        raise ValueError(f"INTENT_BACKEND must be one of {INTENT_BACKENDS}, got {settings.INTENT_BACKEND!r}")
+    if settings.CONFIDENT_VOTE:
+        raise NotImplementedError("CONFIDENT_VOTE is reserved; only 0 (off) is supported")
     if vector is None:
         from app.ingestion.embedder import embed_query
 

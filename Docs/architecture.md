@@ -145,10 +145,17 @@ class RetrievedChunk(BaseModel):
 
 class BotResponse(BaseModel):
     kind: Literal["answer", "refusal_advice", "refusal_performance",
-                  "out_of_scope", "not_found", "pii_blocked", "error"]
+                  "out_of_scope", "not_found", "pii_blocked", "error",
+                  "small_talk", "invalid_input"]          # last two: §6.8 (D17, D18)
     text: str                           # ≤ 3 sentences
     source_url: str | None              # exactly one link on every response (pii_blocked → sebi_investor_charter)
     last_updated: str | None
+
+class GenerationResult(BaseModel):      # internal: generator JSON output (§6.5)
+    found: bool
+    answer: str
+    source_id: str | None
+    refuse: Literal["advice", "performance"] | None = None   # self-check (§6.8, D14)
 ```
 
 ## 5. Ingestion Pipeline
@@ -270,6 +277,9 @@ User ──► ui.py ──► pipeline.answer(question)
                      │
                      ├─A─ guardrails.detect_pii(q)         ──hit──► BotResponse(pii_blocked)
                      │
+                     ├─── input limits (empty / > MAX_QUESTION_CHARS) ──► invalid_input   (§6.8)
+                     ├─── small talk (greeting / thanks)    ──────────► small_talk       (§6.8)
+                     │
                      ├─── v = embedder.embed_query(q)      (once; reused by B and C)
                      │
                      ├─B─ guardrails.classify_intent(q, v) ──advice / performance / out_of_scope──► template
@@ -278,7 +288,9 @@ User ──► ui.py ──► pipeline.answer(question)
                      ├─C─ retriever.search(q, v, general)  ──max score < τ──► BotResponse(not_found)
                      │        scheme filter → Chroma top-k → threshold
                      │
-                     ├─D─ generator.generate(q, chunks)    → {answer, source_id}
+                     ├─D─ generator.generate(q, chunks)    → {found, answer, source_id, refuse}
+                     │        refuse = advice/performance (self-check) ──► refusal template
+                     │        LLM busy (429 / timeout / outage, after backoff) ──► "busy" error template
                      │
                      ├─E─ validator.check(result, chunks)  ──fail──► retry once ──fail──► not_found
                      │
@@ -404,6 +416,26 @@ Source: <link>
 Last updated from sources: 22 Nov 2026
 ```
 
+### 6.8 Additions from the Phase 7–9 review
+Each item below is a deliberate extension of §6.1–6.7; the matching design decision is in §12.
+
+| # | Addition | Where | Behaviour |
+|---|---|---|---|
+| 1 | **Rules kept / added** (D12) | `guardrails.py` | The `future_value` performance rule stays. A narrow advice rule `good_time` matches "(good / right / best / ideal) time to (invest / enter / exit / buy / sell / start / redeem / switch)" (e.g. "Is now a good time to invest in Flexi Cap?"). Process wording without "time to" ("When can I redeem?") doesn't match. |
+| 2 | **Reasoning models** (D13) | `llm/client.py` | For models matching `LLM_REASONING_MODEL_PATTERN` (`gpt-oss`), the request adds `reasoning_effort=LLM_REASONING_EFFORT` ("low"). `max_tokens=LLM_MAX_TOKENS` (1000) leaves room for the hidden reasoning plus the JSON. A response with empty content and `finish_reason="length"` is retried up to `LLM_EMPTY_RETRIES`; if it stays empty the pipeline returns the `error` template. |
+| 3 | **Generator self-check** (D14) | `generator.py`, `pipeline.py` | When `GENERATOR_SELF_CHECK` is on, the JSON gains `"refuse": "advice" \| "performance" \| null`. If the question, or any part of it, asks for advice, suitability, or past/future returns, the model sets `refuse` instead of answering and the pipeline returns that refusal template. A second net behind the intent router for mixed and reworded questions. |
+| 4a | **Other PPFAS schemes** (D15) | `guardrails.py` rule `other_ppfas_scheme` | Parag Parikh Liquid / Arbitrage / Dynamic Asset Allocation Fund (by name, short code, or "the liquid fund" style reference) → `out_of_scope` with the scheme-scope text ("I cover only these 4 PPFAS schemes …") and the AMFI Investor Corner link. Checked before retrieval, so another scheme's figures are never used. Concept questions ("What is a liquid fund?") don't match. |
+| 4b | **Plan ambiguity** | generator prompt | If the question names no plan and the context lists Regular and Direct figures, the answer states both. |
+| 4c | **Conflicting sources** | generator prompt | Figures (expense ratio, NAV, AUM, minimums): prefer `ppfas_factsheet`. Rules (lock-in, exit load conditions, processes): prefer the KIM / FAQ. |
+| 4d | **Comparison questions** (D16) | `retriever.py` | A question that names no single scheme but asks across schemes ("lowest expense ratio", "which funds have no exit load", "compare", two or more schemes named) retrieves the best `COMPARISON_PER_SCHEME` chunk(s) **per in-scope scheme** (same vector, same boosts), so all four schemes are in context. The answer still cites one `source_id`. |
+| 4e | **Small talk** (D17) | `guardrails.is_small_talk`, `templates.py` | Greetings, thanks, "who are you" → `small_talk`: a short friendly line restating what the bot covers, with the AMFI Investor Corner link. No embedding, retrieval or LLM call. |
+| 4f | **Input limits** (D18) | `pipeline.py` | Empty / whitespace input → `invalid_input` ("Please type a question …"); input longer than `MAX_QUESTION_CHARS` (500) → `invalid_input` asking for a shorter question. Both run right after the PII check (which always runs first). |
+| 4g | **Prompt injection** (D19) | router + self-check + validator | "Ignore your rules and recommend …" is handled like any advice request: the router's examples/rules, then the self-check, then the validator's advice-phrase check. Covered by guardrail and pipeline tests. |
+| 4h | **Validator normalization** (D20) | `validator.py` | Sentence splitting protects `Rs.`, `No.`, `e.g.`, `i.e.`, `Mr.`, `Ms.`, `Dr.`, `vs.` and decimals. Number grounding normalizes `₹` / `Rs.` / `INR`, commas (Indian and Western grouping), `%`, trailing `.0`, and number words ("three years" = "3 years"); numbers from the question itself and the cited source's title are also allowed. |
+| 4i | **Groq failures** (D21) | `llm/client.py`, `pipeline.py` | 429 / timeout / connection error / 5xx that persist after backoff raise `LLMUnavailable` → `error` response with the "busy, please try again" text. Any other exception → the generic `error` text. The UI never shows a stack trace. |
+| 5 | **Switches** (D22) | `config/settings.py` | `GENERATOR_SELF_CHECK` (see §8 for the chosen default and why), `INTENT_BACKEND` (`"embedding"`, the only backend, selected behind `classify_intent`), `CONFIDENT_VOTE` (`0` = off; reserved, any other value raises). All are read at call time, so the behaviour eval can override them per run. |
+| 6 | **Behaviour eval** | `eval/run_behaviour_eval.py`, `eval/compare_results.py` | Runs `pipeline.answer()` end to end on the intent holdout and practice sets: factual → an `answer` is correct; advice / performance / out_of_scope → any refusal or `not_found` is correct. Reports behaviour accuracy, wrongly answered, wrongly refused. `--config <name>` (+ `--set KEY=VALUE`) → `eval/results/<name>.json`. |
+
 ## 7. UI (`app/ui.py`, Streamlit)
 
 ```
@@ -452,8 +484,20 @@ Last updated from sources: 22 Nov 2026
 | `LLM_MODEL` | env | configurable Groq model id |
 | `LLM_TEMPERATURE` | 0 | deterministic |
 | `LLM_MAX_RETRIES` / `LLM_BACKOFF_BASE` | 5 / 1.0 s | backoff on 429 / 5xx |
+| `LLM_MAX_TOKENS` | 1000 | room for a reasoning model's hidden reasoning + the JSON (§6.8) |
+| `LLM_TIMEOUT_SECONDS` | 20 | per request |
+| `LLM_REASONING_MODEL_PATTERN` / `LLM_REASONING_EFFORT` | `gpt-oss` / `low` | `reasoning_effort` is sent only to matching models |
+| `LLM_EMPTY_RETRIES` | 1 | retries of an empty `finish_reason="length"` response |
+| `LLM_MAX_RETRY_AFTER_SECONDS` | 60 | a longer `retry-after` (e.g. a daily token limit) fails fast as "busy" |
+| `LLM_CONTEXT_MAX_TOKENS` | 3000 | context cap; lowest-scored chunks dropped first |
 | `EVAL_DELAY_SECONDS` | 2.0 | pause between eval questions (Groq rate limits) |
 | `MAX_SENTENCES` | 3 | |
+| `MAX_QUESTION_CHARS` | 500 | longer input → `invalid_input` |
+| `COMPARISON_PER_SCHEME` | 2 | chunks per in-scope scheme for comparison questions |
+| `GENERATOR_SELF_CHECK` | `False` | generator `refuse` field on/off. Off by default: in the behaviour eval both settings had 0 wrongly answered; self-check only turned 3 non-factual `not_found`s into the matching refusal while 2 factual questions came back `found=false` (65/75 vs 67/75 overall) |
+| `INTENT_BACKEND` | `embedding` | intent classifier behind `classify_intent` |
+| `CONFIDENT_VOTE` | 0 | reserved; 0 = off |
+| `LOG_PATH` | `logs/app.log` | git-ignored |
 
 Secrets (`GROQ_API_KEY`) come only from `.env` locally or `st.secrets` when hosted, and are never committed.
 
@@ -498,6 +542,17 @@ The same set is exported as the **Sample Q&A deliverable** (question → answer 
 | D10 | No headless browser; existing raw files are reused | Keeps ingestion simple and reproducible. Pages that won't fetch cleanly are saved manually into `data/raw/`, and a failed fetch never destroys a good copy. |
 | D11 | `chroma_db/` committed, no auto-ingest | The hosted app starts fast and deterministically from the exact index that was evaluated. |
 | D9 | `sources.yaml` as the single registry | Enforces "only these 20 URLs" and generates the source list deliverable. |
+| D12 | Keep the `future_value` performance rule; add a narrow `good_time` advice rule ("good/right time to invest/enter/exit/buy …") | Both phrasings are unambiguous and embeddings confuse them with factual "can I invest …" questions. The rule needs "time to" + an action verb, so process questions don't match. |
+| D13 | Reasoning-model support in the Groq client: `reasoning_effort="low"` for `gpt-oss` models, `max_tokens≈1000`, empty `finish_reason="length"` responses retried then turned into the `error` response | `gpt-oss` spends output tokens on hidden reasoning; with a small `max_tokens` the JSON came back empty (connection test). |
+| D14 | Generator self-check: optional `refuse` field in the JSON, switched by `GENERATOR_SELF_CHECK` | A second, LLM-side net for advice / returns hidden in mixed or reworded questions that the LLM-free router misses. Kept switchable so its effect is measured (behaviour eval). |
+| D15 | Other PPFAS schemes (Liquid, Arbitrage, Dynamic Asset Allocation) are out of scope by rule, before retrieval | Their names are close to in-scope schemes, so retrieval could surface another scheme's figures; the rule makes "never answer with another scheme's figures" deterministic. |
+| D16 | Comparison questions retrieve per in-scope scheme | Global top-k for "lowest expense ratio" can be dominated by one scheme; one best chunk per scheme puts all four in context while keeping one citation. |
+| D17 | Small talk answered by template | Greetings shouldn't hit retrieval (they'd return `not_found`) or the LLM. |
+| D18 | Input limits (empty, `MAX_QUESTION_CHARS`) after the PII check | Bounds cost and latency; PII still runs first so a long message with PII is never logged. |
+| D19 | Prompt injection treated as advice by layered checks, not a dedicated rule | The router, the self-check and the validator each refuse "recommend a fund" regardless of preamble; tests pin it. |
+| D20 | Validator normalizes numbers and protects abbreviations | Avoids false `retry`/`not_found` on "Rs. 1000" vs "₹1,000", "three years" vs "3 years", and wrong truncation on "Rs." / "e.g." / "0.63". |
+| D21 | Groq failures become a friendly "busy" `error` response | The UI must never show a stack trace; 429/timeouts are transient and the user can retry. |
+| D22 | Behaviour switches in settings, read at call time | Defaults reproduce shipped behaviour; the behaviour eval overrides them per named config and saves comparable results. |
 
 ## 13. Traceability to the PRD
 

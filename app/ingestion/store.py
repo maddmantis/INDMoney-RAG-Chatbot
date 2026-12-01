@@ -96,3 +96,11 @@ def count() -> int:
 def list_source_ids() -> set[str]:
     metas = get_collection().get(include=["metadatas"])["metadatas"] or []
     return {m["source_id"] for m in metas}
+
+
+@lru_cache(maxsize=64)
+def source_fetched_at(source_id: str) -> str | None:
+    """ISO download date of a source (from any of its chunks), for template "Last updated" lines."""
+    got = get_collection().get(where={"source_id": source_id}, limit=1, include=["metadatas"])
+    metas = got.get("metadatas") or []
+    return str(metas[0].get("fetched_at")) if metas and metas[0].get("fetched_at") else None
