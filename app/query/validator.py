@@ -23,6 +23,7 @@ never breaks on "Rs.", "No.", "e.g.", "i.e.", "Mr.", "Ms.", "Dr.", "vs." or deci
 from __future__ import annotations
 
 import re
+from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Literal, Sequence
 
@@ -88,11 +89,85 @@ def _canonical(raw: str) -> str | None:
     return text.rstrip("0").rstrip(".") if "." in text else text
 
 
+# ── Dates ────────────────────────────────────────────────────────────────────
+
+_MONTHS = {
+    "january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june": 6, "july": 7,
+    "august": 8, "september": 9, "october": 10, "november": 11, "december": 12,
+    "jan": 1, "feb": 2, "mar": 3, "apr": 4, "jun": 6, "jul": 7, "aug": 8, "sep": 9, "sept": 9,
+    "oct": 10, "nov": 11, "dec": 12,
+}
+_MONTH = r"(?P<{g}>" + "|".join(sorted(_MONTHS, key=len, reverse=True)) + r")\.?"
+_DAY = r"(?P<{g}>\d{{1,2}})(?:st|nd|rd|th)?"
+_DATE_RE = re.compile(
+    r"\b(?:"
+    + _MONTH.format(g="m1") + r"[\s-]+" + _DAY.format(g="d1") + r",?[\s-]+(?P<y1>\d{4})"  # October 30, 2026
+    + r"|" + _DAY.format(g="d2") + r"[\s-]+" + _MONTH.format(g="m2") + r",?[\s-]+(?P<y2>\d{4})"  # 30 Oct 2026
+    + r"|(?P<d3>\d{1,2})/(?P<m3>\d{1,2})/(?P<y3>\d{4})"  # 30/10/2026 (day first, as in the factsheet)
+    + r")\b",
+    re.IGNORECASE,
+)
+
+
+def _date_key(m: re.Match[str]) -> str | None:
+    """ISO 'YYYY-MM-DD' for a _DATE_RE match, or None if it isn't a real date."""
+    if m.group("y1"):
+        day, month, year = m.group("d1"), _MONTHS[m.group("m1").lower()], m.group("y1")
+    elif m.group("y2"):
+        day, month, year = m.group("d2"), _MONTHS[m.group("m2").lower()], m.group("y2")
+    else:
+        day, month, year = m.group("d3"), int(m.group("m3")), m.group("y3")
+    try:
+        return date(int(year), int(month), int(day)).isoformat()
+    except ValueError:
+        return None
+
+
+def _placeholder(i: int) -> str:
+    """Digit-free placeholder for the i-th date: "\x00a\x00", …, "\x00ba\x00"."""
+    letters = ""
+    while True:
+        i, r = divmod(i, 26)
+        letters = chr(ord("a") + r) + letters
+        if i == 0:
+            return f"\x00{letters}\x00"
+
+
+_PLACEHOLDER_RE = re.compile(r"\x00([a-z]+)\x00")
+
+
+def _split_dates(text: str) -> tuple[str, list[str]]:
+    """(text with every date replaced by a digit-free placeholder, the ISO dates in order)."""
+    dates: list[str] = []
+
+    def repl(m: re.Match[str]) -> str:
+        key = _date_key(m)
+        if key is None:
+            return m.group(0)
+        dates.append(key)
+        return _placeholder(len(dates) - 1)
+
+    return _DATE_RE.sub(repl, text), dates
+
+
+def _restore_dates(text: str, dates: list[str]) -> str:
+    def index(letters: str) -> int:
+        n = 0
+        for ch in letters:
+            n = n * 26 + ord(ch) - ord("a")
+        return n
+
+    return _PLACEHOLDER_RE.sub(lambda m: dates[index(m.group(1))], text)
+
+
 def extract_numbers(text: str) -> set[str]:
-    """Canonical numbers in `text`: '₹1,000' / 'Rs. 1000' → '1000', '2.00%' → '2', 'three years' → '3'."""
+    """Canonical numbers in `text`: '₹1,000' / 'Rs. 1000' → '1000', '2.00%' → '2', 'three years' → '3'.
+    A date counts as one item, its ISO form ('Oct 30, 2026' and '30 October 2026' → '2026-10-30'),
+    so a date in an answer is grounded only by the same date in the source, in any format."""
+    text, dates = _split_dates(text)
     text = _WORD_NUMBER_RE.sub(lambda m: str(_NUMBER_WORDS[m.group(1).lower()]), text)
     text = _CURRENCY_RE.sub(" ", text)
-    return {c for m in _NUMBER_RE.finditer(text) if (c := _canonical(m.group(0))) is not None}
+    return {c for m in _NUMBER_RE.finditer(text) if (c := _canonical(m.group(0))) is not None} | set(dates)
 
 
 _QUOTE_CHARS = str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"', "–": "-", "—": "-"})
@@ -100,14 +175,15 @@ _QUOTE_CHARS = str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"', "�
 
 def normalize_text(text: str) -> str:
     """Text with the same number normalization as `extract_numbers`, for substring checks
-    (eval key facts): lowercase, number words before a unit → digits, currency markers dropped,
-    every number canonical ('₹ 1,000' → '1000', '2.00 %' → '2%'), straight quotes/dashes,
-    whitespace collapsed."""
+    (eval key facts): lowercase, dates → ISO ('30 Oct 2026' → '2026-10-30'), number words before
+    a unit → digits, currency markers dropped, every number canonical ('₹ 1,000' → '1000',
+    '2.00 %' → '2%'), straight quotes/dashes, whitespace collapsed."""
+    text, dates = _split_dates(text)
     text = _WORD_NUMBER_RE.sub(lambda m: str(_NUMBER_WORDS[m.group(1).lower()]), text)
     text = _CURRENCY_RE.sub(" ", text)
     text = _NUMBER_RE.sub(lambda m: _canonical(m.group(0)) or m.group(0), text)
     text = re.sub(r"\s+%", "%", text.translate(_QUOTE_CHARS))
-    return " ".join(text.lower().split())
+    return " ".join(_restore_dates(text, dates).lower().split())
 
 
 def ungrounded_numbers(answer: str, allowed_text: str) -> set[str]:

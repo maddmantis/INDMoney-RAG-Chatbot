@@ -338,13 +338,13 @@ The output is an `IntentResult` (`intent`, `method`: `rule` | `classifier` | `de
 | factual | continue to the retriever | — |
 
 ### 6.4 C: Retriever (`retriever.py`)
-1. **Scheme detection:** an alias map finds the scheme in the question, e.g. `{"flexi cap", "ppfcf", "flexicap"} → Parag Parikh Flexi Cap Fund`; `{"elss", "tax saver"} → ELSS`; and so on.
+1. **Scheme detection:** an alias map finds the scheme in the question, e.g. `{"flexi cap", "ppfcf", "flexicap"} → Parag Parikh Flexi Cap Fund`; `{"elss", "tax saver"} → ELSS`; and so on. A category word used generically is **not** a scheme mention, so AMFI / SEBI chunks stay in the pool: an alias that is also a SEBI category / tax word (`CATEGORY_ALIASES`: flexi cap, large cap, elss, tax saver, 80c, hybrid, conservative hybrid, …) is ignored when it is plural ("hybrid funds", "ELSS funds"), follows "types / kinds / categories of", or the question mentions SEBI, AMFI or categorization, unless the reference is explicit ("Parag Parikh / PPFAS <alias>", "the hybrid fund"). Scheme abbreviations (ppfcf, chf, …) always count.
 2. **Metadata filter:**
    - Scheme found: `where={"scheme_name": {"$in": [scheme, "multi"]}}` (`multi` covers the factsheet sections tagged to it).
    - Scheme found **and** the question is a statement question (step 5 regex) or a concept question (`IntentResult.general`, §6.3): add `"general"` to the `$in` list, so Investor Desk / AMFI / SEBI chunks stay eligible ("How do I download the capital gains statement for ELSS?" → `ppfas_investor_desk`).
    - No scheme: no filter (AMFI/SEBI chunks are `general`).
 3. **Search:** use the question vector passed in by the pipeline (embedded once, §6.1; embedded here only when run standalone), `k=5`.
-4. **Threshold:** if the top score is below `τ = 0.35` (tuned on the eval set), return `not_found` with the most relevant scheme page or AMFI Investor Corner as the link.
+4. **Threshold:** if the top score is below `τ = 0.30` (tuned on the eval set, Phase 10 part 2a), return `not_found` with the most relevant scheme page or AMFI Investor Corner as the link.
 5. **Statement questions** ("capital gains statement", "CAS", "account statement") always get the `investor_desk` and `amfi` CAS chunks (#13, #17, #18) as candidates (a second small query restricted to those sources, using the same vector), and those chunks get a score boost (`STATEMENT_BOOST`). Without the extra candidates, a question naming a scheme ("… statement for ELSS") ranks them below the over-fetch window, so the boost never applies.
 6. **Expense ratio / TER questions** ("expense ratio", "TER", "total expense ratio") get a score boost (`TER_BOOST`) for `ppfas_factsheet` chunks. Scheme-specific expense ratio figures come **only** from the factsheet (#12); scheme pages don't contain them.
 
@@ -416,6 +416,7 @@ The UI renders this as:
 Source: <link>
 Last updated from sources: 22 Nov 2026
 ```
+When the answer cites `ppfas_factsheet`, the formatter relabels "expense ratio" / "total expense ratio (TER)" as "base expense ratio" (the factsheet's own label) deterministically and idempotently (`label_base_expense_ratio`); the generator prompt asks for the same wording, and this is the guarantee.
 
 ### 6.8 Additions from the Phase 7–9 review
 Each item below is a deliberate extension of §6.1–6.7; the matching design decision is in §12.
@@ -474,7 +475,7 @@ Each item below is a deliberate extension of §6.1–6.7; the matching design de
 | `LOW_CONTENT_*` | see §5.4 | low-content filter thresholds and boilerplate patterns |
 | `DROPPED_CHUNKS_PATH` | `data/dropped_chunks.jsonl` | low-content pieces with their reason, for review |
 | `TOP_K` | 5 | |
-| `SIM_THRESHOLD` | 0.35 | tuned with `eval/` |
+| `SIM_THRESHOLD` | 0.30 | tuned with `eval/` (Phase 10 part 2a sweep) |
 | `STATEMENT_BOOST` | 0.08 | retriever boost for CAS / statement chunks (0.05 left the ELSS capital-gains question at a 4th-place tie) |
 | `TER_BOOST` | 0.05 | retriever boost for `ppfas_factsheet` chunks on expense ratio / TER questions |
 | `INTENT_EXAMPLES_PATH` | `config/intent_examples.yaml` | intent question bank (§6.3) |

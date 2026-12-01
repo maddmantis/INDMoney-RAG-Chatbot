@@ -63,16 +63,50 @@ _ALIAS_LIST = sorted(
     key=lambda pair: -len(pair[0]),
 )
 
+# Aliases that are also SEBI category / tax words ("hybrid funds", "ELSS funds", "large cap funds").
+# Used generically they are not a scheme mention (so AMFI / SEBI chunks stay in the pool); the
+# scheme abbreviations (ppfcf, chf, …) and "parag parikh flexi" always name the scheme.
+CATEGORY_ALIASES = frozenset({
+    "flexi cap", "flexicap", "flexi-cap", "large cap", "largecap", "large-cap", "bluechip",
+    "elss", "tax saver", "taxsaver", "tax-saver", "80c", "conservative hybrid", "hybrid",
+})
+# Explicit reference to the PPFAS scheme: "Parag Parikh / PPFAS <alias>", or "the / this / your
+# <alias> fund|scheme" (singular).
+_EXPLICIT_BEFORE_RE = re.compile(r"\b(?:parag parikh|ppfas|pp)\s+$")
+_EXPLICIT_DETERMINER_RE = re.compile(r"\b(?:the|this|that|your|its|my|our)\s+$")
+_SINGULAR_FUND_AFTER_RE = re.compile(r"^\s+(?:fund|scheme)\b(?!s)")
+# Generic use: plural "<alias> funds / schemes / categories", "types / kinds / categories of <alias>",
+# or a question about SEBI / AMFI categorization.
+_PLURAL_AFTER_RE = re.compile(r"^(?:\s+(?:mutual|equity|debt))?\s+(?:funds|schemes|categories)\b")
+_TYPES_OF_BEFORE_RE = re.compile(r"\b(?:types?|kinds?|categor(?:y|ies)|sorts?)\s+of\s+(?:\w+\s+)?$")
+_GENERIC_CONTEXT_RE = re.compile(r"\bsebi\b|\bamfi\b|\bcategori[sz]ation\b|\bcategori[sz]ed\b|\bcategories\b")
+
+
+def _is_generic_mention(alias: str, before: str, after: str, question: str) -> bool:
+    """A category-word alias used for the category, not the PPFAS scheme. `before` / `after`:
+    the lowercased question text around the match."""
+    if alias not in CATEGORY_ALIASES or _EXPLICIT_BEFORE_RE.search(before):
+        return False
+    if _EXPLICIT_DETERMINER_RE.search(before) and _SINGULAR_FUND_AFTER_RE.match(after):
+        return False  # "the hybrid fund"
+    return bool(
+        _PLURAL_AFTER_RE.match(after) or _TYPES_OF_BEFORE_RE.search(before) or _GENERIC_CONTEXT_RE.search(question)
+    )
+
 
 def detect_schemes(question: str) -> set[str]:
-    """Every in-scope scheme the question names."""
-    text = question.lower()
+    """Every in-scope scheme the question names. A category word used generically ("hybrid
+    funds", "types of ELSS", "SEBI's … large cap") is not a mention (CATEGORY_ALIASES)."""
+    lowered = question.lower()
+    text = lowered
     found: set[str] = set()
     for alias, scheme in _ALIAS_LIST:  # longest first; matched spans are blanked out
         pattern = re.compile(rf"\b{re.escape(alias)}\b")
-        if pattern.search(text):
-            found.add(scheme)
-            text = pattern.sub(" ", text)
+        for m in pattern.finditer(text):
+            if not _is_generic_mention(alias, text[: m.start()], text[m.end():], lowered):
+                found.add(scheme)
+                break
+        text = pattern.sub(lambda m: " " * len(m.group(0)), text)  # keep offsets for later aliases
     return found
 
 

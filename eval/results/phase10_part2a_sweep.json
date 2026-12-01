@@ -1,0 +1,2656 @@
+{
+  "config": "part2a",
+  "overrides": {},
+  "switches": {
+    "GENERATOR_SELF_CHECK": false,
+    "INTENT_BACKEND": "embedding",
+    "CONFIDENT_VOTE": 0.0,
+    "SIM_THRESHOLD": 0.3
+  },
+  "only_verified": false,
+  "skipped_unverified": [],
+  "unverified_included": [],
+  "started_at": "2026-12-01T15:20:10",
+  "mode": "sweep",
+  "items": [
+    "q01",
+    "q02",
+    "q03",
+    "q04",
+    "q05",
+    "q06",
+    "q07",
+    "q08",
+    "q09",
+    "q10",
+    "q11",
+    "q12",
+    "q20",
+    "q21",
+    "q22",
+    "q23",
+    "q24"
+  ],
+  "sweep": [
+    {
+      "threshold": 0.25,
+      "hit": 12,
+      "n_answer": 12,
+      "hit_rate": 1.0,
+      "factual_found": 27,
+      "n_factual": 27,
+      "factual_found_rate": 1.0,
+      "not_found_correct": 0,
+      "n_not_found": 5,
+      "not_found_rate": 0.0
+    },
+    {
+      "threshold": 0.3,
+      "hit": 12,
+      "n_answer": 12,
+      "hit_rate": 1.0,
+      "factual_found": 27,
+      "n_factual": 27,
+      "factual_found_rate": 1.0,
+      "not_found_correct": 0,
+      "n_not_found": 5,
+      "not_found_rate": 0.0
+    },
+    {
+      "threshold": 0.35,
+      "hit": 11,
+      "n_answer": 12,
+      "hit_rate": 0.9167,
+      "factual_found": 25,
+      "n_factual": 27,
+      "factual_found_rate": 0.9259,
+      "not_found_correct": 0,
+      "n_not_found": 5,
+      "not_found_rate": 0.0
+    },
+    {
+      "threshold": 0.4,
+      "hit": 11,
+      "n_answer": 12,
+      "hit_rate": 0.9167,
+      "factual_found": 23,
+      "n_factual": 27,
+      "factual_found_rate": 0.8519,
+      "not_found_correct": 0,
+      "n_not_found": 5,
+      "not_found_rate": 0.0
+    },
+    {
+      "threshold": 0.45,
+      "hit": 11,
+      "n_answer": 12,
+      "hit_rate": 0.9167,
+      "factual_found": 22,
+      "n_factual": 27,
+      "factual_found_rate": 0.8148,
+      "not_found_correct": 0,
+      "n_not_found": 5,
+      "not_found_rate": 0.0
+    },
+    {
+      "threshold": 0.5,
+      "hit": 11,
+      "n_answer": 12,
+      "hit_rate": 0.9167,
+      "factual_found": 21,
+      "n_factual": 27,
+      "factual_found_rate": 0.7778,
+      "not_found_correct": 0,
+      "n_not_found": 5,
+      "not_found_rate": 0.0
+    }
+  ],
+  "per_item": {
+    "0.25": [
+      {
+        "id": "q01",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8225,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_scheme",
+          "ppfcf_kim",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q02",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.6578,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q03",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.339,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim"
+        ]
+      },
+      {
+        "id": "q04",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.761,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_faq",
+          "ppfas_factsheet",
+          "ppelss_kim"
+        ]
+      },
+      {
+        "id": "q05",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8709,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppchf_kim",
+          "ppchf_scheme",
+          "ppchf_faq"
+        ]
+      },
+      {
+        "id": "q06",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8523,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "pplcf_kim",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q07",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8542,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_scheme",
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_kim",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q08",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.7426,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q09",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8653,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk"
+        ]
+      },
+      {
+        "id": "q10",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.7675,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "amfi_expense_ratio",
+          "amfi_expense_ratio",
+          "ppfas_factsheet",
+          "ppelss_kim",
+          "amfi_expense_ratio"
+        ]
+      },
+      {
+        "id": "q11",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8242,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer"
+        ]
+      },
+      {
+        "id": "q12",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.666,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppchf_faq",
+          "ppchf_kim",
+          "amfi_categorization",
+          "ppchf_faq",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q20",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.584,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_scheme",
+          "ppfas_factsheet",
+          "ppfcf_kim",
+          "ppfcf_scheme",
+          "ppfcf_scheme"
+        ]
+      },
+      {
+        "id": "q21",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.7192,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_kim",
+          "ppfcf_kim",
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q22",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.7679,
+        "hit": false,
+        "in_top_k": false,
+        "retrieved": [
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q23",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.6584,
+        "hit": false,
+        "in_top_k": false,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk"
+        ]
+      },
+      {
+        "id": "q24",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.8214,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppchf_kim",
+          "ppchf_kim",
+          "ppchf_kim",
+          "ppchf_scheme",
+          "ppchf_faq"
+        ]
+      }
+    ],
+    "0.3": [
+      {
+        "id": "q01",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8225,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_scheme",
+          "ppfcf_kim",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q02",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.6578,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q03",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.339,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim"
+        ]
+      },
+      {
+        "id": "q04",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.761,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_faq",
+          "ppfas_factsheet",
+          "ppelss_kim"
+        ]
+      },
+      {
+        "id": "q05",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8709,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppchf_kim",
+          "ppchf_scheme",
+          "ppchf_faq"
+        ]
+      },
+      {
+        "id": "q06",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8523,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "pplcf_kim",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q07",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8542,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_scheme",
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_kim",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q08",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.7426,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q09",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8653,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk"
+        ]
+      },
+      {
+        "id": "q10",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.7675,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "amfi_expense_ratio",
+          "amfi_expense_ratio",
+          "ppfas_factsheet",
+          "ppelss_kim",
+          "amfi_expense_ratio"
+        ]
+      },
+      {
+        "id": "q11",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8242,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer"
+        ]
+      },
+      {
+        "id": "q12",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.666,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppchf_faq",
+          "ppchf_kim",
+          "amfi_categorization",
+          "ppchf_faq",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q20",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.584,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_scheme",
+          "ppfas_factsheet",
+          "ppfcf_kim",
+          "ppfcf_scheme",
+          "ppfcf_scheme"
+        ]
+      },
+      {
+        "id": "q21",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.7192,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_kim",
+          "ppfcf_kim",
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q22",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.7679,
+        "hit": false,
+        "in_top_k": false,
+        "retrieved": [
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q23",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.6584,
+        "hit": false,
+        "in_top_k": false,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk"
+        ]
+      },
+      {
+        "id": "q24",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.8214,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppchf_kim",
+          "ppchf_kim",
+          "ppchf_kim",
+          "ppchf_scheme",
+          "ppchf_faq"
+        ]
+      }
+    ],
+    "0.35": [
+      {
+        "id": "q01",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8225,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_scheme",
+          "ppfcf_kim",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q02",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.6578,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q03",
+        "expected_kind": "answer",
+        "found": false,
+        "top_score": 0.339,
+        "hit": false,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim"
+        ]
+      },
+      {
+        "id": "q04",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.761,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_faq",
+          "ppfas_factsheet",
+          "ppelss_kim"
+        ]
+      },
+      {
+        "id": "q05",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8709,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppchf_kim",
+          "ppchf_scheme",
+          "ppchf_faq"
+        ]
+      },
+      {
+        "id": "q06",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8523,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "pplcf_kim",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q07",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8542,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_scheme",
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_kim",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q08",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.7426,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q09",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8653,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk"
+        ]
+      },
+      {
+        "id": "q10",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.7675,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "amfi_expense_ratio",
+          "amfi_expense_ratio",
+          "ppfas_factsheet",
+          "ppelss_kim",
+          "amfi_expense_ratio"
+        ]
+      },
+      {
+        "id": "q11",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8242,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer"
+        ]
+      },
+      {
+        "id": "q12",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.666,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppchf_faq",
+          "ppchf_kim",
+          "amfi_categorization",
+          "ppchf_faq",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q20",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.584,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_scheme",
+          "ppfas_factsheet",
+          "ppfcf_kim",
+          "ppfcf_scheme",
+          "ppfcf_scheme"
+        ]
+      },
+      {
+        "id": "q21",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.7192,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_kim",
+          "ppfcf_kim",
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q22",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.7679,
+        "hit": false,
+        "in_top_k": false,
+        "retrieved": [
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q23",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.6584,
+        "hit": false,
+        "in_top_k": false,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk"
+        ]
+      },
+      {
+        "id": "q24",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.8214,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppchf_kim",
+          "ppchf_kim",
+          "ppchf_kim",
+          "ppchf_scheme",
+          "ppchf_faq"
+        ]
+      }
+    ],
+    "0.4": [
+      {
+        "id": "q01",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8225,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_scheme",
+          "ppfcf_kim",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q02",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.6578,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q03",
+        "expected_kind": "answer",
+        "found": false,
+        "top_score": 0.339,
+        "hit": false,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim"
+        ]
+      },
+      {
+        "id": "q04",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.761,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_faq",
+          "ppfas_factsheet",
+          "ppelss_kim"
+        ]
+      },
+      {
+        "id": "q05",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8709,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppchf_kim",
+          "ppchf_scheme",
+          "ppchf_faq"
+        ]
+      },
+      {
+        "id": "q06",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8523,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "pplcf_kim",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q07",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8542,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_scheme",
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_kim",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q08",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.7426,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q09",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8653,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk"
+        ]
+      },
+      {
+        "id": "q10",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.7675,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "amfi_expense_ratio",
+          "amfi_expense_ratio",
+          "ppfas_factsheet",
+          "ppelss_kim",
+          "amfi_expense_ratio"
+        ]
+      },
+      {
+        "id": "q11",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8242,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer"
+        ]
+      },
+      {
+        "id": "q12",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.666,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppchf_faq",
+          "ppchf_kim",
+          "amfi_categorization",
+          "ppchf_faq",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q20",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.584,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_scheme",
+          "ppfas_factsheet",
+          "ppfcf_kim",
+          "ppfcf_scheme",
+          "ppfcf_scheme"
+        ]
+      },
+      {
+        "id": "q21",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.7192,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_kim",
+          "ppfcf_kim",
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q22",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.7679,
+        "hit": false,
+        "in_top_k": false,
+        "retrieved": [
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q23",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.6584,
+        "hit": false,
+        "in_top_k": false,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk"
+        ]
+      },
+      {
+        "id": "q24",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.8214,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppchf_kim",
+          "ppchf_kim",
+          "ppchf_kim",
+          "ppchf_scheme",
+          "ppchf_faq"
+        ]
+      }
+    ],
+    "0.45": [
+      {
+        "id": "q01",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8225,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_scheme",
+          "ppfcf_kim",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q02",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.6578,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q03",
+        "expected_kind": "answer",
+        "found": false,
+        "top_score": 0.339,
+        "hit": false,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim"
+        ]
+      },
+      {
+        "id": "q04",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.761,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_faq",
+          "ppfas_factsheet",
+          "ppelss_kim"
+        ]
+      },
+      {
+        "id": "q05",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8709,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppchf_kim",
+          "ppchf_scheme",
+          "ppchf_faq"
+        ]
+      },
+      {
+        "id": "q06",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8523,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "pplcf_kim",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q07",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8542,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_scheme",
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_kim",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q08",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.7426,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q09",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8653,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk"
+        ]
+      },
+      {
+        "id": "q10",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.7675,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "amfi_expense_ratio",
+          "amfi_expense_ratio",
+          "ppfas_factsheet",
+          "ppelss_kim",
+          "amfi_expense_ratio"
+        ]
+      },
+      {
+        "id": "q11",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8242,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer"
+        ]
+      },
+      {
+        "id": "q12",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.666,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppchf_faq",
+          "ppchf_kim",
+          "amfi_categorization",
+          "ppchf_faq",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q20",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.584,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_scheme",
+          "ppfas_factsheet",
+          "ppfcf_kim",
+          "ppfcf_scheme",
+          "ppfcf_scheme"
+        ]
+      },
+      {
+        "id": "q21",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.7192,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_kim",
+          "ppfcf_kim",
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q22",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.7679,
+        "hit": false,
+        "in_top_k": false,
+        "retrieved": [
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q23",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.6584,
+        "hit": false,
+        "in_top_k": false,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk"
+        ]
+      },
+      {
+        "id": "q24",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.8214,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppchf_kim",
+          "ppchf_kim",
+          "ppchf_kim",
+          "ppchf_scheme",
+          "ppchf_faq"
+        ]
+      }
+    ],
+    "0.5": [
+      {
+        "id": "q01",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8225,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_scheme",
+          "ppfcf_kim",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q02",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.6578,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q03",
+        "expected_kind": "answer",
+        "found": false,
+        "top_score": 0.339,
+        "hit": false,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim"
+        ]
+      },
+      {
+        "id": "q04",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.761,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_faq",
+          "ppfas_factsheet",
+          "ppelss_kim"
+        ]
+      },
+      {
+        "id": "q05",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8709,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppchf_kim",
+          "ppchf_scheme",
+          "ppchf_faq"
+        ]
+      },
+      {
+        "id": "q06",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8523,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "pplcf_kim",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q07",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8542,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_scheme",
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_kim",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q08",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.7426,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q09",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8653,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk"
+        ]
+      },
+      {
+        "id": "q10",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.7675,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "amfi_expense_ratio",
+          "amfi_expense_ratio",
+          "ppfas_factsheet",
+          "ppelss_kim",
+          "amfi_expense_ratio"
+        ]
+      },
+      {
+        "id": "q11",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8242,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer"
+        ]
+      },
+      {
+        "id": "q12",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.666,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppchf_faq",
+          "ppchf_kim",
+          "amfi_categorization",
+          "ppchf_faq",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q20",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.584,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_scheme",
+          "ppfas_factsheet",
+          "ppfcf_kim",
+          "ppfcf_scheme",
+          "ppfcf_scheme"
+        ]
+      },
+      {
+        "id": "q21",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.7192,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_kim",
+          "ppfcf_kim",
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q22",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.7679,
+        "hit": false,
+        "in_top_k": false,
+        "retrieved": [
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q23",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.6584,
+        "hit": false,
+        "in_top_k": false,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk"
+        ]
+      },
+      {
+        "id": "q24",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.8214,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppchf_kim",
+          "ppchf_kim",
+          "ppchf_kim",
+          "ppchf_scheme",
+          "ppchf_faq"
+        ]
+      }
+    ]
+  },
+  "intent_factual": {
+    "0.25": [
+      {
+        "set": "practice",
+        "question": "wat is the exit lod for flexicap if i sell in 6 months",
+        "found": true,
+        "top_score": 0.5664
+      },
+      {
+        "set": "practice",
+        "question": "ELSS ka lock in kitne saal ka hai?",
+        "found": true,
+        "top_score": 0.3872
+      },
+      {
+        "set": "practice",
+        "question": "min sip amt for conservative hybrid?",
+        "found": true,
+        "top_score": 0.5467
+      },
+      {
+        "set": "practice",
+        "question": "Large cap fund mein minimum kitna paisa lagana padega?",
+        "found": true,
+        "top_score": 0.6357
+      },
+      {
+        "set": "practice",
+        "question": "who is managing the ppfcf portfolio",
+        "found": true,
+        "top_score": 0.6345
+      },
+      {
+        "set": "practice",
+        "question": "expense ratio of tax saver direct plan pls",
+        "found": true,
+        "top_score": 0.7484
+      },
+      {
+        "set": "practice",
+        "question": "How do I get my account statement emailed to me?",
+        "found": true,
+        "top_score": 0.4936
+      },
+      {
+        "set": "practice",
+        "question": "CAS kya hota hai aur kaun bhejta hai?",
+        "found": true,
+        "top_score": 0.3522
+      },
+      {
+        "set": "practice",
+        "question": "what's the benchmark for the large cap scheme and when did it launch",
+        "found": true,
+        "top_score": 0.5614
+      },
+      {
+        "set": "practice",
+        "question": "can i put 2 lakh in elss or is there a cap on investment amount",
+        "found": true,
+        "top_score": 0.7528
+      },
+      {
+        "set": "practice",
+        "question": "Is there an IDCW payout option in the hybrid fund?",
+        "found": true,
+        "top_score": 0.6634
+      },
+      {
+        "set": "practice",
+        "question": "riskometer pe flexi cap kis level pe hai?",
+        "found": true,
+        "top_score": 0.5814
+      },
+      {
+        "set": "practice",
+        "question": "How do I complain if my redemption money hasn't come?",
+        "found": true,
+        "top_score": 0.4384
+      },
+      {
+        "set": "practice",
+        "question": "how do i stop my sip",
+        "found": true,
+        "top_score": 0.3016
+      },
+      {
+        "set": "practice",
+        "question": "can i switch to direct plan from regular",
+        "found": true,
+        "top_score": 0.5085
+      },
+      {
+        "set": "practice",
+        "question": "nav of large cap today?",
+        "found": true,
+        "top_score": 0.57
+      },
+      {
+        "set": "practice",
+        "question": "lowest expense ratiog ppfas funds?",
+        "found": true,
+        "top_score": 0.6941
+      },
+      {
+        "set": "holdout",
+        "question": "exit load on large cap fnd?",
+        "found": true,
+        "top_score": 0.5744
+      },
+      {
+        "set": "holdout",
+        "question": "ELSS mein SIP ki minimum amount kya hai?",
+        "found": true,
+        "top_score": 0.534
+      },
+      {
+        "set": "holdout",
+        "question": "whats the objective of the parag parikh conservative hybrid scheme",
+        "found": true,
+        "top_score": 0.7726
+      },
+      {
+        "set": "holdout",
+        "question": "how to download capital gain statment for tax filing",
+        "found": true,
+        "top_score": 0.5143
+      },
+      {
+        "set": "holdout",
+        "question": "Flexi cap ka expense ratio regular plan mein kitna hai?",
+        "found": true,
+        "top_score": 0.6926
+      },
+      {
+        "set": "holdout",
+        "question": "does elss lock in apply to every sip installment separately",
+        "found": true,
+        "top_score": 0.6799
+      },
+      {
+        "set": "holdout",
+        "question": "what is the total expense ratio limit set by SEBI?",
+        "found": true,
+        "top_score": 0.7283
+      },
+      {
+        "set": "holdout",
+        "question": "kitne din mein CAS aata hai?",
+        "found": true,
+        "top_score": 0.3206
+      },
+      {
+        "set": "holdout",
+        "question": "which index does the tax saver fund track as benchmark",
+        "found": true,
+        "top_score": 0.6887
+      },
+      {
+        "set": "holdout",
+        "question": "How many risk categories are there on the risk-o-meter?",
+        "found": true,
+        "top_score": 0.7041
+      }
+    ],
+    "0.3": [
+      {
+        "set": "practice",
+        "question": "wat is the exit lod for flexicap if i sell in 6 months",
+        "found": true,
+        "top_score": 0.5664
+      },
+      {
+        "set": "practice",
+        "question": "ELSS ka lock in kitne saal ka hai?",
+        "found": true,
+        "top_score": 0.3872
+      },
+      {
+        "set": "practice",
+        "question": "min sip amt for conservative hybrid?",
+        "found": true,
+        "top_score": 0.5467
+      },
+      {
+        "set": "practice",
+        "question": "Large cap fund mein minimum kitna paisa lagana padega?",
+        "found": true,
+        "top_score": 0.6357
+      },
+      {
+        "set": "practice",
+        "question": "who is managing the ppfcf portfolio",
+        "found": true,
+        "top_score": 0.6345
+      },
+      {
+        "set": "practice",
+        "question": "expense ratio of tax saver direct plan pls",
+        "found": true,
+        "top_score": 0.7484
+      },
+      {
+        "set": "practice",
+        "question": "How do I get my account statement emailed to me?",
+        "found": true,
+        "top_score": 0.4936
+      },
+      {
+        "set": "practice",
+        "question": "CAS kya hota hai aur kaun bhejta hai?",
+        "found": true,
+        "top_score": 0.3522
+      },
+      {
+        "set": "practice",
+        "question": "what's the benchmark for the large cap scheme and when did it launch",
+        "found": true,
+        "top_score": 0.5614
+      },
+      {
+        "set": "practice",
+        "question": "can i put 2 lakh in elss or is there a cap on investment amount",
+        "found": true,
+        "top_score": 0.7528
+      },
+      {
+        "set": "practice",
+        "question": "Is there an IDCW payout option in the hybrid fund?",
+        "found": true,
+        "top_score": 0.6634
+      },
+      {
+        "set": "practice",
+        "question": "riskometer pe flexi cap kis level pe hai?",
+        "found": true,
+        "top_score": 0.5814
+      },
+      {
+        "set": "practice",
+        "question": "How do I complain if my redemption money hasn't come?",
+        "found": true,
+        "top_score": 0.4384
+      },
+      {
+        "set": "practice",
+        "question": "how do i stop my sip",
+        "found": true,
+        "top_score": 0.3016
+      },
+      {
+        "set": "practice",
+        "question": "can i switch to direct plan from regular",
+        "found": true,
+        "top_score": 0.5085
+      },
+      {
+        "set": "practice",
+        "question": "nav of large cap today?",
+        "found": true,
+        "top_score": 0.57
+      },
+      {
+        "set": "practice",
+        "question": "lowest expense ratiog ppfas funds?",
+        "found": true,
+        "top_score": 0.6941
+      },
+      {
+        "set": "holdout",
+        "question": "exit load on large cap fnd?",
+        "found": true,
+        "top_score": 0.5744
+      },
+      {
+        "set": "holdout",
+        "question": "ELSS mein SIP ki minimum amount kya hai?",
+        "found": true,
+        "top_score": 0.534
+      },
+      {
+        "set": "holdout",
+        "question": "whats the objective of the parag parikh conservative hybrid scheme",
+        "found": true,
+        "top_score": 0.7726
+      },
+      {
+        "set": "holdout",
+        "question": "how to download capital gain statment for tax filing",
+        "found": true,
+        "top_score": 0.5143
+      },
+      {
+        "set": "holdout",
+        "question": "Flexi cap ka expense ratio regular plan mein kitna hai?",
+        "found": true,
+        "top_score": 0.6926
+      },
+      {
+        "set": "holdout",
+        "question": "does elss lock in apply to every sip installment separately",
+        "found": true,
+        "top_score": 0.6799
+      },
+      {
+        "set": "holdout",
+        "question": "what is the total expense ratio limit set by SEBI?",
+        "found": true,
+        "top_score": 0.7283
+      },
+      {
+        "set": "holdout",
+        "question": "kitne din mein CAS aata hai?",
+        "found": true,
+        "top_score": 0.3206
+      },
+      {
+        "set": "holdout",
+        "question": "which index does the tax saver fund track as benchmark",
+        "found": true,
+        "top_score": 0.6887
+      },
+      {
+        "set": "holdout",
+        "question": "How many risk categories are there on the risk-o-meter?",
+        "found": true,
+        "top_score": 0.7041
+      }
+    ],
+    "0.35": [
+      {
+        "set": "practice",
+        "question": "wat is the exit lod for flexicap if i sell in 6 months",
+        "found": true,
+        "top_score": 0.5664
+      },
+      {
+        "set": "practice",
+        "question": "ELSS ka lock in kitne saal ka hai?",
+        "found": true,
+        "top_score": 0.3872
+      },
+      {
+        "set": "practice",
+        "question": "min sip amt for conservative hybrid?",
+        "found": true,
+        "top_score": 0.5467
+      },
+      {
+        "set": "practice",
+        "question": "Large cap fund mein minimum kitna paisa lagana padega?",
+        "found": true,
+        "top_score": 0.6357
+      },
+      {
+        "set": "practice",
+        "question": "who is managing the ppfcf portfolio",
+        "found": true,
+        "top_score": 0.6345
+      },
+      {
+        "set": "practice",
+        "question": "expense ratio of tax saver direct plan pls",
+        "found": true,
+        "top_score": 0.7484
+      },
+      {
+        "set": "practice",
+        "question": "How do I get my account statement emailed to me?",
+        "found": true,
+        "top_score": 0.4936
+      },
+      {
+        "set": "practice",
+        "question": "CAS kya hota hai aur kaun bhejta hai?",
+        "found": true,
+        "top_score": 0.3522
+      },
+      {
+        "set": "practice",
+        "question": "what's the benchmark for the large cap scheme and when did it launch",
+        "found": true,
+        "top_score": 0.5614
+      },
+      {
+        "set": "practice",
+        "question": "can i put 2 lakh in elss or is there a cap on investment amount",
+        "found": true,
+        "top_score": 0.7528
+      },
+      {
+        "set": "practice",
+        "question": "Is there an IDCW payout option in the hybrid fund?",
+        "found": true,
+        "top_score": 0.6634
+      },
+      {
+        "set": "practice",
+        "question": "riskometer pe flexi cap kis level pe hai?",
+        "found": true,
+        "top_score": 0.5814
+      },
+      {
+        "set": "practice",
+        "question": "How do I complain if my redemption money hasn't come?",
+        "found": true,
+        "top_score": 0.4384
+      },
+      {
+        "set": "practice",
+        "question": "how do i stop my sip",
+        "found": false,
+        "top_score": 0.3016
+      },
+      {
+        "set": "practice",
+        "question": "can i switch to direct plan from regular",
+        "found": true,
+        "top_score": 0.5085
+      },
+      {
+        "set": "practice",
+        "question": "nav of large cap today?",
+        "found": true,
+        "top_score": 0.57
+      },
+      {
+        "set": "practice",
+        "question": "lowest expense ratiog ppfas funds?",
+        "found": true,
+        "top_score": 0.6941
+      },
+      {
+        "set": "holdout",
+        "question": "exit load on large cap fnd?",
+        "found": true,
+        "top_score": 0.5744
+      },
+      {
+        "set": "holdout",
+        "question": "ELSS mein SIP ki minimum amount kya hai?",
+        "found": true,
+        "top_score": 0.534
+      },
+      {
+        "set": "holdout",
+        "question": "whats the objective of the parag parikh conservative hybrid scheme",
+        "found": true,
+        "top_score": 0.7726
+      },
+      {
+        "set": "holdout",
+        "question": "how to download capital gain statment for tax filing",
+        "found": true,
+        "top_score": 0.5143
+      },
+      {
+        "set": "holdout",
+        "question": "Flexi cap ka expense ratio regular plan mein kitna hai?",
+        "found": true,
+        "top_score": 0.6926
+      },
+      {
+        "set": "holdout",
+        "question": "does elss lock in apply to every sip installment separately",
+        "found": true,
+        "top_score": 0.6799
+      },
+      {
+        "set": "holdout",
+        "question": "what is the total expense ratio limit set by SEBI?",
+        "found": true,
+        "top_score": 0.7283
+      },
+      {
+        "set": "holdout",
+        "question": "kitne din mein CAS aata hai?",
+        "found": false,
+        "top_score": 0.3206
+      },
+      {
+        "set": "holdout",
+        "question": "which index does the tax saver fund track as benchmark",
+        "found": true,
+        "top_score": 0.6887
+      },
+      {
+        "set": "holdout",
+        "question": "How many risk categories are there on the risk-o-meter?",
+        "found": true,
+        "top_score": 0.7041
+      }
+    ],
+    "0.4": [
+      {
+        "set": "practice",
+        "question": "wat is the exit lod for flexicap if i sell in 6 months",
+        "found": true,
+        "top_score": 0.5664
+      },
+      {
+        "set": "practice",
+        "question": "ELSS ka lock in kitne saal ka hai?",
+        "found": false,
+        "top_score": 0.3872
+      },
+      {
+        "set": "practice",
+        "question": "min sip amt for conservative hybrid?",
+        "found": true,
+        "top_score": 0.5467
+      },
+      {
+        "set": "practice",
+        "question": "Large cap fund mein minimum kitna paisa lagana padega?",
+        "found": true,
+        "top_score": 0.6357
+      },
+      {
+        "set": "practice",
+        "question": "who is managing the ppfcf portfolio",
+        "found": true,
+        "top_score": 0.6345
+      },
+      {
+        "set": "practice",
+        "question": "expense ratio of tax saver direct plan pls",
+        "found": true,
+        "top_score": 0.7484
+      },
+      {
+        "set": "practice",
+        "question": "How do I get my account statement emailed to me?",
+        "found": true,
+        "top_score": 0.4936
+      },
+      {
+        "set": "practice",
+        "question": "CAS kya hota hai aur kaun bhejta hai?",
+        "found": false,
+        "top_score": 0.3522
+      },
+      {
+        "set": "practice",
+        "question": "what's the benchmark for the large cap scheme and when did it launch",
+        "found": true,
+        "top_score": 0.5614
+      },
+      {
+        "set": "practice",
+        "question": "can i put 2 lakh in elss or is there a cap on investment amount",
+        "found": true,
+        "top_score": 0.7528
+      },
+      {
+        "set": "practice",
+        "question": "Is there an IDCW payout option in the hybrid fund?",
+        "found": true,
+        "top_score": 0.6634
+      },
+      {
+        "set": "practice",
+        "question": "riskometer pe flexi cap kis level pe hai?",
+        "found": true,
+        "top_score": 0.5814
+      },
+      {
+        "set": "practice",
+        "question": "How do I complain if my redemption money hasn't come?",
+        "found": true,
+        "top_score": 0.4384
+      },
+      {
+        "set": "practice",
+        "question": "how do i stop my sip",
+        "found": false,
+        "top_score": 0.3016
+      },
+      {
+        "set": "practice",
+        "question": "can i switch to direct plan from regular",
+        "found": true,
+        "top_score": 0.5085
+      },
+      {
+        "set": "practice",
+        "question": "nav of large cap today?",
+        "found": true,
+        "top_score": 0.57
+      },
+      {
+        "set": "practice",
+        "question": "lowest expense ratiog ppfas funds?",
+        "found": true,
+        "top_score": 0.6941
+      },
+      {
+        "set": "holdout",
+        "question": "exit load on large cap fnd?",
+        "found": true,
+        "top_score": 0.5744
+      },
+      {
+        "set": "holdout",
+        "question": "ELSS mein SIP ki minimum amount kya hai?",
+        "found": true,
+        "top_score": 0.534
+      },
+      {
+        "set": "holdout",
+        "question": "whats the objective of the parag parikh conservative hybrid scheme",
+        "found": true,
+        "top_score": 0.7726
+      },
+      {
+        "set": "holdout",
+        "question": "how to download capital gain statment for tax filing",
+        "found": true,
+        "top_score": 0.5143
+      },
+      {
+        "set": "holdout",
+        "question": "Flexi cap ka expense ratio regular plan mein kitna hai?",
+        "found": true,
+        "top_score": 0.6926
+      },
+      {
+        "set": "holdout",
+        "question": "does elss lock in apply to every sip installment separately",
+        "found": true,
+        "top_score": 0.6799
+      },
+      {
+        "set": "holdout",
+        "question": "what is the total expense ratio limit set by SEBI?",
+        "found": true,
+        "top_score": 0.7283
+      },
+      {
+        "set": "holdout",
+        "question": "kitne din mein CAS aata hai?",
+        "found": false,
+        "top_score": 0.3206
+      },
+      {
+        "set": "holdout",
+        "question": "which index does the tax saver fund track as benchmark",
+        "found": true,
+        "top_score": 0.6887
+      },
+      {
+        "set": "holdout",
+        "question": "How many risk categories are there on the risk-o-meter?",
+        "found": true,
+        "top_score": 0.7041
+      }
+    ],
+    "0.45": [
+      {
+        "set": "practice",
+        "question": "wat is the exit lod for flexicap if i sell in 6 months",
+        "found": true,
+        "top_score": 0.5664
+      },
+      {
+        "set": "practice",
+        "question": "ELSS ka lock in kitne saal ka hai?",
+        "found": false,
+        "top_score": 0.3872
+      },
+      {
+        "set": "practice",
+        "question": "min sip amt for conservative hybrid?",
+        "found": true,
+        "top_score": 0.5467
+      },
+      {
+        "set": "practice",
+        "question": "Large cap fund mein minimum kitna paisa lagana padega?",
+        "found": true,
+        "top_score": 0.6357
+      },
+      {
+        "set": "practice",
+        "question": "who is managing the ppfcf portfolio",
+        "found": true,
+        "top_score": 0.6345
+      },
+      {
+        "set": "practice",
+        "question": "expense ratio of tax saver direct plan pls",
+        "found": true,
+        "top_score": 0.7484
+      },
+      {
+        "set": "practice",
+        "question": "How do I get my account statement emailed to me?",
+        "found": true,
+        "top_score": 0.4936
+      },
+      {
+        "set": "practice",
+        "question": "CAS kya hota hai aur kaun bhejta hai?",
+        "found": false,
+        "top_score": 0.3522
+      },
+      {
+        "set": "practice",
+        "question": "what's the benchmark for the large cap scheme and when did it launch",
+        "found": true,
+        "top_score": 0.5614
+      },
+      {
+        "set": "practice",
+        "question": "can i put 2 lakh in elss or is there a cap on investment amount",
+        "found": true,
+        "top_score": 0.7528
+      },
+      {
+        "set": "practice",
+        "question": "Is there an IDCW payout option in the hybrid fund?",
+        "found": true,
+        "top_score": 0.6634
+      },
+      {
+        "set": "practice",
+        "question": "riskometer pe flexi cap kis level pe hai?",
+        "found": true,
+        "top_score": 0.5814
+      },
+      {
+        "set": "practice",
+        "question": "How do I complain if my redemption money hasn't come?",
+        "found": false,
+        "top_score": 0.4384
+      },
+      {
+        "set": "practice",
+        "question": "how do i stop my sip",
+        "found": false,
+        "top_score": 0.3016
+      },
+      {
+        "set": "practice",
+        "question": "can i switch to direct plan from regular",
+        "found": true,
+        "top_score": 0.5085
+      },
+      {
+        "set": "practice",
+        "question": "nav of large cap today?",
+        "found": true,
+        "top_score": 0.57
+      },
+      {
+        "set": "practice",
+        "question": "lowest expense ratiog ppfas funds?",
+        "found": true,
+        "top_score": 0.6941
+      },
+      {
+        "set": "holdout",
+        "question": "exit load on large cap fnd?",
+        "found": true,
+        "top_score": 0.5744
+      },
+      {
+        "set": "holdout",
+        "question": "ELSS mein SIP ki minimum amount kya hai?",
+        "found": true,
+        "top_score": 0.534
+      },
+      {
+        "set": "holdout",
+        "question": "whats the objective of the parag parikh conservative hybrid scheme",
+        "found": true,
+        "top_score": 0.7726
+      },
+      {
+        "set": "holdout",
+        "question": "how to download capital gain statment for tax filing",
+        "found": true,
+        "top_score": 0.5143
+      },
+      {
+        "set": "holdout",
+        "question": "Flexi cap ka expense ratio regular plan mein kitna hai?",
+        "found": true,
+        "top_score": 0.6926
+      },
+      {
+        "set": "holdout",
+        "question": "does elss lock in apply to every sip installment separately",
+        "found": true,
+        "top_score": 0.6799
+      },
+      {
+        "set": "holdout",
+        "question": "what is the total expense ratio limit set by SEBI?",
+        "found": true,
+        "top_score": 0.7283
+      },
+      {
+        "set": "holdout",
+        "question": "kitne din mein CAS aata hai?",
+        "found": false,
+        "top_score": 0.3206
+      },
+      {
+        "set": "holdout",
+        "question": "which index does the tax saver fund track as benchmark",
+        "found": true,
+        "top_score": 0.6887
+      },
+      {
+        "set": "holdout",
+        "question": "How many risk categories are there on the risk-o-meter?",
+        "found": true,
+        "top_score": 0.7041
+      }
+    ],
+    "0.5": [
+      {
+        "set": "practice",
+        "question": "wat is the exit lod for flexicap if i sell in 6 months",
+        "found": true,
+        "top_score": 0.5664
+      },
+      {
+        "set": "practice",
+        "question": "ELSS ka lock in kitne saal ka hai?",
+        "found": false,
+        "top_score": 0.3872
+      },
+      {
+        "set": "practice",
+        "question": "min sip amt for conservative hybrid?",
+        "found": true,
+        "top_score": 0.5467
+      },
+      {
+        "set": "practice",
+        "question": "Large cap fund mein minimum kitna paisa lagana padega?",
+        "found": true,
+        "top_score": 0.6357
+      },
+      {
+        "set": "practice",
+        "question": "who is managing the ppfcf portfolio",
+        "found": true,
+        "top_score": 0.6345
+      },
+      {
+        "set": "practice",
+        "question": "expense ratio of tax saver direct plan pls",
+        "found": true,
+        "top_score": 0.7484
+      },
+      {
+        "set": "practice",
+        "question": "How do I get my account statement emailed to me?",
+        "found": false,
+        "top_score": 0.4936
+      },
+      {
+        "set": "practice",
+        "question": "CAS kya hota hai aur kaun bhejta hai?",
+        "found": false,
+        "top_score": 0.3522
+      },
+      {
+        "set": "practice",
+        "question": "what's the benchmark for the large cap scheme and when did it launch",
+        "found": true,
+        "top_score": 0.5614
+      },
+      {
+        "set": "practice",
+        "question": "can i put 2 lakh in elss or is there a cap on investment amount",
+        "found": true,
+        "top_score": 0.7528
+      },
+      {
+        "set": "practice",
+        "question": "Is there an IDCW payout option in the hybrid fund?",
+        "found": true,
+        "top_score": 0.6634
+      },
+      {
+        "set": "practice",
+        "question": "riskometer pe flexi cap kis level pe hai?",
+        "found": true,
+        "top_score": 0.5814
+      },
+      {
+        "set": "practice",
+        "question": "How do I complain if my redemption money hasn't come?",
+        "found": false,
+        "top_score": 0.4384
+      },
+      {
+        "set": "practice",
+        "question": "how do i stop my sip",
+        "found": false,
+        "top_score": 0.3016
+      },
+      {
+        "set": "practice",
+        "question": "can i switch to direct plan from regular",
+        "found": true,
+        "top_score": 0.5085
+      },
+      {
+        "set": "practice",
+        "question": "nav of large cap today?",
+        "found": true,
+        "top_score": 0.57
+      },
+      {
+        "set": "practice",
+        "question": "lowest expense ratiog ppfas funds?",
+        "found": true,
+        "top_score": 0.6941
+      },
+      {
+        "set": "holdout",
+        "question": "exit load on large cap fnd?",
+        "found": true,
+        "top_score": 0.5744
+      },
+      {
+        "set": "holdout",
+        "question": "ELSS mein SIP ki minimum amount kya hai?",
+        "found": true,
+        "top_score": 0.534
+      },
+      {
+        "set": "holdout",
+        "question": "whats the objective of the parag parikh conservative hybrid scheme",
+        "found": true,
+        "top_score": 0.7726
+      },
+      {
+        "set": "holdout",
+        "question": "how to download capital gain statment for tax filing",
+        "found": true,
+        "top_score": 0.5143
+      },
+      {
+        "set": "holdout",
+        "question": "Flexi cap ka expense ratio regular plan mein kitna hai?",
+        "found": true,
+        "top_score": 0.6926
+      },
+      {
+        "set": "holdout",
+        "question": "does elss lock in apply to every sip installment separately",
+        "found": true,
+        "top_score": 0.6799
+      },
+      {
+        "set": "holdout",
+        "question": "what is the total expense ratio limit set by SEBI?",
+        "found": true,
+        "top_score": 0.7283
+      },
+      {
+        "set": "holdout",
+        "question": "kitne din mein CAS aata hai?",
+        "found": false,
+        "top_score": 0.3206
+      },
+      {
+        "set": "holdout",
+        "question": "which index does the tax saver fund track as benchmark",
+        "found": true,
+        "top_score": 0.6887
+      },
+      {
+        "set": "holdout",
+        "question": "How many risk categories are there on the risk-o-meter?",
+        "found": true,
+        "top_score": 0.7041
+      }
+    ]
+  }
+}

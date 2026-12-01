@@ -2,7 +2,8 @@
 
 - `render(answer, source_id, chunks)`: the final `BotResponse(kind="answer")`. The URL comes
   from the registry (`get_source(source_id).url`), never from the LLM; `last_updated` is the
-  cited chunk's `fetched_at` formatted as "22 Nov 2026".
+  cited chunk's `fetched_at` formatted as "22 Nov 2026". An answer citing ppfas_factsheet says
+  "base expense ratio" for "expense ratio" (`label_base_expense_ratio`, the factsheet's label).
 - `render_template(name, source_id, fetched_at)`: refusals / not_found / PII / small talk /
   errors, each with its one link and, when the source's download date is known, `last_updated`.
 - `to_markdown(response)`: the text the UI and CLI show (answer, Source link, Last updated line).
@@ -10,6 +11,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date
 from typing import Callable, Sequence
 from urllib.parse import urlparse
@@ -17,7 +19,7 @@ from urllib.parse import urlparse
 from app.ingestion.registry import get_source
 from app.models import BotResponse, RetrievedChunk
 from app.templates import TEMPLATE_SOURCE_IDS, template_response
-from config.settings import DATE_DISPLAY_FORMAT
+from config.settings import DATE_DISPLAY_FORMAT, FACTSHEET_SOURCE_ID
 
 
 def format_date(iso: str | None) -> str | None:
@@ -29,11 +31,34 @@ def format_date(iso: str | None) -> str | None:
         return None
 
 
+# "expense ratio(s)", optionally "total …" and a trailing "(TER)", not already "base expense ratio".
+_EXPENSE_RATIO_RE = re.compile(
+    r"(?<![\w-])(?<!base )(?:(total) )?(expense ratio(?:s)?)(?: \(TER\))?(?![\w-])", re.IGNORECASE
+)
+
+
+def label_base_expense_ratio(answer: str, source_id: str) -> str:
+    """An expense ratio cited from ppfas_factsheet is the factsheet's "Base Expense Ratio": relabel
+    "expense ratio" / "total expense ratio (TER)" as "base expense ratio", keeping the first
+    letter's case. Idempotent (an existing "base expense ratio" is left alone). Other sources unchanged."""
+    if source_id != FACTSHEET_SOURCE_ID:
+        return answer
+
+    def repl(m: re.Match[str]) -> str:
+        core = m.group(2)
+        if core.istitle():  # "Total Expense Ratio" → "Base Expense Ratio"
+            return "Base " + core
+        first = m.group(1) or core
+        return ("B" if first[0].isupper() else "b") + "ase " + core.lower()
+
+    return _EXPENSE_RATIO_RE.sub(repl, answer)
+
+
 def render(answer: str, source_id: str, chunks: Sequence[RetrievedChunk]) -> BotResponse:
     cited = next(rc.chunk for rc in chunks if rc.chunk.source_id == source_id)
     return BotResponse(
         kind="answer",
-        text=answer,
+        text=label_base_expense_ratio(answer, source_id),
         source_url=str(get_source(source_id).url),
         last_updated=format_date(cited.fetched_at),
     )

@@ -8,6 +8,7 @@ from app.models import Chunk, GenerationResult, RetrievedChunk
 from app.query.validator import (
     check,
     extract_numbers,
+    normalize_text,
     plan_mismatches,
     split_sentences,
     truncate_sentences,
@@ -241,3 +242,42 @@ def test_fragment_or_label_is_retry(answer: str, source_id: str) -> None:
 )
 def test_full_sentences_pass(answer: str, source_id: str) -> None:
     assert check(_res(answer, source_id=source_id), FACT_CHUNKS, "What is the exit load?").status == "ok"
+
+
+# ── dates (Phase 10 part 2a) ─────────────────────────────────────────────────
+
+
+@pytest.mark.parametrize("text", [
+    "October 30, 2026", "30 October 2026", "30 Oct 2026", "Oct 30, 2026",
+    "Oct. 30 2026", "30th Oct, 2026", "30-Oct-2026", "30/10/2026", "OCTOBER 30, 2026",
+])
+def test_date_formats_normalize_to_one_form(text: str) -> None:
+    assert normalize_text(text) == "2026-10-30"
+    assert extract_numbers(text) == {"2026-10-30"}
+
+
+def test_date_leading_zero_and_sept() -> None:
+    assert normalize_text("September 01, 2025") == normalize_text("Sept 1, 2025") == "2025-09-01"
+
+
+def test_date_inside_text_and_non_dates_unchanged() -> None:
+    assert normalize_text("NAV as on 30 Oct 2026: ₹ 30.8526") == "nav as on 2026-10-30: 30.8526"
+    assert normalize_text("October 2026") == "october 2026"  # month + year only: not a full date
+    assert normalize_text("31 Feb 2026") == "31 feb 2026"  # not a real date
+    assert extract_numbers("24/13/11") == {"24", "13", "11"}
+    many = " ".join(f"Jan {d}, 2026" for d in range(1, 29)) + " and Feb 1, 2026"
+    assert normalize_text(many).split()[-1] == "2026-02-01"  # placeholders survive > 26 dates
+
+
+def test_answer_date_in_another_format_is_grounded() -> None:
+    nav = "As of 30 Oct 2026, the NAV of the Direct Plan - Growth was ₹89.2332."
+    assert check(_res(nav, "ppfas_factsheet"), CHUNKS, "NAV of flexi cap direct growth?").status == "ok"
+
+
+def test_wrong_day_is_ungrounded_even_if_the_number_appears_elsewhere() -> None:
+    chunk = _chunk("ppfas_factsheet", "NAV as on October 30, 2026:\nDirect Plan - Growth 89.2332\nNo. of stocks: 31",
+                   title="Monthly Factsheet (Oct 2026, all schemes)", n=3)
+    wrong = "As of October 31, 2026, the NAV of the Direct Plan - Growth was ₹89.2332."
+    outcome = check(_res(wrong, "ppfas_factsheet"), [chunk], "NAV?")
+    assert (outcome.status, outcome.reason) == ("retry", "ungrounded_number")
+    assert ungrounded_numbers(wrong, chunk.chunk.text) == {"2026-10-31"}

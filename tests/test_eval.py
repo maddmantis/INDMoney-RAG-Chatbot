@@ -20,6 +20,7 @@ from eval.check_sample_qa import (
     load_items,
     question_key,
     section_index,
+    term_hits,
 )
 from eval.run_eval import (
     citation_ok,
@@ -232,9 +233,11 @@ def test_load_items_rejects_unknown_kind(tmp_path: Path):
         load_items(p)
 
 
-def test_repo_sample_qa_loads_and_is_unverified_by_default():
+def test_repo_sample_qa_loads():
     items = load_items()
-    assert 15 <= len(items) <= 20
+    assert len(items) == 24
+    assert sum(it.expected_kind == "not_found" for it in items) == 5
+    assert all(it.absent_terms for it in items if it.expected_kind == "not_found")
     assert {it.expected_kind for it in items} >= {"answer", "refusal_advice", "refusal_performance", "pii_blocked",
                                                   "out_of_scope", "not_found"}
 
@@ -333,3 +336,48 @@ def test_select_items_only_verified():
     a, b = _item(id="a", verified=True), _item(id="b")
     assert select_items([a, b], True) == ([a], [b])
     assert select_items([a, b], False) == ([a, b], [])
+
+
+# ── absent_terms (not_found items, Phase 10 part 2a) ─────────────────────────
+
+
+def _nf(**kw) -> SampleItem:
+    base = dict(id="q20", question="Can I invest through WhatsApp?", expected_kind="not_found",
+                expected_source_ids=["ppfcf_scheme"], key_facts=[], evidence=[], absent_terms=["whatsapp"])
+    return SampleItem(**{**base, **kw})
+
+
+def test_absent_terms_pass_when_in_no_chunk(index):
+    assert _problems([_nf()], index) == []
+
+
+def test_absent_term_present_in_a_chunk_fails(index):
+    problems = _problems([_nf(absent_terms=["whatsapp", "exit load"])], index)
+    assert len(problems) == 1 and "'exit load'" in problems[0] and "ppfcf_scheme::0003" in problems[0]
+
+
+def test_absent_terms_whole_word_and_case_insensitive(index):
+    assert term_hits("EXIT  LOAD", index) == ["ppfcf_scheme::0003"]
+    assert term_hits("exit lo", index) == []  # part of a word doesn't count
+    assert term_hits("nav", index) == ["ppfas_factsheet::0058"]
+
+
+def test_not_found_item_requires_absent_terms(index):
+    assert any("without absent_terms" in p for p in _problems([_nf(absent_terms=[])], index))
+
+
+def test_only_not_found_items_carry_absent_terms(index):
+    assert any("only not_found items carry absent_terms" in p for p in _problems([_item(absent_terms=["x"])], index))
+
+
+def test_key_fact_date_in_any_format(index):
+    assert fact_in("October 30, 2026", "As of 30 Oct 2026, the NAV was ₹30.8526.")
+    assert fact_in("30 October 2026", "NAV as on Oct 30, 2026")
+    assert not fact_in("October 30, 2026", "As of 31 Oct 2026")
+
+
+def test_sweep_row_reports_intent_factual_found():
+    row = sweep_row(0.3, [{"expected_kind": "answer", "found": True, "hit": True}],
+                    [{"found": True}, {"found": True}, {"found": False}])
+    assert (row["factual_found"], row["n_factual"], row["factual_found_rate"]) == (2, 3, 0.6667)
+    assert sweep_row(0.3, [])["factual_found_rate"] is None

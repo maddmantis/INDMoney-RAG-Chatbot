@@ -11,10 +11,13 @@ Fails (exit 1) if:
 - an expected_source_id or evidence source_id isn't in config/sources.yaml, or an evidence
   source_id isn't among the item's expected_source_ids,
 - a question duplicates one in config/intent_examples.yaml, eval/intent_practice.yaml or
-  eval/intent_holdout.yaml (case-, whitespace- and end-punctuation-insensitive).
+  eval/intent_holdout.yaml (case-, whitespace- and end-punctuation-insensitive),
+- a not_found item has no absent_terms, a non-not_found item has them, or an absent term appears
+  in any chunk (whole-word, case- and whitespace-insensitive): the answer must really not be in our sources.
 
 Run: `python -m eval.check_sample_qa [--table]`
   --table  print the evidence table (id, question, expected_kind, key_facts, source_id, section, quote)
+           and the absent-terms table (id, term, chunks containing it)
 """
 
 from __future__ import annotations
@@ -55,6 +58,7 @@ class SampleItem(BaseModel):
     expected_source_ids: list[str] = Field(default_factory=list)
     key_facts: list[str] = Field(default_factory=list)
     evidence: list[Evidence] = Field(default_factory=list)
+    absent_terms: list[str] = Field(default_factory=list)
     verified: bool = False
 
 
@@ -107,6 +111,14 @@ def find_quote(ev: Evidence, index: SectionIndex) -> str | None:
     """chunk_id of the first chunk containing the quote, else None."""
     matches = quote_matches(ev, index)
     return matches[0][0] if matches else None
+
+
+def term_hits(term: str, index: SectionIndex) -> list[str]:
+    """chunk_id of every chunk (any source / section) containing `term` as a whole word or phrase,
+    ignoring case and whitespace."""
+    words = ws(term).lower()
+    pattern = re.compile(rf"(?<![\w-]){re.escape(words)}(?![\w-])")
+    return [cid for entries in index.values() for cid, _, text in entries if pattern.search(text.lower())]
 
 
 def intent_questions(paths: tuple[Path, ...] = INTENT_FILES) -> dict[str, str]:
@@ -165,6 +177,13 @@ def check(
                     problems.append(f"{p} quote not found in {ev.source_id} / {ev.section!r}: {ev.quote!r}")
             else:
                 found[(it.id, i)] = chunk_id
+        if it.expected_kind == "not_found" and not it.absent_terms:
+            problems.append(f"{p} not_found item without absent_terms")
+        elif it.expected_kind != "not_found" and it.absent_terms:
+            problems.append(f"{p} only not_found items carry absent_terms")
+        for term in it.absent_terms:
+            if hits := term_hits(term, index):
+                problems.append(f"{p} absent term {term!r} is in {len(hits)} chunk(s): {', '.join(hits[:5])}")
         quotes = [ev.quote for ev in it.evidence]
         for fact in it.key_facts:
             if quotes and not any(fact_in(fact, q) for q in quotes):
@@ -192,6 +211,16 @@ def evidence_table(items: list[SampleItem], found: dict[tuple[str, int], str]) -
     return "\n".join(rows)
 
 
+def absent_table(items: list[SampleItem], index: SectionIndex) -> str:
+    rows = ["| id | question | absent term | chunks containing it |", "|---|---|---|---|"]
+    for it in items:
+        for term in it.absent_terms:
+            hits = term_hits(term, index)
+            rows.append(f"| {it.id} | {_cell(it.question)} | `{term}` | {len(hits)}"
+                        f"{' (' + ', '.join(hits[:5]) + ')' if hits else ''} |")
+    return "\n".join(rows)
+
+
 def main(argv: list[str] | None = None) -> int:
     from app.ingestion.registry import load_sources
 
@@ -200,20 +229,24 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     items = load_items()
-    problems, found = check(items, section_index(), {s.source_id for s in load_sources()}, intent_questions())
+    index = section_index()
+    problems, found = check(items, index, {s.source_id for s in load_sources()}, intent_questions())
     if args.table:
         print(evidence_table(items, found) + "\n")
+        print(absent_table(items, index) + "\n")
     kinds = Counter(it.expected_kind for it in items)
     verified = sum(it.verified for it in items)
     print(f"{len(items)} items: " + ", ".join(f"{k} {n}" for k, n in sorted(kinds.items())))
     print(f"evidence quotes found: {len(found)}/{sum(len(it.evidence) for it in items)}; "
-          f"key facts: {sum(len(it.key_facts) for it in items)}; verified: {verified}/{len(items)}")
+          f"key facts: {sum(len(it.key_facts) for it in items)}; "
+          f"absent terms: {sum(len(it.absent_terms) for it in items)}; verified: {verified}/{len(items)}")
     if problems:
         print(f"\n{len(problems)} problem(s):")
         for prob in problems:
             print(f"  - {prob}")
         return 1
-    print("OK: every quote is in its chunk, every key fact is in its quote, no duplicate questions.")
+    print("OK: every quote is in its chunk, every key fact is in its quote, no absent term is in any chunk, "
+          "no duplicate questions.")
     return 0
 
 

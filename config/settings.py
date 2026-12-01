@@ -139,7 +139,11 @@ INTENT_HOLDOUT_PATH: Path = EVAL_DIR / "intent_holdout.yaml"
 TOP_K: int = _env_int("TOP_K", 5)
 RETRIEVAL_OVERFETCH: int = _env_int("RETRIEVAL_OVERFETCH", 2)  # fetch TOP_K × this, then re-rank
 DEFAULT_FALLBACK_SOURCE_ID: str = "amfi_investor_corner"  # not_found link when no scheme
-SIM_THRESHOLD: float = _env_float("SIM_THRESHOLD", 0.35)  # tuned with eval/
+# Tuned in Phase 10 part 2a (Docs/progress/2026-12-01-phases-10-part2a.md, retrieval-only sweep 0.25–0.50):
+# 0.30 keeps every golden answer item and every intent-set factual question (lowest true match 0.32,
+# Hinglish), while gibberish tops out at ~0.26. Not-in-sources questions score 0.58–0.82, so no τ
+# rejects them; the LLM's found=false does.
+SIM_THRESHOLD: float = _env_float("SIM_THRESHOLD", 0.30)
 STATEMENT_BOOST: float = _env_float("STATEMENT_BOOST", 0.08)  # CAS / statement chunks (0.05 left "… statement for ELSS" at a 4th-place tie)
 TER_BOOST: float = _env_float("TER_BOOST", 0.05)  # ppfas_factsheet on expense ratio / TER
 

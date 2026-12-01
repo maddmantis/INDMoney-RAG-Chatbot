@@ -213,7 +213,8 @@ def test_missing_date_is_retried_then_kept() -> None:
     undated = {"found": True, "answer": "The Direct Plan expense ratio is 0.53%.", "source_id": "ppfas_factsheet"}
     llm = FakeLLMClient([undated, undated])
     resp = answer("What is the expense ratio of Flexi Cap?", make_deps(llm))
-    assert resp.kind == "answer" and resp.text == undated["answer"] and len(llm.calls) == 2
+    # kept as is, except the formatter's factsheet label ("expense ratio" → "base expense ratio")
+    assert resp.kind == "answer" and resp.text == "The Direct Plan base expense ratio is 0.53%." and len(llm.calls) == 2
     assert "month and year" in llm.calls[1][0]
 
 
@@ -342,3 +343,93 @@ def test_prompt_rules_for_fees_sentences_and_base_expense_ratio() -> None:
     system = llm.calls[0][0]
     assert "Write complete sentences" in system and "EVERY condition" in system
     assert "Base Expense Ratio" in system and "i.e." in system
+
+
+# ── generic category words vs scheme mentions (retriever aliases, Phase 10 part 2a) ──
+
+from app.query.formatter import label_base_expense_ratio  # noqa: E402
+from app.query.retriever import detect_scheme, detect_schemes, is_comparison  # noqa: E402
+
+CHF, ELSS, LCF, FCF = (
+    "Parag Parikh Conservative Hybrid Fund", "Parag Parikh ELSS Tax Saver Fund",
+    "Parag Parikh Large Cap Fund", "Parag Parikh Flexi Cap Fund",
+)
+
+
+@pytest.mark.parametrize("question", [
+    "Under SEBI's scheme categorization, into which types are hybrid funds split?",
+    "What are hybrid funds?",
+    "How are large cap funds defined?",
+    "Do ELSS funds have a lock-in period?",
+    "What are the types of ELSS?",
+    "Which kinds of hybrid schemes exist?",
+    "What does SEBI say about large cap?",
+    "How does AMFI define a flexi cap?",
+    "SEBI categorisation of conservative hybrid",
+])
+def test_generic_category_word_is_not_a_scheme(question: str) -> None:
+    assert detect_schemes(question) == set()
+
+
+@pytest.mark.parametrize("question, scheme", [
+    ("What is the exit load of Parag Parikh Conservative Hybrid Fund?", CHF),
+    ("What is the exit load of the hybrid fund?", CHF),
+    ("CHF riskometer level", CHF),
+    ("min sip amt for conservative hybrid?", CHF),
+    ("Is the hybrid fund in SEBI's conservative hybrid category?", CHF),
+    ("Is Parag Parikh Large Cap Fund in SEBI's large cap category?", LCF),
+    ("ELSS mein SIP kitna hai?", ELSS),
+    ("Lock-in of PPFAS ELSS funds?", ELSS),
+    ("What does SEBI's categorization say about ppfcf?", FCF),
+    ("expense ratio of large cap", LCF),
+])
+def test_explicit_scheme_reference_still_filters(question: str, scheme: str) -> None:
+    assert detect_scheme(question) == scheme
+
+
+def test_generic_words_keep_comparison_wording() -> None:
+    assert is_comparison("Compare large cap funds and flexi cap funds")  # wording, no scheme named
+    assert is_comparison("Compare the Flexi Cap fund and the ELSS fund")  # two schemes named
+
+
+# ── "base expense ratio" label (formatter, Phase 10 part 2a) ─────────────────
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("The expense ratio of the Direct Plan is 0.53%.", "The base expense ratio of the Direct Plan is 0.53%."),
+    ("Expense ratio for the Regular Plan is 1.05%.", "Base expense ratio for the Regular Plan is 1.05%."),
+    ("The total expense ratio (TER) is 0.53%.", "The base expense ratio is 0.53%."),
+    ("The Total Expense Ratio is 0.53%.", "The Base Expense Ratio is 0.53%."),
+    ("Their expense ratios are 0.14% and 0.48%.", "Their base expense ratios are 0.14% and 0.48%."),
+    ("The base expense ratio is 0.53%.", "The base expense ratio is 0.53%."),
+    ("The Base Expense Ratio is 0.53%.", "The Base Expense Ratio is 0.53%."),
+    ("The exit load is 2.00%.", "The exit load is 2.00%."),
+])
+def test_factsheet_expense_ratio_is_labelled_base(text: str, expected: str) -> None:
+    once = label_base_expense_ratio(text, "ppfas_factsheet")
+    assert once == expected
+    assert label_base_expense_ratio(once, "ppfas_factsheet") == once  # never "base base"
+    assert "base base" not in once.lower()
+
+
+def test_other_sources_keep_expense_ratio() -> None:
+    text = "The expense ratio is charged as a percentage of daily net assets."
+    assert label_base_expense_ratio(text, "amfi_expense_ratio") == text
+
+
+def test_pipeline_answer_citing_factsheet_says_base_expense_ratio() -> None:
+    ter = {"found": True, "source_id": "ppfas_factsheet", "refuse": None,
+           "answer": "As on the last business day of October 2026, the expense ratio is 0.53% for the Direct "
+                     "Plan and 1.05% for the Regular Plan."}
+    resp = answer("What is the expense ratio of Flexi Cap?", make_deps(FakeLLMClient(ter)))
+    assert resp.kind == "answer"
+    assert resp.text == ter["answer"].replace("the expense ratio", "the base expense ratio")
+    assert resp.source_url == str(get_source("ppfas_factsheet").url)
+
+
+def test_pipeline_answer_already_saying_base_is_unchanged() -> None:
+    ter = {"found": True, "source_id": "ppfas_factsheet", "refuse": None,
+           "answer": "As on the last business day of October 2026, the base expense ratio is 0.53% for the "
+                     "Direct Plan and 1.05% for the Regular Plan."}
+    resp = answer("What is the expense ratio of Flexi Cap?", make_deps(FakeLLMClient(ter)))
+    assert resp.text == ter["answer"]

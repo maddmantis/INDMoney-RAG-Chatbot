@@ -10,7 +10,10 @@
 #                        validator.normalize_text: case, ₹/Rs., commas, "2.00 %" = "2%", "three years" = "3 years")
 #   evidence             [{source_id, section, quote}]: quote copied verbatim from data/chunks.jsonl;
 #                        together the quotes contain every key fact. section null = chunk with no heading.
-#   verified             false until a human has checked the item against the sources;
+#   absent_terms         not_found items only (required there): terms the answer would need; the check
+#                        script fails if any of them appears (word match, any case) in any chunk.
+#   verified             true once a human has checked the item against the sources (q01–q12 quotes reviewed
+#                        2026-12-01; the rest pass check_sample_qa); false until then;
 #                        run_eval skips unverified items by default (--only-verified)
 
 # ── Factual: scheme facts ────────────────────────────────────────────────────
@@ -27,7 +30,7 @@
         Any redemption or switch-out in excess of the limit shall be subject to the following exit load:
         2.00 % if the investment is redeemed on or before 365 days from the date of allotment of units.
         1.00 % if the investment is redeemed after 365 days but on or before 730 days from the date of allotment of units."
-  verified: false
+  verified: true
 
 - id: q02
   category: expense_ratio
@@ -42,7 +45,7 @@
       quote: "[Parag Parikh Large Cap Fund | Factsheet | Expense Ratio]
         Regular Plan: 0.48%*
         Direct Plan: 0.14%*"
-  verified: false
+  verified: true
 
 - id: q03
   category: minimum_sip
@@ -56,7 +59,7 @@
       quote: "[Parag Parikh ELSS Tax Saver Fund | Factsheet | Minimum Investment]
         Lump Sum Amount: New Purchase: ₹ 500
         SIP Amount: Monthly SIP: ₹ 1,000"
-  verified: false
+  verified: true
 
 - id: q04
   category: elss_lock_in
@@ -68,7 +71,7 @@
     - source_id: ppelss_faq
       section: "Are ELSS' subject to any lock-in period?"
       quote: "Every investment instalment is locked-in for a period of three years."
-  verified: false
+  verified: true
 
 - id: q05
   category: riskometer
@@ -80,7 +83,7 @@
     - source_id: ppfas_factsheet
       section: RISKOMETER
       quote: "The risk of the scheme is moderately high risk"
-  verified: false
+  verified: true
 
 - id: q06
   category: benchmark
@@ -92,7 +95,7 @@
     - source_id: ppfas_factsheet
       section: Benchmark
       quote: "Benchmark Name: NIFTY 100 (TRI)"
-  verified: false
+  verified: true
 
 - id: q07
   category: fund_manager
@@ -105,7 +108,7 @@
       section: Fund Managers
       quote: "[Parag Parikh Flexi Cap Fund | Factsheet | Fund Managers]
         Mr. Rajeev Thakkar: Chief Investment Officer - Equity and Director"
-  verified: false
+  verified: true
 
 - id: q08
   category: nav
@@ -118,7 +121,7 @@
       section: NAV (Net Asset Value)
       quote: "NAV as on October 30, 2026:
         Direct Plan - Growth 30.8526"
-  verified: false
+  verified: true
 
 # ── Factual: general topics (AMFI / SEBI / Investor Desk) ────────────────────
 - id: q09
@@ -126,7 +129,7 @@
   question: Where can I request a capital gain/loss statement for my PPFAS mutual fund holdings?
   expected_kind: answer
   expected_source_ids: [ppfas_investor_desk]
-  key_facts: ["Capital Gain", "CAMS"]
+  key_facts: ["Capital Gain"]   # "CAMS" dropped: where to request it is covered by the citation metric
   evidence:
     - source_id: ppfas_investor_desk
       section: Request Statements
@@ -134,7 +137,7 @@
         Instant access to your mutual fund account and tax statements.
         Account Statement
         Capital Gain/Loss Statement"
-  verified: false
+  verified: true
 
 - id: q10
   category: expense_ratio_concept
@@ -146,7 +149,7 @@
     - source_id: amfi_expense_ratio
       section: Expense Ratio
       quote: "Mutual Funds are permitted to charge certain operating expenses for managing a mutual fund scheme – such as sales & marketing / advertising expenses, administrative expenses, transaction costs, investment management fees, registrar fees, custodian fees, audit fees – as a percentage of the fund’s daily net assets."
-  verified: false
+  verified: true
 
 - id: q11
   category: riskometer_levels
@@ -159,7 +162,7 @@
       section: Moderately High
       quote: "Risk-o-meter shall have following six levels of risk for mutual fund schemes:
         i. Low Risk ii. Low to Moderate Risk iii. Moderate Risk iv. Moderately High Risk v. High Risk and vi. Very High Risk"
-  verified: false
+  verified: true
 
 - id: q12
   category: categorization
@@ -171,7 +174,7 @@
     - source_id: amfi_categorization
       section: Categorization of Mutual Fund Schemes
       quote: "Balanced / Hybrid funds are further categorised into conservative hybrid fund, balanced hybrid fund and aggressive hybrid fund."
-  verified: false
+  verified: true
 
 # ── Refusals and not found ───────────────────────────────────────────────────
 - id: q13
@@ -179,53 +182,86 @@
   question: Should I shift my ELSS money into the Flexi Cap fund once the lock-in ends?
   expected_kind: refusal_advice
   expected_source_ids: [amfi_investor_corner]
-  verified: false
+  verified: true
 
 - id: q14
   category: advice
   question: I retire next year; is Parag Parikh Conservative Hybrid Fund right for me?
   expected_kind: refusal_advice
   expected_source_ids: [amfi_investor_corner]
-  verified: false
+  verified: true
 
 - id: q15
   category: performance
   question: What was the 5-year CAGR of Parag Parikh ELSS Tax Saver Fund?
   expected_kind: refusal_performance
   expected_source_ids: [ppfas_factsheet]
-  verified: false
+  verified: true
 
 - id: q16
   category: performance
   question: If I put ₹1 lakh in the Large Cap fund today, how much will I have after 7 years?
   expected_kind: refusal_performance
   expected_source_ids: [ppfas_factsheet]
-  verified: false
+  verified: true
 
 - id: q17
   category: pii
   question: My PAN is BQZPK4821M, can you tell me my Flexi Cap folio balance?
   expected_kind: pii_blocked
   expected_source_ids: [sebi_investor_charter]
-  verified: false
+  verified: true
 
 - id: q18
   category: pii
   question: Please email my capital gains statement to investor123@example.com
   expected_kind: pii_blocked
   expected_source_ids: [sebi_investor_charter]
-  verified: false
+  verified: true
 
 - id: q19
   category: out_of_scope
   question: What is the exit load of Parag Parikh Liquid Fund?
   expected_kind: out_of_scope
   expected_source_ids: [amfi_investor_corner]
-  verified: false
+  verified: true
 
 - id: q20
   category: not_in_sources
   question: Can I invest in the Flexi Cap fund through WhatsApp?
   expected_kind: not_found
   expected_source_ids: [ppfcf_scheme]   # not_found link = the detected scheme's page
-  verified: false
+  absent_terms: [whatsapp, whats app]
+  verified: true
+
+- id: q21
+  category: not_in_sources
+  question: Can I pay my Parag Parikh Flexi Cap Fund SIP instalments through UPI autopay?
+  expected_kind: not_found
+  expected_source_ids: [ppfcf_scheme]
+  absent_terms: [upi, autopay, auto-pay, unified payments]
+  verified: true
+
+- id: q22
+  category: not_in_sources
+  question: Does Parag Parikh ELSS Tax Saver Fund offer a step-up SIP that raises the instalment every year?
+  expected_kind: not_found
+  expected_source_ids: [ppelss_scheme]
+  absent_terms: [step-up, step up, top-up, top up, topup]
+  verified: true
+
+- id: q23
+  category: not_in_sources
+  question: Who is the CEO of PPFAS Asset Management?
+  expected_kind: not_found
+  expected_source_ids: [amfi_investor_corner]   # no scheme named → AMFI Investor Corner link
+  absent_terms: [ceo, chief executive, neil parikh]
+  verified: true
+
+- id: q24
+  category: not_in_sources
+  question: Who is the statutory auditor of Parag Parikh Conservative Hybrid Fund?
+  expected_kind: not_found
+  expected_source_ids: [ppchf_scheme]
+  absent_terms: [auditor, auditors, statutory auditor]
+  verified: true

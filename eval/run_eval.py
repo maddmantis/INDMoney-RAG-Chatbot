@@ -17,8 +17,12 @@ questions; the LLM client backs off on 429. Stops early if a Groq per-day limit 
 Unverified items (verified: false) are skipped and listed unless --no-only-verified.
 
 Retrieval-only sweep (`--sweep-threshold 0.25:0.50:0.05`): no LLM calls, no delay. For each τ,
-runs the retriever with SIM_THRESHOLD = τ on the answer and not_found items and reports the
-retrieval hit rate (as above) and the correct not_found rate (not_found items whose top score < τ).
+runs the retriever with SIM_THRESHOLD = τ and reports:
+- the golden-set retrieval hit rate (answer items, as above),
+- the found rate on the `factual` questions of eval/intent_practice.yaml + eval/intent_holdout.yaml
+  (retrieval found = top score ≥ τ; these questions have answers in the sources),
+- the correct not_found rate (golden not_found items whose top score < τ), and each not_found
+  item's top score. A not_found item above τ goes to the LLM, which must return found=false.
 The sweep includes unverified items unless --only-verified is passed (it doesn't use key facts).
 
 Results → eval/results/phase10_<config>.json (sweep: phase10_<config>_sweep.json) with the
@@ -134,11 +138,14 @@ def parse_sweep(spec: str) -> list[float]:
     return [round(start + i * step, 4) for i in range(n + 1)]
 
 
-def sweep_row(tau: float, results: list[dict]) -> dict:
-    """results: [{expected_kind, top_score, found, hit}] retrieved at threshold tau."""
+def sweep_row(tau: float, results: list[dict], factual: Sequence[dict] = ()) -> dict:
+    """results: golden items [{expected_kind, top_score, found, hit}] retrieved at threshold tau;
+    factual: intent-set factual questions [{found}] at the same tau."""
     hits = [r["hit"] for r in results if r["expected_kind"] == "answer"]
     nf = [not r["found"] for r in results if r["expected_kind"] == "not_found"]
+    fq = [r["found"] for r in factual]
     return {"threshold": tau, "hit": sum(hits), "n_answer": len(hits), "hit_rate": rate(hits),
+            "factual_found": sum(fq), "n_factual": len(fq), "factual_found_rate": rate(fq),
             "not_found_correct": sum(nf), "n_not_found": len(nf), "not_found_rate": rate(nf)}
 
 
@@ -172,15 +179,36 @@ def _patch_retriever(key: str, value: Any) -> None:
         setattr(retriever, key, value)
 
 
+_QUERY_CACHE: dict[str, tuple[Any, bool]] = {}
+
+
 def _retrieve(question: str) -> tuple[Any, bool]:
-    """(RetrievalResult, general) exactly as the pipeline would retrieve for this question."""
+    """(RetrievalResult, general) exactly as the pipeline would retrieve for this question. The
+    question vector and the classifier's `general` flag are cached (they don't depend on τ)."""
     from app.ingestion.embedder import embed_query
     from app.query.guardrails import classify_intent
     from app.query.retriever import search
 
-    vector = embed_query(question)
-    general = classify_intent(question, vector).general
+    if question not in _QUERY_CACHE:
+        vector = embed_query(question)
+        _QUERY_CACHE[question] = (vector, classify_intent(question, vector).general)
+    vector, general = _QUERY_CACHE[question]
     return search(question, vector, general=general), general
+
+
+def intent_factual_questions() -> list[tuple[str, str]]:
+    """(set name, question) for every `factual` question in the practice and holdout intent sets
+    (PII questions skipped: they never reach retrieval)."""
+    import yaml
+
+    from app.query.guardrails import detect_pii
+
+    out = []
+    for name, path in (("practice", settings.INTENT_PRACTICE_PATH), ("holdout", settings.INTENT_HOLDOUT_PATH)):
+        for entry in yaml.safe_load(path.read_text(encoding="utf-8")) or []:
+            if entry["intent"] == "factual" and not detect_pii(entry["question"]):
+                out.append((name, entry["question"]))
+    return out
 
 
 def _print_table(headers: list[str], rows: list[list[Any]]) -> None:
@@ -201,11 +229,19 @@ def run_sweep(items: list[SampleItem], thresholds: list[float], out_path: Path, 
     from app.query import retriever
 
     pool = [it for it in items if it.expected_kind in ("answer", "not_found")]
+    factual_qs = intent_factual_questions()
     original = retriever.SIM_THRESHOLD
     per_tau: dict[float, list[dict]] = {}
+    factual_per_tau: dict[float, list[dict]] = {}
     try:
         for tau in thresholds:
             retriever.SIM_THRESHOLD = tau
+            factual_rows = []
+            for set_name, q in factual_qs:
+                res, _ = _retrieve(q)
+                factual_rows.append({"set": set_name, "question": q, "found": res.found,
+                                     "top_score": round(res.chunks[0].score, 4) if res.chunks else None})
+            factual_per_tau[tau] = factual_rows
             rows = []
             for it in pool:
                 res, _ = _retrieve(it.question)
@@ -220,9 +256,10 @@ def run_sweep(items: list[SampleItem], thresholds: list[float], out_path: Path, 
             per_tau[tau] = rows
     finally:
         retriever.SIM_THRESHOLD = original
-    table = [sweep_row(tau, rows) for tau, rows in per_tau.items()]
+    table = [sweep_row(tau, rows, factual_per_tau[tau]) for tau, rows in per_tau.items()]
     result = {**meta, "mode": "sweep", "items": [it.id for it in pool], "sweep": table,
-              "per_item": {str(tau): rows for tau, rows in per_tau.items()}}
+              "per_item": {str(tau): rows for tau, rows in per_tau.items()},
+              "intent_factual": {str(tau): rows for tau, rows in factual_per_tau.items()}}
     out_path.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
 
     first = per_tau[thresholds[0]]
@@ -231,11 +268,20 @@ def run_sweep(items: list[SampleItem], thresholds: list[float], out_path: Path, 
                  [[r["id"], r["expected_kind"], r["top_score"], r["in_top_k"], ",".join(dict.fromkeys(r["retrieved"]))]
                   for r in first])
     print()
-    _print_table(["τ", "hit rate (answer items)", "correct not_found rate"],
-                 [[f"{r['threshold']:.2f}", f"{r['hit']}/{r['n_answer']} = {r['hit_rate']:.0%}" if r["n_answer"] else "n/a",
-                   f"{r['not_found_correct']}/{r['n_not_found']} = {r['not_found_rate']:.0%}" if r["n_not_found"] else "n/a"]
+    low = sorted((r for r in factual_per_tau[thresholds[0]] if r["top_score"] is not None), key=lambda r: r["top_score"])
+    print(f"Lowest top scores among the {len(factual_qs)} intent-set factual questions:")
+    _print_table(["top", "set", "question"], [[r["top_score"], r["set"], r["question"]] for r in low[:8]])
+    print()
+
+    def frac(n: int, d: int, r: float | None) -> str:
+        return f"{n}/{d} = {r:.0%}" if d else "n/a"
+
+    _print_table(["τ", "golden hit rate (answer)", "intent factual found", "not_found rejected by retrieval"],
+                 [[f"{r['threshold']:.2f}", frac(r["hit"], r["n_answer"], r["hit_rate"]),
+                   frac(r["factual_found"], r["n_factual"], r["factual_found_rate"]),
+                   frac(r["not_found_correct"], r["n_not_found"], r["not_found_rate"])]
                   for r in table])
-    print(f"\n(current SIM_THRESHOLD = {original}; no threshold chosen) saved {out_path}")
+    print(f"\n(current SIM_THRESHOLD = {original}) saved {out_path}")
     return result
 
 
