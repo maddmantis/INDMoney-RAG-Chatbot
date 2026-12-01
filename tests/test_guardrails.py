@@ -40,6 +40,15 @@ PII_CASES = [
     ("folio 1234567890", "account/folio"),
     ("my account no is 12345678", "account/folio"),
     ("my folio number: 91234", "account/folio"),
+    # a stated ID number counts even in an invalid format
+    ("MY PAN NUMBER IS UI87456", "ID number"),
+    ("my pan is ABC1234", "ID number"),
+    ("PAN: XY12345", "ID number"),
+    ("Aadhaar no. 1234AB", "ID number"),
+    ("my aadhaar number is 1234-56", "ID number"),
+    ("my UAN is 1001X23", "ID number"),
+    ("my folio no is AB12C", "ID number"),
+    ("my account number is XX9876", "ID number"),
 ]
 
 # Legitimate MF text that must not trigger the PII guard.
@@ -58,6 +67,13 @@ NO_PII_CASES = [
     "Can I make a one time investment of 5000 in ELSS?",
     "one time investment of 50000 in Flexi Cap",
     "Is there a one-time charge of 1500 on SIP registration?",
+    "Is PAN mandatory for ELSS?",
+    "How do I update my PAN?",
+    "How do I link my Aadhaar number to my folio?",
+    "Is my PAN needed for an SIP of 1000?",
+    "What is a PAN card and why does KYC need it?",
+    "Can I invest without my Aadhaar?",
+    "my account statement for 2026",
 ]
 
 @pytest.mark.parametrize("text,expected", PII_CASES)
@@ -75,7 +91,7 @@ def test_detect_pii_never_returns_values(text: str, _: str) -> None:
     found = detect_pii(text)
     tokens = {t.strip(",.?:") for t in text.split() if any(c.isdigit() for c in t) or "@" in t}
     for kind in found:
-        assert kind in {"PAN", "Aadhaar", "phone", "email", "OTP", "account/folio"}
+        assert kind in {"PAN", "Aadhaar", "phone", "email", "OTP", "account/folio", "ID number"}
         assert all(tok.lower() not in kind.lower() for tok in tokens if tok)
 
 

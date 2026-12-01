@@ -1,8 +1,25 @@
-# Streamlit theme and client settings (UI polish). Secrets live in secrets.toml (git-ignored).
+# Streamlit theme and client settings. Secrets live in secrets.toml (git-ignored).
+# Component styling beyond the theme is in the CSS block at the top of app/ui.py.
 [theme]
-primaryColor = "#1F6FEB"   # the single accent colour (buttons, links, focus)
-baseFontSize = 16          # readable body text
-linkColor = "#1F6FEB"
+base = "light"
+primaryColor = "#0E3B2A"              # forest: focus rings, active widgets
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F2F3F1"  # grey
+textColor = "#0F1712"                 # ink
+linkColor = "#0E3B2A"
+borderColor = "#E3E6E4"
+font = "Manrope:https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap, ui-sans-serif, system-ui, sans-serif"
+headingFont = "Space Grotesk:https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400&display=swap, ui-sans-serif, system-ui, sans-serif"
+headingFontWeights = 300
+baseFontSize = 16
+baseRadius = "24px"                   # cards
+buttonRadius = "full"                 # pills
+showWidgetBorder = true
+paddingTop = "2.5rem"                # hero near the top; the chat adds its own 88px
+
+[theme.sidebar]
+backgroundColor = "#F2F3F1"
+secondaryBackgroundColor = "#FFFFFF"
 
 [client]
-toolbarMode = "minimal"    # hides Deploy and the main menu
+toolbarMode = "minimal"               # hides Deploy and the main menu

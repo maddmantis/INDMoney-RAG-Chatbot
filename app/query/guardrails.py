@@ -25,6 +25,7 @@ from app.query.intent_classifier import IntentIndex
 # ── A: PII guard ─────────────────────────────────────────────────────────────
 
 _I = re.IGNORECASE
+_ID_DOCS = r"pan|aadhaar|aadhar|account|acct|a/c|folio|uan"
 PII_PATTERNS: dict[str, re.Pattern[str]] = {
     "PAN": re.compile(r"\b[A-Z]{5}[0-9]{4}[A-Z]\b", _I),
     "Aadhaar": re.compile(r"(?<![\d,.])[2-9][0-9]{3}[ -]?[0-9]{4}[ -]?[0-9]{4}(?![\d,.%])"),
@@ -39,6 +40,15 @@ PII_PATTERNS: dict[str, re.Pattern[str]] = {
     "account/folio": re.compile(
         r"(?<![\d,.])\d{9,18}(?![\d,.%])"
         r"|\b(?:folio|a/c|acct|account)(?:\s*(?:no|number|num|#))?\.?\s*(?:is|:|-|#)?\s*[A-Z]{0,4}\d{4,}",
+        _I,
+    ),
+    # A stated ID number, even in an invalid format: "MY PAN NUMBER IS UI87456", "PAN: X1234",
+    # "Aadhaar no. 1234AB". The value must look like an ID (4+ letters/digits, at least one
+    # digit), so "Is PAN mandatory for ELSS?" and "How do I update my PAN?" stay allowed.
+    "ID number": re.compile(
+        r"(?:\bmy\s+(?:" + _ID_DOCS + r")(?:\s+card)?(?:\s+(?:no\b\.?|number|num|#))?\s*(?:is\b|:|=|-|#)?"
+        r"|\b(?:" + _ID_DOCS + r")(?:\s+card)?\s*(?:(?:no\b\.?|number|num|#)\s*(?:is\b|:|=|-)?|[:=#])"
+        r")\s*(?=[A-Z0-9-]*\d)[A-Z0-9][A-Z0-9-]{3,}\b",
         _I,
     ),
 }
