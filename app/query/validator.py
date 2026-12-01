@@ -9,7 +9,8 @@
 |               source's chunks / title / the question (ungrounded); a Direct/Regular figure is
 |               attached to the wrong plan; a factsheet NAV / TER / AUM answer has no month + year
 |               (`reason="date_missing"`, a soft check: the pipeline keeps the answer if the retry
-|               still lacks it) |
+|               still lacks it); the answer is a fragment (< MIN_ANSWER_WORDS words) or a
+|               copied "<Label>: <value>" (`reason="fragment"`) |
 | advice      | advice / recommendation phrasing |
 | performance | return / growth claims |
 | ok          | otherwise; the answer is truncated to MAX_SENTENCES sentences |
@@ -28,7 +29,7 @@ from typing import Literal, Sequence
 from pydantic import BaseModel
 
 from app.models import GenerationResult, RetrievedChunk
-from config.settings import FACTSHEET_SOURCE_ID, MAX_SENTENCES
+from config.settings import FACTSHEET_SOURCE_ID, MAX_SENTENCES, MIN_ANSWER_WORDS
 
 Status = Literal["ok", "retry", "not_found", "advice", "performance"]
 
@@ -163,6 +164,34 @@ def needs_date(answer: str, question: str, source_id: str) -> bool:
     )
 
 
+# ── Fragments / copied labels ────────────────────────────────────────────────
+
+_LABEL_PART_RE = re.compile(r"^\s*([A-Za-z][^:]{0,40}?)\s*:\s*(\S.*?)\s*$", re.DOTALL)
+_LABEL_VERB_RE = re.compile(
+    r"\b(?:is|are|was|were|be|has|have|had|applies|apply|charged|can|will|would|must|should|means)\b",
+    re.IGNORECASE,
+)
+
+
+def is_label_answer(answer: str) -> bool:
+    """'<Label>: <value>' (or several joined by ';'), e.g. 'Exit Load: Nil' or
+    'Regular Plan: 1.05%; Direct Plan: 0.53%'. A label containing a verb ('The exit load is as
+    follows: …') is a sentence, not a copied label."""
+    parts = [p for p in answer.strip().rstrip(".").split(";") if p.strip()]
+    if not parts:
+        return False
+    for part in parts:
+        m = _LABEL_PART_RE.match(part)
+        if not m or _LABEL_VERB_RE.search(m.group(1)):
+            return False
+    return True
+
+
+def is_fragment(answer: str) -> bool:
+    """Fewer than MIN_ANSWER_WORDS words, or a copied '<Label>: <value>'."""
+    return len(answer.split()) < MIN_ANSWER_WORDS or is_label_answer(answer)
+
+
 # ── Check ────────────────────────────────────────────────────────────────────
 
 
@@ -182,6 +211,8 @@ def check(result: GenerationResult, chunks: Sequence[RetrievedChunk], question: 
         return ValidationOutcome(status="retry", answer=answer, reason="ungrounded_number")
     if plan_mismatches(answer, [c.text for c in cited]):
         return ValidationOutcome(status="retry", answer=answer, reason="plan_mismatch")
+    if is_fragment(answer):
+        return ValidationOutcome(status="retry", answer=answer, reason="fragment")
     answer = truncate_sentences(answer)
     if needs_date(answer, question, result.source_id):
         return ValidationOutcome(status="retry", answer=answer, reason="date_missing")

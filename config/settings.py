@@ -160,6 +160,7 @@ LLM_CONTEXT_MAX_TOKENS: int = _env_int("LLM_CONTEXT_MAX_TOKENS", 3000)  # genera
 
 # ── Answers + evaluation ─────────────────────────────────────────────────────
 MAX_SENTENCES: int = _env_int("MAX_SENTENCES", 3)
+MIN_ANSWER_WORDS: int = _env_int("MIN_ANSWER_WORDS", 5)  # shorter answers are fragments → retry
 MAX_QUESTION_CHARS: int = _env_int("MAX_QUESTION_CHARS", 500)  # longer input → invalid_input
 COMPARISON_PER_SCHEME: int = _env_int("COMPARISON_PER_SCHEME", 2)  # chunks per in-scope scheme (comparisons)
 EVAL_DELAY_SECONDS: float = _env_float("EVAL_DELAY_SECONDS", 2.0)

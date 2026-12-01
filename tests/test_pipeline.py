@@ -316,3 +316,29 @@ def test_switches_reject_unknown_values(monkeypatch: pytest.MonkeyPatch) -> None
 def test_default_deps_are_shared() -> None:
     assert pipeline.default_deps() is pipeline.default_deps()
     assert np.allclose(VEC, [1, 0, 0])
+
+
+# ── full sentences only ──────────────────────────────────────────────────────
+
+LABEL = {"found": True, "answer": "Exit Load: 2.00%", "source_id": "ppfcf_kim", "refuse": None}
+
+
+def test_copied_label_triggers_one_retry() -> None:
+    llm = FakeLLMClient([LABEL, GOOD])
+    resp, trace = answer_with_trace("What is the exit load of Flexi Cap?", make_deps(llm))
+    assert resp.kind == "answer" and resp.text == GOOD["answer"] and len(llm.calls) == 2
+    assert "complete sentences" in llm.calls[1][0] and trace.validations == ["fragment", "ok"]
+
+
+def test_two_fragments_give_not_found() -> None:
+    llm = FakeLLMClient([LABEL, {**LABEL, "answer": "2.00%."}])
+    resp = answer("What is the exit load of Flexi Cap?", make_deps(llm))
+    assert resp.kind == "not_found" and len(llm.calls) == 2
+
+
+def test_prompt_rules_for_fees_sentences_and_base_expense_ratio() -> None:
+    llm = FakeLLMClient(GOOD)
+    answer("What is the exit load of Flexi Cap?", make_deps(llm))
+    system = llm.calls[0][0]
+    assert "Write complete sentences" in system and "EVERY condition" in system
+    assert "Base Expense Ratio" in system and "i.e." in system

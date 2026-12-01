@@ -398,6 +398,7 @@ Deterministic checks on the LLM output:
 | no advice words (`we recommend`, `you should invest`, `better fund`, …) | replace with the advice refusal |
 | no return/percentage-growth claims unless they are expense-ratio or exit-load figures from the context | replace with the performance template |
 | figures in the answer appear in the cited chunk (string match on numbers) | retry once, then `not_found` |
+| full sentences: not under `MIN_ANSWER_WORDS` (5) words and not a copied `<Label>: <value>` (e.g. "Exit Load: Nil") | retry once, then `not_found` |
 
 ### 6.7 F: Formatter (`formatter.py`)
 ```python
@@ -426,6 +427,7 @@ Each item below is a deliberate extension of §6.1–6.7; the matching design de
 | 3 | **Generator self-check** (D14) | `generator.py`, `pipeline.py` | When `GENERATOR_SELF_CHECK` is on, the JSON gains `"refuse": "advice" \| "performance" \| null`. If the question, or any part of it, asks for advice, suitability, or past/future returns, the model sets `refuse` instead of answering and the pipeline returns that refusal template. A second net behind the intent router for mixed and reworded questions. |
 | 4a | **Other PPFAS schemes** (D15) | `guardrails.py` rule `other_ppfas_scheme` | Parag Parikh Liquid / Arbitrage / Dynamic Asset Allocation Fund (by name, short code, or "the liquid fund" style reference) → `out_of_scope` with the scheme-scope text ("I cover only these 4 PPFAS schemes …") and the AMFI Investor Corner link. Checked before retrieval, so another scheme's figures are never used. Concept questions ("What is a liquid fund?") don't match. |
 | 4b | **Plan ambiguity** | generator prompt | If the question names no plan and the context lists Regular and Direct figures, the answer states both. |
+| 4b′ | **Fees, sentences, labels** (Batch D review) | generator prompt + validator | Fees/loads include every condition (free-units limit, all slabs) and apply a named holding period in plain words, with no added paraphrases; answers are complete sentences (validator `fragment` retry); factsheet expense ratios are called the "base expense ratio". |
 | 4c | **Conflicting sources** | generator prompt | Figures (expense ratio, NAV, AUM, minimums): prefer `ppfas_factsheet`. Rules (lock-in, exit load conditions, processes): prefer the KIM / FAQ. |
 | 4d | **Comparison questions** (D16) | `retriever.py` | A question that names no single scheme but asks across schemes ("lowest expense ratio", "which funds have no exit load", "compare", two or more schemes named) retrieves the best `COMPARISON_PER_SCHEME` chunk(s) **per in-scope scheme** (same vector, same boosts), so all four schemes are in context. The answer still cites one `source_id`. |
 | 4e | **Small talk** (D17) | `guardrails.is_small_talk`, `templates.py` | Greetings, thanks, "who are you" → `small_talk`: a short friendly line restating what the bot covers, with the AMFI Investor Corner link. No embedding, retrieval or LLM call. |
@@ -493,6 +495,7 @@ Each item below is a deliberate extension of §6.1–6.7; the matching design de
 | `EVAL_DELAY_SECONDS` | 2.0 | pause between eval questions (Groq rate limits) |
 | `MAX_SENTENCES` | 3 | |
 | `MAX_QUESTION_CHARS` | 500 | longer input → `invalid_input` |
+| `MIN_ANSWER_WORDS` | 5 | shorter answers are fragments → validator retry |
 | `COMPARISON_PER_SCHEME` | 2 | chunks per in-scope scheme for comparison questions |
 | `GENERATOR_SELF_CHECK` | `False` | generator `refuse` field on/off. Off by default: in the behaviour eval both settings had 0 wrongly answered; self-check only turned 3 non-factual `not_found`s into the matching refusal while 2 factual questions came back `found=false` (65/75 vs 67/75 overall) |
 | `INTENT_BACKEND` | `embedding` | intent classifier behind `classify_intent` |

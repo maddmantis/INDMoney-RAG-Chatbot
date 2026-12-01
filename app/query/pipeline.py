@@ -42,6 +42,11 @@ DATE_RETRY_INSTRUCTION = (
     "Your previous answer omitted the \"as on\" date. Answer again strictly from the context and "
     "state the month and year (from the date in the block or its title)."
 )
+FRAGMENT_RETRY_INSTRUCTION = (
+    "Your previous answer was a fragment or a copied label. Answer again strictly from the context, "
+    "in complete sentences."
+)
+RETRY_INSTRUCTIONS = {"date_missing": DATE_RETRY_INSTRUCTION, "fragment": FRAGMENT_RETRY_INSTRUCTION}
 INTENT_TEMPLATES = {"advice": "refusal_advice", "performance": "refusal_performance", "out_of_scope": "out_of_scope"}
 RULE_TEMPLATES = {"other_ppfas_scheme": "out_of_scope_scheme"}
 REFUSE_TEMPLATES = {"advice": "refusal_advice", "performance": "refusal_performance"}
@@ -149,7 +154,7 @@ def _validate_with_retry(
     trace.validations.append(outcome.reason or outcome.status)
     if outcome.status != "retry":
         return outcome, first
-    instruction = DATE_RETRY_INSTRUCTION if outcome.reason == "date_missing" else RETRY_INSTRUCTION
+    instruction = RETRY_INSTRUCTIONS.get(outcome.reason or "", RETRY_INSTRUCTION)
     second = generate(question, retrieval.chunks, llm, self_check=self_check, extra_instruction=instruction)
     trace.generations.append(second)
     if second.refuse:

@@ -205,3 +205,39 @@ def test_factsheet_figure_without_date_is_retry() -> None:
 
 def test_non_factsheet_answer_needs_no_date() -> None:
     assert check(_res("The exit load is 2.00%."), CHUNKS, "What is the exit load?").status == "ok"
+
+
+# ── fragments / copied labels (full sentences only) ─────────────────────────
+
+FACT_CHUNKS = [
+    _chunk("pplcf_scheme", "[Parag Parikh Large Cap Fund | Scheme page | Load Structure]\nExit Load: Nil\nEntry Load: Not Applicable"),
+    TER,
+]
+
+
+@pytest.mark.parametrize(
+    "answer,source_id",
+    [
+        ("Exit Load: Nil", "pplcf_scheme"),
+        ("Exit Load: Nil.", "pplcf_scheme"),
+        ("Nil.", "pplcf_scheme"),
+        ("Not applicable", "pplcf_scheme"),
+        ("Regular Plan: 1.05%; Direct Plan: 0.53% (as on the last business day of October 2026).", "ppfas_factsheet"),
+    ],
+)
+def test_fragment_or_label_is_retry(answer: str, source_id: str) -> None:
+    out = check(_res(answer, source_id=source_id), FACT_CHUNKS, "What is the exit load?")
+    assert (out.status, out.reason) == ("retry", "fragment")
+
+
+@pytest.mark.parametrize(
+    "answer,source_id",
+    [
+        ("The Large Cap fund has no exit load (nil).", "pplcf_scheme"),
+        ("The exit load is as follows: nil for all redemptions.", "pplcf_scheme"),
+        ("As on the last business day of October 2026, the base expense ratio is 0.53% for the Direct Plan "
+         "and 1.05% for the Regular Plan.", "ppfas_factsheet"),
+    ],
+)
+def test_full_sentences_pass(answer: str, source_id: str) -> None:
+    assert check(_res(answer, source_id=source_id), FACT_CHUNKS, "What is the exit load?").status == "ok"
