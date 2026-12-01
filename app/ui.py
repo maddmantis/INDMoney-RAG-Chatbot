@@ -48,22 +48,33 @@ CSS = """
   --body: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
-/* sidebar */
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; color: var(--ink); }
-.brand-dot { width: 22px; height: 22px; border-radius: 50%; background: var(--mint); flex: none; }
-.brand { margin-bottom: 18px; }
+/* sidebar: content starts 32px from the top (the header with the collapse button floats over it);
+   every block is 16px apart (Streamlit's block gap; its -16px markdown margin is cancelled) */
+[data-testid="stSidebarHeader"] { position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+  margin: 0; pointer-events: none; }
+[data-testid="stSidebarHeader"] * { pointer-events: auto; }
+[data-testid="stSidebarUserContent"] { padding-top: 32px; }
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: 16px; }
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] { margin-bottom: 0; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; color: var(--ink);
+         margin-bottom: 12px; }  /* 16px block gap + 12px: the brand stands apart from the first section */
+.brand-dot { width: 26px; height: 26px; border-radius: 50%; background: var(--mint); flex: none;
+             display: flex; align-items: center; justify-content: center; }
 .label { font-size: 11.5px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase;
-         color: var(--muted); margin: 4px 0 0; }
+         color: var(--muted); margin: 0; }
+.st-key-try { gap: 16px; }
+.st-key-try [data-testid="stMarkdownContainer"] { margin-bottom: 0; }
 .label.try { margin-top: 14px; }
 .stats { background: var(--pale-mint); border-radius: 24px; padding: 18px 20px;
          display: grid; grid-auto-rows: 1fr; gap: 10px; }
 .stats div { display: grid; grid-template-columns: 38px 1fr; align-items: center; color: var(--ink); font-size: 14px; }
 .stats b { font-family: var(--head); font-weight: 300; font-size: 22px; letter-spacing: -.02em; }
-.schemes { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 4px 0 6px; }
+.schemes { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 0; }
 .st-key-clear_chat button { background: #fff; border: 1px solid var(--border); color: var(--ink); }
 .st-key-clear_chat button:hover { border-color: var(--forest); color: var(--forest); }
-.st-key-sources details { border: none; background: transparent; }
-.st-key-sources summary { padding-left: 14px; }
+.st-key-sources details { border: 1px solid var(--border); border-radius: 20px; background: #fff; }
+.st-key-sources details:hover { border-color: var(--forest); }
+.st-key-sources summary { min-height: 38px; padding: 0 16px; display: flex; align-items: center; }
 
 /* hero (empty chat) */
 .hero { position: relative; background: var(--ink); color: #fff; border-radius: 28px;
@@ -79,13 +90,17 @@ CSS = """
 
 /* example tiles */
 [class*="st-key-example_"] button { background: var(--grey); border: none; border-radius: 24px;
-  min-height: 132px; width: 100%; padding: 16px 18px; color: var(--ink);
-  display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; }
+  min-height: 132px; height: 100%; width: 100%; padding: 16px 18px; color: var(--ink);
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px; }
 [class*="st-key-example_"] button:hover { background: var(--pale-mint); color: var(--ink); }
 [class*="st-key-example_"] button p { text-align: left; font-size: 15px; line-height: 1.4; }
 [class*="st-key-example_"] button * { white-space: normal !important; overflow: visible !important;
   text-overflow: clip !important; text-align: left !important; justify-content: flex-start !important; }
-[class*="st-key-example_"] button > div { width: 100%; justify-content: flex-start; margin-top: auto; }
+[class*="st-key-example_"] button > div { width: 100%; justify-content: flex-start; margin: 0; }
+/* equal tile heights: each tile fills its column, the columns stretch to the tallest */
+.st-key-try [data-testid="stHorizontalBlock"] { align-items: stretch; }
+.st-key-try [data-testid="stColumn"] > div, .st-key-try [class*="st-key-example_"],
+.st-key-try [class*="st-key-example_"] > div { height: 100%; }
 [class*="st-key-example_"] button::before { font-size: 12px; color: var(--muted); font-weight: 500; }
 .st-key-example_0 button::before { content: "01"; }
 .st-key-example_1 button::before { content: "02"; }
@@ -143,7 +158,7 @@ a.src:hover { color: var(--forest) !important; }
   .hero-sub { padding-right: 0; padding-bottom: 64px; }
   .hero-dot { right: 24px; bottom: 24px; width: 48px; height: 48px; }
   .st-key-chat { padding-top: 24px; }
-  [class*="st-key-example_"] button { min-height: 0; gap: 10px; }
+  [class*="st-key-example_"] button { min-height: 0; }
 }
 </style>
 """
@@ -152,6 +167,9 @@ ARROW_DOWN = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
               'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>')
 ARROW_OUT = ('<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" '
              'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>')
+BOOK = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F1712" stroke-width="2.2" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4.5 4 8.5 4 12 6.5'
+        'c3.5-2.5 7.5-2.5 10-1v14c-2.5-1.5-6.5-1.5-10 1-3.5-2.5-7.5-2.5-10-1z"/><path d="M12 6.5v13"/></svg>')
 LOCK = ('<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" '
         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" '
         'rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>')
@@ -327,7 +345,7 @@ if "pending" not in st.session_state:
     st.session_state.pending = None  # an example question clicked on the previous run
 
 with st.sidebar:
-    _html('<div class="brand"><span class="brand-dot"></span>INDMoney MF Bot</div>')
+    _html(f'<div class="brand"><span class="brand-dot">{BOOK}</span>INDMoney MF Bot</div>')
     _html('<div class="label">What I can answer</div>')
     _html(
         '<div class="stats"><div><b>4</b><span>PPFAS schemes</span></div>'
@@ -363,9 +381,10 @@ if not in_chat:
         '<div class="hero-title">INDMoney<br>MF Bot</div>'
         f'<div class="hero-sub">{HERO_SUB}</div><span class="hero-dot">{ARROW_DOWN}</span></div>'
     )
-    _html('<div class="label try">Try asking</div>')
-    for i, (col, example) in enumerate(zip(st.columns(len(EXAMPLE_QUESTIONS)), EXAMPLE_QUESTIONS)):
-        col.button(example, key=f"example_{i}", on_click=_ask, args=(example,), use_container_width=True)
+    with st.container(key="try"):  # label 16px above the tiles
+        _html('<div class="label try">Try asking</div>')
+        for i, (col, example) in enumerate(zip(st.columns(len(EXAMPLE_QUESTIONS)), EXAMPLE_QUESTIONS)):
+            col.button(example, key=f"example_{i}", on_click=_ask, args=(example,), use_container_width=True)
 else:
     with st.container(key="chat"):
         for i, message in enumerate(st.session_state.messages):

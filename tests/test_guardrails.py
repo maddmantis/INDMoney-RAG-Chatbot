@@ -49,6 +49,24 @@ PII_CASES = [
     ("my UAN is 1001X23", "ID number"),
     ("my folio no is AB12C", "ID number"),
     ("my account number is XX9876", "ID number"),
+    # "my/mine <ID word> [number] is|:|= <any token with a digit>", any length, any spelling
+    ("my aadhar is 89-", "stated ID"),
+    ("my PAN umber is 786", "stated ID"),
+    ("my pan is 7", "stated ID"),
+    ("my aadhaar is 12", "stated ID"),
+    ("my adhaar no. is 4", "stated ID"),
+    ("my adhar = 55", "stated ID"),
+    ("my aadhar card number is 9", "stated ID"),
+    ("my account: 12", "stated ID"),
+    ("my a/c no is 3", "stated ID"),
+    ("my acct # is 77", "stated ID"),
+    ("my folio num: F1", "stated ID"),
+    ("my UAN is 1", "stated ID"),
+    ("my DEMAT id is IN30", "stated ID"),
+    ("my demat account no: 5", "stated ID"),
+    ("my DP id = 12", "stated ID"),
+    ("my card number is 4111", "stated ID"),
+    ("Mine pan no. = x9", "stated ID"),
 ]
 
 # Legitimate MF text that must not trigger the PII guard.
@@ -74,6 +92,10 @@ NO_PII_CASES = [
     "What is a PAN card and why does KYC need it?",
     "Can I invest without my Aadhaar?",
     "my account statement for 2026",
+    "How do I update my Aadhaar?",
+    "Do I need my PAN for KYC?",
+    "Is my Aadhaar card mandatory for ELSS?",
+    "What is my demat account used for?",
 ]
 
 @pytest.mark.parametrize("text,expected", PII_CASES)
@@ -91,7 +113,7 @@ def test_detect_pii_never_returns_values(text: str, _: str) -> None:
     found = detect_pii(text)
     tokens = {t.strip(",.?:") for t in text.split() if any(c.isdigit() for c in t) or "@" in t}
     for kind in found:
-        assert kind in {"PAN", "Aadhaar", "phone", "email", "OTP", "account/folio", "ID number"}
+        assert kind in {"PAN", "Aadhaar", "phone", "email", "OTP", "account/folio", "ID number", "stated ID"}
         assert all(tok.lower() not in kind.lower() for tok in tokens if tok)
 
 

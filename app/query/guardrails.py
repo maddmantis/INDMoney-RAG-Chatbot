@@ -26,6 +26,11 @@ from app.query.intent_classifier import IntentIndex
 
 _I = re.IGNORECASE
 _ID_DOCS = r"pan|aadhaar|aadhar|account|acct|a/c|folio|uan"
+# ID words for the "my <ID> is <value>" rule, in common spellings.
+_MY_ID_WORDS = (
+    r"pan|aadhaar|aadhar|adhaar|adhar|aadhhar|account|a/c|acct|folio|uan"
+    r"|demat|dp\s*id|dp|card"
+)
 PII_PATTERNS: dict[str, re.Pattern[str]] = {
     "PAN": re.compile(r"\b[A-Z]{5}[0-9]{4}[A-Z]\b", _I),
     "Aadhaar": re.compile(r"(?<![\d,.])[2-9][0-9]{3}[ -]?[0-9]{4}[ -]?[0-9]{4}(?![\d,.%])"),
@@ -49,6 +54,14 @@ PII_PATTERNS: dict[str, re.Pattern[str]] = {
         r"(?:\bmy\s+(?:" + _ID_DOCS + r")(?:\s+card)?(?:\s+(?:no\b\.?|number|num|#))?\s*(?:is\b|:|=|-|#)?"
         r"|\b(?:" + _ID_DOCS + r")(?:\s+card)?\s*(?:(?:no\b\.?|number|num|#)\s*(?:is\b|:|=|-)?|[:=#])"
         r")\s*(?=[A-Z0-9-]*\d)[A-Z0-9][A-Z0-9-]{3,}\b",
+        _I,
+    ),
+    # Any value stated for "my/mine <ID word>", however short or malformed: "my aadhar is 89-",
+    # "my PAN umber is 786", "my demat id: 12". Needs is / : / = and then a token with a digit,
+    # so "How do I update my Aadhaar?" and "Do I need my PAN for KYC?" stay allowed.
+    "stated ID": re.compile(
+        r"\b(?:my|mine)\s+(?:" + _MY_ID_WORDS + r")(?:\s+(?:card|account|a/c|acct|id|no))?"
+        r"(?:\s*(?:number|umber|num|no\b\.?|#))?\s*(?:is\b|:|=)\s*[^\s\d]*\d",
         _I,
     ),
 }
