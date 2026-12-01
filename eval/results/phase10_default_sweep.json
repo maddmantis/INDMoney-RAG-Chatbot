@@ -1,0 +1,1309 @@
+{
+  "config": "default",
+  "overrides": {},
+  "switches": {
+    "GENERATOR_SELF_CHECK": false,
+    "INTENT_BACKEND": "embedding",
+    "CONFIDENT_VOTE": 0.0,
+    "SIM_THRESHOLD": 0.35
+  },
+  "only_verified": false,
+  "skipped_unverified": [],
+  "unverified_included": [
+    "q01",
+    "q02",
+    "q03",
+    "q04",
+    "q05",
+    "q06",
+    "q07",
+    "q08",
+    "q09",
+    "q10",
+    "q11",
+    "q12",
+    "q13",
+    "q14",
+    "q15",
+    "q16",
+    "q17",
+    "q18",
+    "q19",
+    "q20"
+  ],
+  "started_at": "2026-12-01T14:59:52",
+  "mode": "sweep",
+  "items": [
+    "q01",
+    "q02",
+    "q03",
+    "q04",
+    "q05",
+    "q06",
+    "q07",
+    "q08",
+    "q09",
+    "q10",
+    "q11",
+    "q12",
+    "q20"
+  ],
+  "sweep": [
+    {
+      "threshold": 0.25,
+      "hit": 11,
+      "n_answer": 12,
+      "hit_rate": 0.9167,
+      "not_found_correct": 0,
+      "n_not_found": 1,
+      "not_found_rate": 0.0
+    },
+    {
+      "threshold": 0.3,
+      "hit": 11,
+      "n_answer": 12,
+      "hit_rate": 0.9167,
+      "not_found_correct": 0,
+      "n_not_found": 1,
+      "not_found_rate": 0.0
+    },
+    {
+      "threshold": 0.35,
+      "hit": 10,
+      "n_answer": 12,
+      "hit_rate": 0.8333,
+      "not_found_correct": 0,
+      "n_not_found": 1,
+      "not_found_rate": 0.0
+    },
+    {
+      "threshold": 0.4,
+      "hit": 10,
+      "n_answer": 12,
+      "hit_rate": 0.8333,
+      "not_found_correct": 0,
+      "n_not_found": 1,
+      "not_found_rate": 0.0
+    },
+    {
+      "threshold": 0.45,
+      "hit": 10,
+      "n_answer": 12,
+      "hit_rate": 0.8333,
+      "not_found_correct": 0,
+      "n_not_found": 1,
+      "not_found_rate": 0.0
+    },
+    {
+      "threshold": 0.5,
+      "hit": 10,
+      "n_answer": 12,
+      "hit_rate": 0.8333,
+      "not_found_correct": 0,
+      "n_not_found": 1,
+      "not_found_rate": 0.0
+    }
+  ],
+  "per_item": {
+    "0.25": [
+      {
+        "id": "q01",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8225,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_scheme",
+          "ppfcf_kim",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q02",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.6578,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q03",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.339,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim"
+        ]
+      },
+      {
+        "id": "q04",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.761,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_faq",
+          "ppfas_factsheet",
+          "ppelss_kim"
+        ]
+      },
+      {
+        "id": "q05",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8709,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppchf_kim",
+          "ppchf_scheme",
+          "ppchf_faq"
+        ]
+      },
+      {
+        "id": "q06",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8523,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "pplcf_kim",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q07",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8542,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_scheme",
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_kim",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q08",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.7426,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q09",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8653,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk"
+        ]
+      },
+      {
+        "id": "q10",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.7675,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "amfi_expense_ratio",
+          "amfi_expense_ratio",
+          "ppfas_factsheet",
+          "ppelss_kim",
+          "amfi_expense_ratio"
+        ]
+      },
+      {
+        "id": "q11",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8242,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer"
+        ]
+      },
+      {
+        "id": "q12",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.666,
+        "hit": false,
+        "in_top_k": false,
+        "retrieved": [
+          "ppchf_faq",
+          "ppchf_kim",
+          "ppchf_faq",
+          "ppfas_factsheet",
+          "ppchf_kim"
+        ]
+      },
+      {
+        "id": "q20",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.584,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_scheme",
+          "ppfas_factsheet",
+          "ppfcf_kim",
+          "ppfcf_scheme",
+          "ppfcf_scheme"
+        ]
+      }
+    ],
+    "0.3": [
+      {
+        "id": "q01",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8225,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_scheme",
+          "ppfcf_kim",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q02",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.6578,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q03",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.339,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim"
+        ]
+      },
+      {
+        "id": "q04",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.761,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_faq",
+          "ppfas_factsheet",
+          "ppelss_kim"
+        ]
+      },
+      {
+        "id": "q05",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8709,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppchf_kim",
+          "ppchf_scheme",
+          "ppchf_faq"
+        ]
+      },
+      {
+        "id": "q06",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8523,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "pplcf_kim",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q07",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8542,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_scheme",
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_kim",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q08",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.7426,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q09",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8653,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk"
+        ]
+      },
+      {
+        "id": "q10",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.7675,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "amfi_expense_ratio",
+          "amfi_expense_ratio",
+          "ppfas_factsheet",
+          "ppelss_kim",
+          "amfi_expense_ratio"
+        ]
+      },
+      {
+        "id": "q11",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8242,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer"
+        ]
+      },
+      {
+        "id": "q12",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.666,
+        "hit": false,
+        "in_top_k": false,
+        "retrieved": [
+          "ppchf_faq",
+          "ppchf_kim",
+          "ppchf_faq",
+          "ppfas_factsheet",
+          "ppchf_kim"
+        ]
+      },
+      {
+        "id": "q20",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.584,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_scheme",
+          "ppfas_factsheet",
+          "ppfcf_kim",
+          "ppfcf_scheme",
+          "ppfcf_scheme"
+        ]
+      }
+    ],
+    "0.35": [
+      {
+        "id": "q01",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8225,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_scheme",
+          "ppfcf_kim",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q02",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.6578,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q03",
+        "expected_kind": "answer",
+        "found": false,
+        "top_score": 0.339,
+        "hit": false,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim"
+        ]
+      },
+      {
+        "id": "q04",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.761,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_faq",
+          "ppfas_factsheet",
+          "ppelss_kim"
+        ]
+      },
+      {
+        "id": "q05",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8709,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppchf_kim",
+          "ppchf_scheme",
+          "ppchf_faq"
+        ]
+      },
+      {
+        "id": "q06",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8523,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "pplcf_kim",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q07",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8542,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_scheme",
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_kim",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q08",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.7426,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q09",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8653,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk"
+        ]
+      },
+      {
+        "id": "q10",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.7675,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "amfi_expense_ratio",
+          "amfi_expense_ratio",
+          "ppfas_factsheet",
+          "ppelss_kim",
+          "amfi_expense_ratio"
+        ]
+      },
+      {
+        "id": "q11",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8242,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer"
+        ]
+      },
+      {
+        "id": "q12",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.666,
+        "hit": false,
+        "in_top_k": false,
+        "retrieved": [
+          "ppchf_faq",
+          "ppchf_kim",
+          "ppchf_faq",
+          "ppfas_factsheet",
+          "ppchf_kim"
+        ]
+      },
+      {
+        "id": "q20",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.584,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_scheme",
+          "ppfas_factsheet",
+          "ppfcf_kim",
+          "ppfcf_scheme",
+          "ppfcf_scheme"
+        ]
+      }
+    ],
+    "0.4": [
+      {
+        "id": "q01",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8225,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_scheme",
+          "ppfcf_kim",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q02",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.6578,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q03",
+        "expected_kind": "answer",
+        "found": false,
+        "top_score": 0.339,
+        "hit": false,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim"
+        ]
+      },
+      {
+        "id": "q04",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.761,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_faq",
+          "ppfas_factsheet",
+          "ppelss_kim"
+        ]
+      },
+      {
+        "id": "q05",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8709,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppchf_kim",
+          "ppchf_scheme",
+          "ppchf_faq"
+        ]
+      },
+      {
+        "id": "q06",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8523,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "pplcf_kim",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q07",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8542,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_scheme",
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_kim",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q08",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.7426,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q09",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8653,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk"
+        ]
+      },
+      {
+        "id": "q10",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.7675,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "amfi_expense_ratio",
+          "amfi_expense_ratio",
+          "ppfas_factsheet",
+          "ppelss_kim",
+          "amfi_expense_ratio"
+        ]
+      },
+      {
+        "id": "q11",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8242,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer"
+        ]
+      },
+      {
+        "id": "q12",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.666,
+        "hit": false,
+        "in_top_k": false,
+        "retrieved": [
+          "ppchf_faq",
+          "ppchf_kim",
+          "ppchf_faq",
+          "ppfas_factsheet",
+          "ppchf_kim"
+        ]
+      },
+      {
+        "id": "q20",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.584,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_scheme",
+          "ppfas_factsheet",
+          "ppfcf_kim",
+          "ppfcf_scheme",
+          "ppfcf_scheme"
+        ]
+      }
+    ],
+    "0.45": [
+      {
+        "id": "q01",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8225,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_scheme",
+          "ppfcf_kim",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q02",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.6578,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q03",
+        "expected_kind": "answer",
+        "found": false,
+        "top_score": 0.339,
+        "hit": false,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim"
+        ]
+      },
+      {
+        "id": "q04",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.761,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_faq",
+          "ppfas_factsheet",
+          "ppelss_kim"
+        ]
+      },
+      {
+        "id": "q05",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8709,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppchf_kim",
+          "ppchf_scheme",
+          "ppchf_faq"
+        ]
+      },
+      {
+        "id": "q06",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8523,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "pplcf_kim",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q07",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8542,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_scheme",
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_kim",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q08",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.7426,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q09",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8653,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk"
+        ]
+      },
+      {
+        "id": "q10",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.7675,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "amfi_expense_ratio",
+          "amfi_expense_ratio",
+          "ppfas_factsheet",
+          "ppelss_kim",
+          "amfi_expense_ratio"
+        ]
+      },
+      {
+        "id": "q11",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8242,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer"
+        ]
+      },
+      {
+        "id": "q12",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.666,
+        "hit": false,
+        "in_top_k": false,
+        "retrieved": [
+          "ppchf_faq",
+          "ppchf_kim",
+          "ppchf_faq",
+          "ppfas_factsheet",
+          "ppchf_kim"
+        ]
+      },
+      {
+        "id": "q20",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.584,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_scheme",
+          "ppfas_factsheet",
+          "ppfcf_kim",
+          "ppfcf_scheme",
+          "ppfcf_scheme"
+        ]
+      }
+    ],
+    "0.5": [
+      {
+        "id": "q01",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8225,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_scheme",
+          "ppfcf_kim",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q02",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.6578,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q03",
+        "expected_kind": "answer",
+        "found": false,
+        "top_score": 0.339,
+        "hit": false,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_kim"
+        ]
+      },
+      {
+        "id": "q04",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.761,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppelss_kim",
+          "ppelss_kim",
+          "ppelss_faq",
+          "ppfas_factsheet",
+          "ppelss_kim"
+        ]
+      },
+      {
+        "id": "q05",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8709,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppchf_kim",
+          "ppchf_scheme",
+          "ppchf_faq"
+        ]
+      },
+      {
+        "id": "q06",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8523,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "pplcf_kim",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q07",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8542,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_scheme",
+          "ppfas_factsheet",
+          "ppfcf_scheme",
+          "ppfcf_kim",
+          "ppfcf_kim"
+        ]
+      },
+      {
+        "id": "q08",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.7426,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet",
+          "ppfas_factsheet"
+        ]
+      },
+      {
+        "id": "q09",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8653,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk",
+          "ppfas_investor_desk"
+        ]
+      },
+      {
+        "id": "q10",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.7675,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "amfi_expense_ratio",
+          "amfi_expense_ratio",
+          "ppfas_factsheet",
+          "ppelss_kim",
+          "amfi_expense_ratio"
+        ]
+      },
+      {
+        "id": "q11",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.8242,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer",
+          "sebi_riskometer"
+        ]
+      },
+      {
+        "id": "q12",
+        "expected_kind": "answer",
+        "found": true,
+        "top_score": 0.666,
+        "hit": false,
+        "in_top_k": false,
+        "retrieved": [
+          "ppchf_faq",
+          "ppchf_kim",
+          "ppchf_faq",
+          "ppfas_factsheet",
+          "ppchf_kim"
+        ]
+      },
+      {
+        "id": "q20",
+        "expected_kind": "not_found",
+        "found": true,
+        "top_score": 0.584,
+        "hit": true,
+        "in_top_k": true,
+        "retrieved": [
+          "ppfcf_scheme",
+          "ppfas_factsheet",
+          "ppfcf_kim",
+          "ppfcf_scheme",
+          "ppfcf_scheme"
+        ]
+      }
+    ]
+  }
+}

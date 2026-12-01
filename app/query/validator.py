@@ -95,6 +95,21 @@ def extract_numbers(text: str) -> set[str]:
     return {c for m in _NUMBER_RE.finditer(text) if (c := _canonical(m.group(0))) is not None}
 
 
+_QUOTE_CHARS = str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"', "–": "-", "—": "-"})
+
+
+def normalize_text(text: str) -> str:
+    """Text with the same number normalization as `extract_numbers`, for substring checks
+    (eval key facts): lowercase, number words before a unit → digits, currency markers dropped,
+    every number canonical ('₹ 1,000' → '1000', '2.00 %' → '2%'), straight quotes/dashes,
+    whitespace collapsed."""
+    text = _WORD_NUMBER_RE.sub(lambda m: str(_NUMBER_WORDS[m.group(1).lower()]), text)
+    text = _CURRENCY_RE.sub(" ", text)
+    text = _NUMBER_RE.sub(lambda m: _canonical(m.group(0)) or m.group(0), text)
+    text = re.sub(r"\s+%", "%", text.translate(_QUOTE_CHARS))
+    return " ".join(text.lower().split())
+
+
 def ungrounded_numbers(answer: str, allowed_text: str) -> set[str]:
     return extract_numbers(answer) - extract_numbers(allowed_text)
 
