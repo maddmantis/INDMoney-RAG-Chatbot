@@ -25,8 +25,9 @@ PERFORMANCE_REFUSAL: str = (
 OUT_OF_SCOPE: str = (
     "I can only answer factual questions about four PPFAS Mutual Fund schemes (Flexi Cap, "
     "Large Cap, ELSS Tax Saver and Conservative Hybrid) and general mutual fund topics "
-    "from official AMFI and SEBI sources. For general investor education, see AMFI's "
-    "investor resources."
+    "from official AMFI and SEBI sources. For questions about the INDMoney app or your "
+    "account, please contact INDMoney's in-app support. For general investor education, "
+    "see AMFI's investor resources."
 )
 
 NOT_FOUND: str = (

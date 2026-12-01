@@ -421,6 +421,18 @@ def test_template_links() -> None:
     assert template_response("out_of_scope").source_url == str(get_source("amfi_investor_corner").url)
 
 
+def test_out_of_scope_points_app_questions_to_indmoney_support() -> None:
+    resp = template_response("out_of_scope")
+    assert "INDMoney's in-app support" in resp.text
+    assert "indmoney.com" not in resp.text.lower()  # text only; the one link is the registry's
+    assert resp.source_url == str(get_source("amfi_investor_corner").url)
+    # A sentence count the validator would accept (≤ MAX_SENTENCES).
+    from app.query.validator import split_sentences
+    from config.settings import MAX_SENTENCES
+
+    assert len(split_sentences(resp.text)) <= MAX_SENTENCES
+
+
 def test_template_response_source_override() -> None:
     resp = template_response("not_found", source_id="ppfcf_scheme")
     assert resp.source_url == str(get_source("ppfcf_scheme").url)

@@ -1,3 +1,13 @@
+# CPU-only PyTorch, pinned to the version sentence-transformers 6.3.0 was tested with here.
+# On Streamlit Community Cloud (Linux x86_64, Python 3.12) the default PyPI torch wheel pulls in
+# several GB of CUDA libraries and the app runs out of memory, so Linux installs the CPU build
+# straight from the PyTorch CPU wheels index (download.pytorch.org/whl/cpu). A direct wheel URL
+# is used instead of `--extra-index-url` because uv (Streamlit Cloud's installer) only takes each
+# package from the first index that has it, and that index also hosts requests/numpy/etc. at
+# other versions, so the pins below would not resolve. macOS/Windows wheels are CPU-only already.
+torch @ https://download.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; sys_platform == "linux" and platform_machine == "x86_64" and python_version == "3.12"
+torch==2.15.0 ; sys_platform != "linux" or platform_machine != "x86_64" or python_version != "3.12"
+
 requests==2.34.2
 beautifulsoup4==4.15.0
 lxml==6.2.1

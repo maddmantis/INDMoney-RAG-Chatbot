@@ -58,6 +58,42 @@ def get_source(source_id: str) -> SourceConfig:
         raise KeyError(f"unknown source_id: {source_id!r}") from None
 
 
+def _md_cell(text: str) -> str:
+    return text.replace("|", "\\|")
+
+
+def export_markdown(sources: list[SourceConfig]) -> str:
+    """The sources.md table (#, source_id, title, publisher, format, URL), generated from the registry."""
+    lines = [
+        "# Sources",
+        "",
+        f"The bot answers only from these {len(sources)} official pages and documents. "
+        "This file is generated from `config/sources.yaml` by "
+        "`python -m app.ingestion.registry --export-md`; don't edit it by hand.",
+        "",
+        "| # | source_id | Title | Publisher | Format | URL |",
+        "|---|---|---|---|---|---|",
+    ]
+    for i, s in enumerate(sources, 1):
+        url = str(s.url)
+        lines.append(
+            f"| {i} | `{s.source_id}` | {_md_cell(s.title)} | {s.publisher} | {s.format.upper()} "
+            f"| [{_md_cell(url)}]({url}) |"
+        )
+    return "\n".join(lines) + "\n"
+
+
 if __name__ == "__main__":
-    for s in load_sources():
-        print(f"{s.source_id:24} {s.format:4} {s.publisher:5} {s.url}")
+    import argparse
+
+    from config.settings import SOURCES_MD
+
+    parser = argparse.ArgumentParser(description="List or export the source registry.")
+    parser.add_argument("--export-md", action="store_true", help=f"write {SOURCES_MD.name}")
+    args = parser.parse_args()
+    if args.export_md:
+        SOURCES_MD.write_text(export_markdown(load_sources()), encoding="utf-8")
+        print(f"wrote {SOURCES_MD}")
+    else:
+        for s in load_sources():
+            print(f"{s.source_id:24} {s.format:4} {s.publisher:5} {s.url}")
