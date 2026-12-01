@@ -1,6 +1,6 @@
 # INDMoney MF Bot
 
-**Live demo:** LIVE_URL_PENDING  
+**Live demo:** https://indmoney-rag-bot.streamlit.app/  
 **Repo:** https://github.com/maddmantis/INDMoney-RAG-Chatbot
 
 A facts-only FAQ assistant for PPFAS Mutual Fund schemes. It answers short factual questions (expense ratio, exit load, lock-in, minimum SIP, NAV, benchmark, riskometer, how to get a statement) from a fixed set of official sources. Every answer has exactly one source link and a "Last updated from sources" date. It never gives investment advice and never computes or compares returns.
