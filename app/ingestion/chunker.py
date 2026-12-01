@@ -9,7 +9,10 @@ Input: data/processed/{source_id}.json. Output: data/chunks.jsonl (one `Chunk` p
           repeated on each piece.
 - prose → RecursiveCharacterTextSplitter(CHUNK_SIZE, CHUNK_OVERLAP) applied per section.
 
-Pieces that are mostly rotated-text fragments are dropped. Every chunk's text starts with a contextual header, e.g.
+Pieces that are mostly rotated-text fragments are dropped, and so are low-content pieces
+(`low_content_reason`: cover/blank pages, sentence fragments, address lists, blank form fields,
+application-form declarations, boilerplate), which are written to data/dropped_chunks.jsonl
+with the reason so they can be reviewed. Every chunk's text starts with a contextual header, e.g.
 `[Parag Parikh ELSS Tax Saver Fund | KIM | Exit Load]`, or for general sources
 `[AMFI | Expense Ratio | What is TER]`. The header names the scheme, the source and the
 section/table heading, so it also serves as the table prefix. Every chunk is ≤
@@ -24,6 +27,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import re
 import statistics
 import sys
 from collections.abc import Callable
@@ -39,8 +43,16 @@ from config.settings import (
     CHUNK_OVERLAP,
     CHUNK_SIZE,
     CHUNKS_PATH,
+    DROPPED_CHUNKS_PATH,
     EMBED_MODEL,
     HEADER_MAX_HEADING_CHARS,
+    LOW_CONTENT_ADDRESS_LINE_FRACTION,
+    LOW_CONTENT_ADDRESS_MIN_LINES,
+    LOW_CONTENT_BOILERPLATE_PATTERNS,
+    LOW_CONTENT_DECLARATION_MIN_FIRST_PERSON,
+    LOW_CONTENT_FORM_LINE_FRACTION,
+    LOW_CONTENT_FRAGMENT_MAX_WORDS,
+    LOW_CONTENT_MIN_WORDS,
     MAX_CHUNK_TOKENS,
     MIN_CHUNK_BODY_CHARS,
     MIN_SPLIT_CHARS,
@@ -58,6 +70,21 @@ SOURCE_TYPE_LABELS = {
     "investor_desk": "Investor Desk",
 }
 GENERAL_SCHEMES = {"general", "multi"}
+
+# Low-content filter (thresholds in settings).
+_WORD_RE = re.compile(r"[A-Za-z]{2,}")
+_DIGIT_RE = re.compile(r"\d")
+_LIST_MARKER_RE = re.compile(r"^[a-z][.)]\s")  # "b) Interest rate risk" is a list item, not a fragment
+_FRAGMENT_START_RE = re.compile(r"^[a-z.,;:)&\-]")  # starts mid-sentence
+_ADDRESS_LINE_RE = re.compile(
+    r"\b\d{3}\s?\d{3}\b"  # PIN code
+    r"|(?:\+91[\s-]?)?\b\d{2,5}[\s-]\d{6,8}\b|\b[6-9]\d{9}\b|\b(?:Tel|Phone|Fax)\b"  # phone
+    r"|\b(?:Floor|Road|Marg|Nagar|Building|Bhavan|Street|Plot|Opp\.|Near|Complex|Chambers|Tower"
+    r"|Shop No|Office No|Lane)\b"
+)
+_FORM_LINE_RE = re.compile(r"_{3,}|\.{5,}|[☐□]|\(\s\)")  # blank fields and checkboxes
+_FIRST_PERSON_RE = re.compile(r"\bI/We\b", re.IGNORECASE)
+_BOILERPLATE_RES = tuple(re.compile(p) for p in LOW_CONTENT_BOILERPLATE_PATTERNS)
 
 
 @lru_cache(maxsize=1)
@@ -85,6 +112,37 @@ def contextual_header(doc: Document, section: Section) -> str:
     if section.heading:
         parts.append(_short(section.heading, HEADER_MAX_HEADING_CHARS))
     return "[" + " | ".join(parts) + "]"
+
+
+def low_content_reason(body: str) -> str | None:
+    """Why a chunk body carries no answerable content, or None to keep it."""
+    body = body.strip()
+    if body.startswith("Q:"):  # FAQ pairs are always kept
+        return None
+    words = len(_WORD_RE.findall(body))
+    has_digit = bool(_DIGIT_RE.search(body))
+    lines = [line for line in body.split("\n") if line.strip()]
+    if any(p.search(body) for p in _BOILERPLATE_RES):
+        return "boilerplate"
+    if words < LOW_CONTENT_MIN_WORDS and not has_digit:
+        return "little_text"
+    if (
+        words < LOW_CONTENT_FRAGMENT_MAX_WORDS
+        and not has_digit
+        and _FRAGMENT_START_RE.match(body)
+        and not _LIST_MARKER_RE.match(body)
+    ):
+        return "fragment"
+    if lines and len(_FIRST_PERSON_RE.findall(body)) >= LOW_CONTENT_DECLARATION_MIN_FIRST_PERSON:
+        return "declaration"
+    if lines and sum(bool(_FORM_LINE_RE.search(l)) for l in lines) / len(lines) >= LOW_CONTENT_FORM_LINE_FRACTION:
+        return "form_fields"
+    if (
+        len(lines) >= LOW_CONTENT_ADDRESS_MIN_LINES
+        and sum(bool(_ADDRESS_LINE_RE.search(l)) for l in lines) / len(lines) > LOW_CONTENT_ADDRESS_LINE_FRACTION
+    ):
+        return "address_list"
+    return None
 
 
 def _splitter(size: int) -> RecursiveCharacterTextSplitter:
@@ -166,7 +224,8 @@ def _prose_bodies(section: Section, header: str) -> list[str]:
     return [p for piece in _splitter(CHUNK_SIZE).split_text(section.text) for p in split_to_fit(piece, render)]
 
 
-def chunk_document(doc: Document) -> list[Chunk]:
+def chunk_document(doc: Document, dropped: list[dict] | None = None) -> list[Chunk]:
+    """Chunks for one document; low-content pieces are appended to `dropped` if given."""
     src = doc.source
     chunks: list[Chunk] = []
     seen: set[str] = set()
@@ -183,6 +242,12 @@ def chunk_document(doc: Document) -> list[Chunk]:
             if len(body) < MIN_CHUNK_BODY_CHARS or body in seen or is_garbled_block(body):
                 continue
             seen.add(body)
+            reason = low_content_reason(body)
+            if reason is not None:
+                if dropped is not None:
+                    dropped.append({"source_id": src.source_id, "section": section.heading,
+                                    "page": section.page, "reason": reason, "text": body})
+                continue
             text = f"{header}\n{body}"
             if count_tokens(text) > MAX_CHUNK_TOKENS:  # never expected; split_to_fit guarantees it
                 raise ValueError(f"{src.source_id}: chunk over {MAX_CHUNK_TOKENS} tokens")
@@ -218,19 +283,34 @@ def load_chunks() -> list[Chunk]:
         return [Chunk.model_validate(json.loads(line)) for line in fh if line.strip()]
 
 
+def write_dropped(dropped: list[dict], only: str | None = None) -> None:
+    """data/dropped_chunks.jsonl: every low-content piece with its reason, for review."""
+    if only is not None and DROPPED_CHUNKS_PATH.exists():
+        with DROPPED_CHUNKS_PATH.open(encoding="utf-8") as fh:
+            kept = [d for d in (json.loads(line) for line in fh if line.strip()) if d["source_id"] != only]
+        dropped = kept + dropped
+    DROPPED_CHUNKS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with DROPPED_CHUNKS_PATH.open("w", encoding="utf-8") as fh:
+        for d in dropped:
+            fh.write(json.dumps(d, ensure_ascii=False) + "\n")
+
+
 def run(only: str | None = None) -> list[Chunk]:
     """Chunk all processed documents (or one, keeping the others' existing chunks)."""
     chunks: list[Chunk] = []
+    dropped: list[dict] = []
     for src in load_sources():
         if only is not None and src.source_id != only:
             continue
         if not processed_path(src.source_id).exists():
             logger.warning("%s: no processed document; skipped", src.source_id)
             continue
-        chunks.extend(chunk_document(load_document(src.source_id)))
+        chunks.extend(chunk_document(load_document(src.source_id), dropped))
     if only is not None and CHUNKS_PATH.exists():
         chunks = [c for c in load_chunks() if c.source_id != only] + chunks
     write_chunks(chunks)
+    write_dropped(dropped, only)
+    logger.info("low-content filter dropped %d pieces → %s", len(dropped), DROPPED_CHUNKS_PATH)
     return chunks
 
 

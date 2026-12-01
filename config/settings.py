@@ -104,11 +104,34 @@ MIN_CHUNK_BODY_CHARS: int = 30  # drop chunks whose body is shorter
 HEADER_MAX_HEADING_CHARS: int = 80  # section heading length inside the contextual header
 TABLE_LABEL_MAX_CHARS: int = 80  # a row's first cell is repeated on its split pieces if short
 MIN_SPLIT_CHARS: int = 80  # below this, fall back to splitting on words
+# Low-content filter (architecture §5.4): chunks whose body (text after the header) carries no
+# answerable content are dropped, because their embedding is mostly the scheme-name header and
+# they outrank real answers on any question naming the scheme. Dropped chunks → DROPPED_CHUNKS_PATH.
+LOW_CONTENT_MIN_WORDS: int = 6  # fewer real words (2+ letters) and no digit → "little_text"
+LOW_CONTENT_FRAGMENT_MAX_WORDS: int = 15  # mid-sentence start, no digit, fewer words → "fragment"
+LOW_CONTENT_ADDRESS_MIN_LINES: int = 3
+LOW_CONTENT_ADDRESS_LINE_FRACTION: float = 0.6  # > this share of lines are addresses → "address_list"
+LOW_CONTENT_FORM_LINE_FRACTION: float = 0.3  # ≥ this share of lines are blank fields → "form_fields"
+LOW_CONTENT_DECLARATION_MIN_FIRST_PERSON: int = 2  # "I/We" at least this often → "declaration"
+LOW_CONTENT_BOILERPLATE_PATTERNS: tuple[str, ...] = (  # regexes searched in the body → "boilerplate"
+    r"^(?:PPFAS MUTUAL FUND\s+)?There['’]s only one right way\s*©?\s*$",  # cover page: the tagline alone
+    r"^This page is intentionally left blank",
+    r"^LIST OF INVESTOR SERVICE CENTRES",
+    r"^Home/\s*\n",  # AMFI breadcrumb
+    r"\(Mr\./Ms\.\s?\)[\s\S]*\(Mr\./Ms\.\s?\)",  # application-form holder name fields
+    r"ISC Stamp & Signature",  # acknowledgement slip
+    r"^Yours faithfully",  # circular signature block
+)
+DROPPED_CHUNKS_PATH: Path = DATA_DIR / "dropped_chunks.jsonl"
 
 # ── Intent classifier (architecture §6.3) ────────────────────────────────────
 INTENT_EXAMPLES_PATH: Path = CONFIG_DIR / "intent_examples.yaml"
 INTENT_TOP_K: int = _env_int("INTENT_TOP_K", 5)  # neighbours in the majority vote
 INTENT_MIN_SIMILARITY: float = _env_float("INTENT_MIN_SIMILARITY", 0.30)  # below → factual; tuned on practice set
+# Vote over the top-k: "inverse_distance" weights each neighbour by 1 / (1 - similarity), so one
+# very close example outweighs several distant ones; "majority" counts each neighbour once.
+INTENT_VOTE: str = _env_str("INTENT_VOTE", "inverse_distance")
+INTENT_VOTE_MIN_DISTANCE: float = _env_float("INTENT_VOTE_MIN_DISTANCE", 0.01)  # caps one neighbour's weight at 100
 INTENT_PRACTICE_PATH: Path = EVAL_DIR / "intent_practice.yaml"
 INTENT_HOLDOUT_PATH: Path = EVAL_DIR / "intent_holdout.yaml"
 

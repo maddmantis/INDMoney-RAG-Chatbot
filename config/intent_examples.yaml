@@ -117,29 +117,29 @@
   intent: factual
   scheme: Parag Parikh Flexi Cap Fund
   answer_source: ppfas_factsheet
-  answer_section: Fund Details
+  answer_section: Benchmark
   answer_quote: "Benchmark Name: NIFTY 500 (TRI)"
 
 - question: What is the latest NAV of the Flexi Cap fund?
   intent: factual
   scheme: Parag Parikh Flexi Cap Fund
   answer_source: ppfas_factsheet
-  answer_section: Fund Details
+  answer_section: NAV (Net Asset Value)
   answer_quote: "NAV as on October 30, 2026: Direct Plan - IDCW 89.2335 Direct Plan - Growth 89.2332"
 
 - question: What is the net asset value per unit of the Conservative Hybrid Fund's growth option?
   intent: factual
   scheme: Parag Parikh Conservative Hybrid Fund
   answer_source: ppfas_factsheet
-  answer_section: Index TRI
+  answer_section: NAV (Net Asset Value)
   answer_quote: "NAV as on October 30, 2026: Direct Plan - Monthly IDCW Direct 10.6857 Direct Plan - Growth 15.8491"
 
 - question: Who is the equity fund manager of the Large Cap fund?
   intent: factual
   scheme: Parag Parikh Large Cap Fund
   answer_source: ppfas_factsheet
-  answer_section: Mr. Rukun Tarachandani - Executive Vice President
-  answer_quote: "Mr. Rukun Tarachandani - Executive Vice President] & Fund Manager - Equity"
+  answer_section: Fund Managers
+  answer_quote: "Mr. Rajeev Thakkar: Chief Investment Officer - Equity and Director"
 
 - question: What risk level does the riskometer show for the Conservative Hybrid Fund?
   intent: factual
@@ -187,7 +187,7 @@
   intent: factual
   scheme: Parag Parikh ELSS Tax Saver Fund
   answer_source: ppfas_factsheet
-  answer_section: Fund Details
+  answer_section: Date of Inception / Allotment
   answer_quote: "Date of Inception / Allotment July 24, 2019"
 
 - question: What charges does an investor bear in the Conservative Hybrid Fund?
@@ -309,15 +309,15 @@
   intent: factual
   scheme: Parag Parikh Conservative Hybrid Fund
   answer_source: ppfas_factsheet
-  answer_section: Fund Details
-  answer_quote: "Benchmark Name: CRISIL Hybrid 85+15 Conservative"
+  answer_section: Benchmark
+  answer_quote: "Benchmark Name: CRISIL Hybrid 85+15 Conservative Index TRI"
 
-- question: Who is the fund manager for PPLCF?
+- question: Which fund managers run PPFCF (the Flexi Cap fund)?
   intent: factual
-  scheme: Parag Parikh Large Cap Fund
+  scheme: Parag Parikh Flexi Cap Fund
   answer_source: ppfas_factsheet
-  answer_section: Mr. Rukun Tarachandani - Executive Vice President
-  answer_quote: "Mr. Rukun Tarachandani - Executive Vice President] & Fund Manager - Equity"
+  answer_section: Fund Managers
+  answer_quote: "Mr. Raunak Onkar: Fund Manager Dedicated for Overseas Securities"
 
 # Hinglish: MiniLM is English-only, so the pattern needs a few Hinglish examples per intent
 - question: Flexi Cap mein exit load kitna lagta hai?
@@ -331,7 +331,7 @@
   intent: factual
   scheme: Parag Parikh Large Cap Fund
   answer_source: ppfas_factsheet
-  answer_section: Fund Details
+  answer_section: Benchmark
   answer_quote: "Benchmark Name: NIFTY 100 (TRI)"
 
 - question: Consolidated account statement kaise download karein?

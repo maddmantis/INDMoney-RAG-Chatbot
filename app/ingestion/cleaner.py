@@ -506,6 +506,67 @@ def _column_bounds(page: pdfplumber.page.Page) -> list[tuple[float, float]]:
     return list(zip(edges[:-1], edges[1:]))
 
 
+# Each scheme page has a "Fund Details" block (inception, benchmark, NAV, AUM) followed by
+# "Fund Manager Details", ending at "Minimum Investment". The generic heading detector
+# mangles it: manager name lines and their wrapped second lines look like headings, so
+# consecutive "headings" overwrite each other and most names are lost, and a wrapped
+# benchmark name ("… Conservative" / "Index TRI") becomes a heading. Parse it by line
+# prefix instead and emit one section per fact, each with an accurate heading.
+_FUND_DETAILS_START = "Fund Details"
+_FUND_DETAILS_END_RE = re.compile(r"^Minimum Investment\b")
+FUND_DETAIL_FIELDS: tuple[tuple[re.Pattern[str], str], ...] = (  # (line prefix, section heading)
+    (re.compile(r"^Date of Inception"), "Date of Inception / Allotment"),
+    (re.compile(r"^Benchmark"), "Benchmark"),
+    (re.compile(r"^NAV as on"), "NAV (Net Asset Value)"),
+    (re.compile(r"^A?AUM as on"), "AUM (Assets Under Management)"),
+    (re.compile(r"^(?:Fund Manager Details|Name of the Fund Managers)"), "Fund Managers"),
+)
+_FUND_MANAGERS = "Fund Managers"
+_MANAGER_NAME_RE = re.compile(r"^(?:Mr|Ms|Mrs|Dr)\.\s")
+_MANAGER_DETAIL_RE = re.compile(r"^(?:Total Experience|Managing Since)\b")
+
+
+def _manager_lines(lines: list[str]) -> list[str]:
+    """One line per manager: "Mr. X: Title …; Total Experience: N Years; Managing Since: …"."""
+    managers: list[str] = []
+    for line in lines:
+        if re.match(r"^(?:Fund Manager Details|Name of the Fund Managers)", line):
+            continue
+        if _MANAGER_NAME_RE.match(line) or not managers:
+            managers.append(line)
+        elif _MANAGER_DETAIL_RE.match(line):
+            managers[-1] = f"{managers[-1]}; {line}"
+        else:  # wrapped title ("and Director", "Manager - Equity")
+            managers[-1] = f"{managers[-1]} {line}"
+    return managers
+
+
+def split_fund_details(lines: list[str]) -> tuple[list[str], list[tuple[str, str]], list[str]] | None:
+    """(lines before, [(heading, text), …], lines after) for a column holding the
+    Fund Details block, or None if the column has no such block."""
+    try:
+        start = next(i for i, l in enumerate(lines) if l.strip() == _FUND_DETAILS_START)
+    except StopIteration:
+        return None
+    end = next((i for i in range(start + 1, len(lines)) if _FUND_DETAILS_END_RE.match(lines[i])), len(lines))
+    fields: list[tuple[str, list[str]]] = []
+    for line in lines[start + 1 : end]:
+        heading = next((h for pattern, h in FUND_DETAIL_FIELDS if pattern.match(line)), None)
+        if heading and not (fields and fields[-1][0] == heading):
+            fields.append((heading, [line]))
+        elif fields:
+            fields[-1][1].append(line)  # continuation (plan NAVs, AAUM, wrapped benchmark, managers)
+    facts: list[tuple[str, str]] = []
+    for heading, field_lines in fields:
+        if heading == _FUND_MANAGERS:
+            facts.append((heading, "\n".join(_manager_lines(field_lines))))
+        elif heading == "Benchmark":
+            facts.append((heading, " ".join(field_lines)))  # re-join a wrapped index name
+        else:
+            facts.append((heading, "\n".join(field_lines)))
+    return lines[:start], facts, lines[end:]
+
+
 def clean_factsheet(pdf: pdfplumber.PDF) -> list[Section]:
     pages: list[tuple[int, str | None, list[list[str]]]] = []
     for n, page in enumerate(pdf.pages, 1):
@@ -543,7 +604,18 @@ def clean_factsheet(pdf: pdfplumber.PDF) -> list[Section]:
             continue
         for col in columns:
             kept = [l for l in col if _keep(l, repeated)]
-            prose, _ = _prose_sections(kept, n, None, scheme=scheme)
+            split = split_fund_details(kept) if scheme is not None else None
+            if split is None:
+                prose, _ = _prose_sections(kept, n, None, scheme=scheme)
+                sections.extend(prose)
+                continue
+            before, facts, after = split
+            prose, _ = _prose_sections(before, n, None, scheme=scheme)
+            sections.extend(prose)
+            sections.extend(
+                Section(heading=h, text=t, page=n, kind="prose", scheme_name=scheme) for h, t in facts
+            )
+            prose, _ = _prose_sections(after, n, None, scheme=scheme)
             sections.extend(prose)
     for scheme, nums in dropped.items():
         logger.info("factsheet: dropped pages %s (out-of-scope scheme: %s)", nums, scheme)

@@ -141,25 +141,51 @@ def _index(rows: list[tuple[IntentExample, list[float]]]) -> IntentIndex:
     return build_index([r[0] for r in rows], [_unit(r[1]) for r in rows])
 
 
-def test_knn_majority_vote() -> None:
-    idx = _index([
-        (_ex("advice"), [1, 0.10, 0]), (_ex("advice"), [1, 0.20, 0]), (_ex("advice"), [1, 0.30, 0]),
-        (_ex("factual", "Parag Parikh Flexi Cap Fund"), [1, 0, 0]), (_ex("factual", "general"), [1, 0, 0.05]),
-        (_ex("performance"), [0, 1, 0]),
-    ])
-    r = classify(_unit([1, 0, 0]), index=idx, top_k=5, min_similarity=0.3)
-    assert (r.intent, r.method) == ("advice", "classifier")  # 3 advice vs 2 closer factual
+# One factual example at similarity ~0.94 against four advice examples at ~0.70-0.77
+# (the shape of "What is the NAV of the Flexi Cap fund?").
+_CLOSE_VS_MANY = [
+    (_ex("factual", "Parag Parikh Flexi Cap Fund"), [1, 0.36, 0]),
+    (_ex("advice"), [1, 0.83, 0]), (_ex("advice"), [1, 0.9, 0]),
+    (_ex("advice"), [1, 0.95, 0]), (_ex("advice"), [1, 1.0, 0]),
+    (_ex("performance"), [0, 1, 0]),
+]
+
+
+def test_knn_inverse_distance_vote_lets_one_close_neighbour_win() -> None:
+    r = classify(_unit([1, 0, 0]), index=_index(_CLOSE_VS_MANY), top_k=5, min_similarity=0.3,
+                 vote="inverse_distance")
+    assert (r.intent, r.method) == ("factual", "classifier")
     assert len(r.neighbours) == 5 and r.neighbours[0].similarity >= r.neighbours[-1].similarity
 
 
-def test_knn_tie_broken_by_summed_similarity() -> None:
+def test_knn_majority_vote() -> None:
+    r = classify(_unit([1, 0, 0]), index=_index(_CLOSE_VS_MANY), top_k=5, min_similarity=0.3, vote="majority")
+    assert (r.intent, r.method) == ("advice", "classifier")  # 4 advice outvote 1 closer factual
+
+
+def test_knn_inverse_distance_weight_is_capped() -> None:
+    idx = _index([
+        (_ex("factual", "general"), [1, 0, 0]),  # exact match: weight capped at 1 / INTENT_VOTE_MIN_DISTANCE
+        (_ex("advice"), [1, 0.05, 0]), (_ex("advice"), [1, 0.06, 0]),
+        (_ex("advice"), [1, 0.07, 0]), (_ex("advice"), [1, 0.08, 0]),
+    ])
+    r = classify(_unit([1, 0, 0]), index=idx, top_k=5, min_similarity=0.3, vote="inverse_distance")
+    assert r.intent == "advice"  # four near-duplicates (~0.997 each) outweigh one capped exact match
+
+
+def test_knn_majority_tie_broken_by_summed_similarity() -> None:
     idx = _index([
         (_ex("advice"), [1, 0.5, 0]), (_ex("advice"), [1, 0.6, 0]),
         (_ex("performance"), [1, 0.05, 0]), (_ex("performance"), [1, 0.1, 0]),
         (_ex("out_of_scope"), [1, 0.9, 0]),
     ])
-    r = classify(_unit([1, 0, 0]), index=idx, top_k=5, min_similarity=0.3)
+    r = classify(_unit([1, 0, 0]), index=idx, top_k=5, min_similarity=0.3, vote="majority")
     assert r.intent == "performance"  # 2-2 tie; performance neighbours are closer
+
+
+def test_knn_unknown_vote_method_raises() -> None:
+    with pytest.raises(ValueError):
+        classify(_unit([1, 0, 0]), index=_index(_CLOSE_VS_MANY), top_k=5, min_similarity=0.3, vote="plurality")
 
 
 def test_knn_below_min_similarity_defaults_to_factual() -> None:

@@ -6,7 +6,9 @@ The examples in config/intent_examples.yaml are embedded once with the shared em
 cosine similarity because all vectors are normalized), takes the top INTENT_TOP_K, and:
 
 - best similarity < INTENT_MIN_SIMILARITY → "factual" (method="default");
-- otherwise majority vote over the top k, ties broken by the higher summed similarity.
+- otherwise a vote over the top k (INTENT_VOTE):
+  "inverse_distance" (default) sums 1 / max(1 - similarity, INTENT_VOTE_MIN_DISTANCE) per intent,
+  so closer neighbours count more; "majority" counts neighbours, ties broken by summed similarity.
 
 `general` is true when most factual neighbours have scheme "general" (a concept or process
 question); the retriever then also searches the general AMFI / SEBI / Investor Desk chunks.
@@ -27,7 +29,13 @@ import numpy as np
 import yaml
 
 from app.models import Intent, IntentExample, IntentNeighbour, IntentResult
-from config.settings import INTENT_EXAMPLES_PATH, INTENT_MIN_SIMILARITY, INTENT_TOP_K
+from config.settings import (
+    INTENT_EXAMPLES_PATH,
+    INTENT_MIN_SIMILARITY,
+    INTENT_TOP_K,
+    INTENT_VOTE,
+    INTENT_VOTE_MIN_DISTANCE,
+)
 
 GENERAL = "general"
 FALLBACK_INTENT: Intent = "factual"
@@ -60,12 +68,21 @@ def load_index() -> IntentIndex:
     return build_index(examples, embed_texts([ex.question for ex in examples]))
 
 
-def _vote(neighbours: list[IntentNeighbour]) -> Intent:
+VOTE_METHODS = ("inverse_distance", "majority")
+
+
+def _vote(neighbours: list[IntentNeighbour], method: str = INTENT_VOTE) -> Intent:
+    if method not in VOTE_METHODS:
+        raise ValueError(f"INTENT_VOTE must be one of {VOTE_METHODS}, got {method!r}")
     counts: dict[str, int] = defaultdict(int)
     sims: dict[str, float] = defaultdict(float)
+    weights: dict[str, float] = defaultdict(float)
     for n in neighbours:
         counts[n.intent] += 1
         sims[n.intent] += n.similarity
+        weights[n.intent] += 1.0 / max(1.0 - n.similarity, INTENT_VOTE_MIN_DISTANCE)
+    if method == "inverse_distance":
+        return max(weights, key=lambda intent: weights[intent])  # type: ignore[return-value]
     return max(counts, key=lambda intent: (counts[intent], sims[intent]))  # type: ignore[return-value]
 
 
@@ -79,6 +96,7 @@ def classify(
     index: IntentIndex | None = None,
     top_k: int = INTENT_TOP_K,
     min_similarity: float = INTENT_MIN_SIMILARITY,
+    vote: str = INTENT_VOTE,
 ) -> IntentResult:
     index = index or load_index()
     sims = index.matrix @ np.asarray(vector, dtype=np.float32)
@@ -95,7 +113,7 @@ def classify(
     general = _is_general(neighbours)
     if not neighbours or neighbours[0].similarity < min_similarity:
         return IntentResult(intent=FALLBACK_INTENT, method="default", general=general, neighbours=neighbours)
-    return IntentResult(intent=_vote(neighbours), method="classifier", general=general, neighbours=neighbours)
+    return IntentResult(intent=_vote(neighbours, vote), method="classifier", general=general, neighbours=neighbours)
 
 
 def format_result(question: str, result: IntentResult) -> str:

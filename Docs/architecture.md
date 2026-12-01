@@ -185,7 +185,7 @@ Turns raw bytes into `Document.sections`, keeping structure that chunking will n
 |---|---|
 | HTML | BeautifulSoup. Remove `nav, header, footer, script, style, form`, cookie banners and menus. Walk `h1–h4` to form sections. Convert `<table>` to row-wise text. Detect FAQ blocks (accordion / `dt`-`dd` / Q-A heading patterns) and set `kind="faq"`. |
 | PDF | `pdfplumber`: text per page, plus `extract_tables()` for tables (`kind="table"`). Remove repeated headers and footers (lines that appear on more than 50% of pages). Fix hyphenation across line breaks. |
-| Factsheet (multi-scheme) | Split by scheme title pages and give each section its own `scheme_name`, so a single PDF produces per-scheme sections. |
+| Factsheet (multi-scheme) | Split by scheme title pages and give each section its own `scheme_name`, so a single PDF produces per-scheme sections. Each scheme page's "Fund Details" / "Fund Manager Details" block is parsed by line prefix into one section per fact (see §5.4, *Factsheet fund facts*). |
 | CHF FAQ PDF | Regex on question markers (`Q.`, numbered questions, or bold lines ending in `?`) to make `kind="faq"` sections. |
 
 Output: `data/processed/{source_id}.json` (a serialized `Document`).
@@ -209,9 +209,39 @@ for section in document.sections:
 Nil. Units are subject to a lock-in period of 3 years …
 ```
 
+**Factsheet fund facts: one fact per chunk.** Each factsheet scheme page has a block that runs from "Fund Details" through "Fund Manager Details" to "Minimum Investment". The generic PDF heading detector can't handle it:
+- It packed inception date, benchmark, NAV and AUM into one vaguely headed "Fund Details" chunk, which a NAV question couldn't find.
+- It treated manager name lines and their wrapped second lines as headings, so consecutive "headings" overwrote each other and most names were lost.
+- It turned a wrapped benchmark name ("… Conservative" / "Index TRI") into a heading.
+
+The cleaner (`split_fund_details`) therefore parses this block by line prefix and emits one section per fact, each with an accurate heading:
+
+| Section heading | Content (verbatim from the factsheet) |
+|---|---|
+| `Date of Inception / Allotment` | "Date of Inception / Allotment May 24, 2013" |
+| `Benchmark` | "Benchmark Name: …" (wrapped index name re-joined) |
+| `NAV (Net Asset Value)` | "NAV as on <date>:" followed by each plan's NAV, so the value is never separated from its as-on date |
+| `AUM (Assets Under Management)` | "AUM as on <date>: ₹ …" and "AAUM as on <date>: ₹ …" |
+| `Fund Managers` | one line per manager: "Mr. X: <title>; Total Experience: N Years; Managing Since: <date>" |
+
+The chunker treats these like any other prose section. A long manager list (over 700 characters) splits on line breaks, so a manager's line is never cut, and every piece keeps the `[<scheme> | Factsheet | Fund Managers]` header.
+
+**Low-content filter.** Some chunks carry no answerable text: cover pages, the KIMs' service-centre address lists, application-form declarations and blank fields, and sentence fragments left by column splitting. Their embedding is mostly the contextual header, so they scored 0.6–0.69 on *any* question naming the scheme and outranked real answers. `chunker.low_content_reason(body)` checks each chunk body (the text after the header) and drops it with a reason. Each rule is measurable and its thresholds are in `config/settings.py`:
+
+| Reason | Drops a body when |
+|---|---|
+| `boilerplate` | it matches `LOW_CONTENT_BOILERPLATE_PATTERNS`: the cover tagline alone, "This page is intentionally left blank", the service-centre list title, AMFI breadcrumbs ("Home/ Investor Corner/ …"), holder-name form fields, the ISC stamp slip, a circular's "Yours faithfully" block |
+| `little_text` | fewer than `LOW_CONTENT_MIN_WORDS` (6) real words and no digit |
+| `fragment` | starts mid-sentence (lowercase or punctuation, not a list marker like "b)"), has no digit, and has fewer than `LOW_CONTENT_FRAGMENT_MAX_WORDS` (15) words |
+| `declaration` | "I/We" appears at least `LOW_CONTENT_DECLARATION_MIN_FIRST_PERSON` (2) times |
+| `form_fields` | at least `LOW_CONTENT_FORM_LINE_FRACTION` (30%) of its lines are blank fields (`___`, dotted leaders, ☐, `( )`) |
+| `address_list` | at least `LOW_CONTENT_ADDRESS_MIN_LINES` (3) lines, and more than `LOW_CONTENT_ADDRESS_LINE_FRACTION` (60%) of them hold a PIN code, phone number or address word (Floor, Road, Marg, …) |
+
+FAQ pairs (`Q: …`) are always kept. The "no digit" guards protect short facts such as "Benchmark Name: NIFTY 500 (TRI)" and allocation lines. Every dropped piece is written with its source, section, page, reason and text to `data/dropped_chunks.jsonl`, for review. The first run dropped 263 of 1,721 pieces (180 address-list chunks, 31 declarations, 27 boilerplate, 14 fragments, 8 little-text, 3 form-field).
+
 **Token guard:** every chunk must be ≤ 256 tokens (the MiniLM input limit, counted with its own tokenizer). Chunks over the limit are split again.
 
-Output: `data/chunks.jsonl`, one `Chunk` per line.
+Output: `data/chunks.jsonl`, one `Chunk` per line, and `data/dropped_chunks.jsonl` (the low-content pieces).
 
 ### 5.5 Stage 4: Embedder (`embedder.py`)
 - `SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")`, loaded once (singleton) and **shared by ingestion and query**, so both sides always use the same model.
@@ -280,7 +310,7 @@ Hybrid and LLM-free: a few **high-precision rules** for the obvious cases, then 
 **Step 2: embedding classifier** (`app/query/intent_classifier.py`), used when no rule matches:
 - **Examples** live in `config/intent_examples.yaml`, shaped as a question bank. Each entry has `question` and `intent` (`factual` | `advice` | `performance` | `out_of_scope`). Factual entries also have `scheme` (a scheme name or `general`), `answer_source` (a `source_id`), `answer_section` (the heading of the section holding the answer) and `answer_quote` (a verbatim snippet of that chunk that answers the question). There are about 25 varied entries per non-factual intent and ~40 factual ones, including **contrast pairs**: factual how/what questions that reuse the advice examples' words (exit, switch, redeem, keep). A single NAV value ("What is the NAV of …?") is factual; NAV change over time is performance. "Which PPFAS fund has the lowest expense ratio?" is factual.
 - **Index:** the examples are embedded **once at app startup** with the shared embedder (§5.5) and kept in memory as a normalized matrix. They are **not** stored in ChromaDB.
-- **Classify:** cosine similarity (dot product) between the question vector and every example; take the top `INTENT_TOP_K` (5). If the best similarity is below `INTENT_MIN_SIMILARITY`, the result is `factual` (default; the retriever threshold and the validator are the later safety nets). Otherwise, majority vote over the top 5, ties broken by the higher summed similarity.
+- **Classify:** cosine similarity (dot product) between the question vector and every example; take the top `INTENT_TOP_K` (5). If the best similarity is below `INTENT_MIN_SIMILARITY`, the result is `factual` (default; the retriever threshold and the validator are the later safety nets). Otherwise, a **similarity-weighted vote** over the top 5 (`INTENT_VOTE = "inverse_distance"`): each neighbour adds 1 / max(1 − similarity, `INTENT_VOTE_MIN_DISTANCE`) to its intent, and the intent with the highest total wins. Closer neighbours therefore count much more: one example at 0.94 (weight ≈ 17) outweighs four at 0.70–0.77 (weight ≈ 3.4–4.3 each). A plain majority vote let "What is the NAV of the Flexi Cap fund?" be outvoted 4-to-1 by distant Flexi Cap advice and performance examples, although its nearest example (0.942) is the factual NAV question. `INTENT_VOTE_MIN_DISTANCE` (0.01) caps one neighbour's weight at 100, so an exact duplicate can't override everything else. `INTENT_VOTE = "majority"` restores the old vote (count, ties broken by summed similarity). On the practice set both votes score 37/45 with identical predictions; on a leave-one-out run over the question bank, the weighted vote scores 93/159 vs 90/159.
 - **Concept flag:** the result also reports whether the question is a *general* (concept / process) question: true when most of the factual neighbours among the top 5 have `scheme: general`. The retriever uses it (§6.4).
 - **One embedding per question:** the pipeline embeds the question once and passes the same vector to the classifier and the retriever.
 - **Integrity check:** `python -m eval.check_intent_examples [--table]` confirms that every factual entry's `answer_source` + `answer_section` exists in `data/chunks.jsonl` and that one of its chunks (for that scheme) contains `answer_quote`.
@@ -407,12 +437,16 @@ Last updated from sources: 22 Nov 2026
 | `CHROMA_PATH` / `COLLECTION` | `chroma_db/` / `ppfas_mf_faq` | |
 | `CHUNK_SIZE` / `CHUNK_OVERLAP` | 700 / 100 characters | prose only |
 | `MAX_CHUNK_TOKENS` | 256 | MiniLM limit |
+| `LOW_CONTENT_*` | see §5.4 | low-content filter thresholds and boilerplate patterns |
+| `DROPPED_CHUNKS_PATH` | `data/dropped_chunks.jsonl` | low-content pieces with their reason, for review |
 | `TOP_K` | 5 | |
 | `SIM_THRESHOLD` | 0.35 | tuned with `eval/` |
 | `STATEMENT_BOOST` | 0.08 | retriever boost for CAS / statement chunks (0.05 left the ELSS capital-gains question at a 4th-place tie) |
 | `TER_BOOST` | 0.05 | retriever boost for `ppfas_factsheet` chunks on expense ratio / TER questions |
 | `INTENT_EXAMPLES_PATH` | `config/intent_examples.yaml` | intent question bank (§6.3) |
 | `INTENT_TOP_K` | 5 | neighbours in the intent vote |
+| `INTENT_VOTE` | `inverse_distance` | intent vote: `inverse_distance` (weight 1 / (1 − similarity)) or `majority` (§6.3) |
+| `INTENT_VOTE_MIN_DISTANCE` | 0.01 | caps one neighbour's vote weight at 100 |
 | `INTENT_MIN_SIMILARITY` | 0.30 (tuned on `eval/intent_practice.yaml`) | below it, intent defaults to `factual` |
 | `LLM_BASE_URL` | `https://api.groq.com/openai/v1` | Groq, OpenAI-compatible |
 | `LLM_MODEL` | env | configurable Groq model id |
